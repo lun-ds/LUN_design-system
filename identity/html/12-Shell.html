@@ -58,28 +58,23 @@
 <div class="pt"><b>White is for writing</b><span>Inputs are white with an inset shadow. Facts stand as name above value, without grey, the name at 600.</span></div></div></div>
 </section>
 
-<section data-label="Stage and Dialog" data-screen-label="06 Stage and Dialog">
-<div class="hd"><span>LUN</span><span class="hn"><i>12</i><b>Shell</b></span></div>
-<h2 style="max-width:none">A task gets a Stage. A question gets a Dialog.</h2>
-<div class="foot" style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
-<div class="col" style="gap:24px"><figure class="shot"><img src="img/shell-stage.png" alt=""><figcaption>@lun-ds/ui, size L</figcaption></figure>
-<div class="pt"><b>Stage</b><span>Over a workspace, with its own Rail, Peek and template. Left through the Rail or Esc.</span></div></div>
-<div class="col" style="gap:24px"><figure class="shot"><img src="img/dialog.png" alt="" style="border-radius:16px"><img src="img/toast.png" alt=""><figcaption>@lun-ds/ui, size M</figcaption></figure>
-<div class="pt"><b>Dialog and undo</b><span>A whole container asks and names what is lost. A small thing goes at once, with undo for six seconds.</span></div></div>
-</div>
+<section data-label="Stage"><div class="hd"><span>LUN</span><span class="hn"><i>12</i><b>Shell</b></span></div>
+<div class="cols2" style="flex:1;min-height:0;column-gap:48px;grid-template-columns:560px minmax(0,1fr)"><div style="display:flex;flex-direction:column;gap:48px"><h2>A task gets a Stage.</h2><div class="pt"><b>Over the workspace</b><span>A Stage has its own Rail, its own Peek and a template. The workspace stays mounted below.</span></div><div class="pt"><b>Left through the Rail</b><span>Back or Close at the top of the Rail, or Esc. No X inside the Stage.</span></div></div><figure class="shot"><img src="img/shell-stage.png" alt=""><figcaption>@lun-ds/ui, size L</figcaption></figure></div>
 </section>
-
+<section data-label="Dialog"><div class="hd"><span>LUN</span><span class="hn"><i>12</i><b>Shell</b></span></div>
+<div class="cols2" style="flex:1;min-height:0;column-gap:48px;grid-template-columns:560px minmax(0,1fr)"><div style="display:flex;flex-direction:column;gap:48px"><h2>A question gets a Dialog.</h2><div class="pt"><b>Only what cannot be undone</b><span>A whole container asks and names what is lost. One question, the answer in the same word.</span></div><div class="pt"><b>A small thing goes at once</b><span>It leaves with a toast that offers undo for six seconds.</span></div></div><figure class="shot"><img src="img/dialog.png" alt=""><img src="img/toast.png" alt=""><figcaption>@lun-ds/ui, size M</figcaption></figure></div>
+</section>
 <section data-label="Geometry" data-screen-label="07 Geometry">
 <div class="hd"><span>LUN</span><span class="hn"><i>12</i><b>Shell</b></span></div>
 <h2 style="max-width:none">Every width is a multiple of 80, or 56, 20 or 8.</h2>
-<div class="foot" style="display:flex;flex-direction:column;gap:14px">
-<div class="u"><div class="bar" style="width:56px"></div><span><b>56</b> Rail and Peek, a card around a control</span></div>
-<div class="u"><div class="bar" style="width:400px"></div><span><b>400</b> Branch, as wide as the Inspector</span></div>
-<div class="u"><div class="bar" style="width:400px"></div><span><b>400</b> Inspector, 5 units</span></div>
-<div class="u"><div class="bar" style="width:400px;height:20px;margin:6px 0"></div><span><b>400 × 56</b> Anchor at rest</span></div>
-<div class="u"><div class="bar" style="width:640px;height:20px;margin:6px 0"></div><span><b>640 × 56</b> Anchor taken, 8 units</span></div>
-<div class="u"><div class="bar" style="width:20px"></div><span><b>20</b> distance to the edge</span></div>
-<div class="u"><div class="bar" style="width:8px"></div><span><b>8</b> gap between layers</span></div>
+<div class="foot" style="display:grid;grid-template-columns:680px 1fr;gap:14px 40px;align-items:center;font-size:28px">
+<div class="bar" style="width:56px"></div><span><b style="font-weight:500">56</b> Rail and Peek, a card around a control</span>
+<div class="bar" style="width:400px"></div><span><b style="font-weight:500">400</b> Branch, as wide as the Inspector</span>
+<div class="bar" style="width:400px"></div><span><b style="font-weight:500">400</b> Inspector, 5 units</span>
+<div class="bar" style="width:400px;height:20px;margin:6px 0"></div><span><b style="font-weight:500">400 × 56</b> Anchor at rest</span>
+<div class="bar" style="width:640px;height:20px;margin:6px 0"></div><span><b style="font-weight:500">640 × 56</b> Anchor taken, 8 units</span>
+<div class="bar" style="width:20px"></div><span><b style="font-weight:500">20</b> distance to the edge</span>
+<div class="bar" style="width:8px"></div><span><b style="font-weight:500">8</b> gap between layers</span>
 </div>
 </section>
 

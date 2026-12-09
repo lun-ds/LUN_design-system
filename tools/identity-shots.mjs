@@ -76,6 +76,9 @@ export const SHOTS = [
     url: '/?page=dialog-host&size=m&view=open-dialog',
     selector: '.ui-dialog',
     width: 1280,
+    // Alone, without the scrim it stands over: its round corners stay clear.
+    css: '.ui-dialog-overlay { background: transparent !important } html, body { background: transparent !important }',
+    clear: true,
   },
   web('web-card', 'components', '.web-cards .lun-project-card'),
   web('web-footer', 'components', '.lun-footer'),
@@ -140,6 +143,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       await page.evaluate(() => document.fonts.ready);
       if (shot.scroll) await page.evaluate((y) => window.scrollTo(0, y), shot.scroll);
       if (shot.click) await page.getByRole('button', { name: shot.click }).click();
+      if (shot.css) await page.addStyleTag({ content: shot.css });
       await page.waitForTimeout(300);
       const path = join(out, `${shot.name}.png`);
       if (shot.viewport) await page.screenshot({ path });
@@ -159,7 +163,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
           };
         });
         await page.screenshot({ path, clip, fullPage: true });
-      } else await page.locator(shot.selector).first().screenshot({ path });
+      } else
+        await page
+          .locator(shot.selector)
+          .first()
+          .screenshot({ path, omitBackground: Boolean(shot.clear) });
       console.log(`wrote identity/html/img/${shot.name}.png`);
     } catch (error) {
       failed++;
