@@ -1,0 +1,97 @@
+<section
+  class="lun-reel"
+  id="reel"
+  aria-roledescription="carousel"
+  aria-label="Selected work"
+  data-lun-reel
+  data-interval="6"
+>
+  <div class="lun-reel-view" aria-live="off">
+    <div
+      class="lun-reel-slide"
+      id="reel-1"
+      role="group"
+      aria-roledescription="slide"
+      aria-label="Atlas, 1 of 3"
+    >
+      <img class="lun-reel-media" src="/atlas.jpg" alt="The house from the slope" loading="lazy" />
+    </div>
+    <div
+      class="lun-reel-slide"
+      id="reel-2"
+      role="group"
+      aria-roledescription="slide"
+      aria-label="Harbour, 2 of 3"
+    >
+      <video
+        class="lun-reel-media"
+        src="/harbour.mp4"
+        poster="/atlas.jpg"
+        muted
+        playsinline
+        preload="none"
+      ></video>
+    </div>
+    <div
+      class="lun-reel-slide"
+      id="reel-3"
+      role="group"
+      aria-roledescription="slide"
+      aria-label="Orchard, 3 of 3"
+    >
+      <img class="lun-reel-media" src="/orchard.jpg" alt="" loading="lazy" />
+    </div>
+  </div>
+  <div class="lun-reel-side">
+    <ol class="lun-reel-steps">
+      <li>
+        <a class="lun-reel-step" href="#reel-1" aria-current="true"
+          ><span class="lun-reel-number" aria-hidden="true">01</span>Atlas</a
+        >
+      </li>
+      <li>
+        <a class="lun-reel-step" href="#reel-2"
+          ><span class="lun-reel-number" aria-hidden="true">02</span>Harbour</a
+        >
+      </li>
+      <li>
+        <a class="lun-reel-step" href="#reel-3"
+          ><span class="lun-reel-number" aria-hidden="true">03</span>Orchard</a
+        >
+      </li>
+    </ol>
+    <button
+      class="lun-reel-pause"
+      type="button"
+      hidden
+      aria-pressed="false"
+      aria-label="Pause the slideshow"
+    >
+      <svg
+        class="lun-icon"
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12" />
+        <path d="M14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12" />
+      </svg>
+      <svg
+        class="lun-icon"
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M7 4v16l13 -8l-13 -8" />
+      </svg>
+    </button>
+  </div>
+</section>

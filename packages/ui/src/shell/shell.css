@@ -1,0 +1,732 @@
+.shell {
+  position: relative;
+  height: 100dvh;
+  overflow: hidden;
+  /* The user's Inspector width is set on .shell (--inspector-size), so what is derived from it is derived there again. */
+  --inspector-now: clamp(var(--inspector-min), var(--inspector-size), var(--inspector-max));
+  --workspace-inspected-inset: calc(var(--workspace-inset) + var(--inspector-now));
+  background: var(--surface-page);
+}
+/* LUN-12.33: with the Inspector open, the safe area ends at the Inspector's edge. */
+.shell[data-inspected] {
+  --workspace-safe-end: calc(var(--workspace-safe-start) + var(--inspector-now));
+}
+/* LUN-12.33: a working surface that helps the task by more room reaches the window's edges under Rail, Peek and Anchor. */
+.shell[data-reach='edge'] > .shell-workspace:not(.shell-stage) {
+  inset: 0;
+  overflow: hidden;
+}
+.shell[data-reach='edge'] .ui-workspace-path[data-float] {
+  padding: var(--workspace-safe-top) var(--workspace-safe-end) 0 var(--workspace-safe-start);
+}
+.shell-rail {
+  position: absolute;
+  z-index: var(--layer-rail);
+  top: var(--shell-edge);
+  bottom: var(--shell-edge);
+  left: var(--shell-edge);
+  width: var(--rail-width);
+  padding: var(--rail-pad);
+  display: flex;
+  flex-direction: column;
+  gap: var(--control-between);
+  border-radius: var(--radius-surface);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-raised-hover);
+  transition: width var(--dur-panel) var(--ease-std);
+  overflow: hidden;
+}
+/* LUN-12.26: the Rail keeps its width. With the Branch open its card grows by the Branch's width, over the content (LUN-12.27). */
+.shell-rail:not(:empty)[data-branch] {
+  width: calc(var(--rail-width) + var(--branch-now));
+}
+/* The Branch's width: the user's (`--branch-size`), within 0.75 and 2 times the size's own. */
+.shell-rail {
+  --branch-now: clamp(
+    calc(var(--branch-width) * 0.75),
+    var(--branch-size, var(--branch-width)),
+    calc(var(--branch-width) * 2)
+  );
+}
+/* Doubled class: the text tone's own padding would otherwise win and push every icon right. */
+.shell-rail-item.shell-rail-item.ui-button {
+  flex: none;
+  justify-content: flex-start;
+  min-height: var(--control-height);
+  padding: 0;
+  gap: var(--control-gap);
+  line-height: var(--control-line-height);
+  overflow: hidden;
+}
+.shell-rail-group {
+  display: flex;
+  flex-direction: column;
+}
+.shell-rail-icon {
+  position: relative;
+  width: calc(var(--rail-width) - var(--rail-pad) * 2);
+  min-height: var(--control-height);
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+.shell-rail-label {
+  white-space: nowrap;
+}
+/* The line that fills while a dwell runs sits on the Rail's outer edge, as the Peek's does on its own. */
+.shell-rail-icon .shell-section-line {
+  right: auto;
+  left: var(--line-air);
+}
+/* An item without choices shows its name beside it after the dwell, and at once on keyboard focus (LUN-12.26): a tooltip's tag,
+   `--control-gap` beyond the card, over the content. */
+.shell-rail:not(:has([aria-expanded='true'])),
+.shell-rail:not(:has([aria-expanded='true']))
+  .shell-rail-item:not([aria-expanded]):is([data-named], [data-focus-visible]) {
+  overflow: visible;
+}
+.shell-rail:not(:has([aria-expanded='true']))
+  .shell-rail-item:not([aria-expanded]):is([data-named], [data-focus-visible])
+  .shell-rail-label {
+  margin-left: var(--rail-pad);
+  padding: var(--space-1) calc(var(--space-1) * 2);
+  line-height: var(--label-line);
+  border-radius: var(--radius-inner);
+  background: var(--control-on);
+  color: var(--control-on-ink);
+  font-size: var(--text-label-size);
+  font-weight: var(--weight-regular);
+  pointer-events: none;
+}
+.shell-rail-item.shell-rail-item.ui-button {
+  align-self: flex-start;
+  width: calc(var(--rail-width) - var(--rail-pad) * 2);
+}
+/* The Branch: the Rail's card grows by a pane beside its icons, as the Peek's card grows by the Inspector. The icons keep their
+   column; the pane lies over the content and never pushes it (LUN-12.5). */
+.shell-branch {
+  position: absolute;
+  inset-block: 0;
+  left: var(--rail-width);
+  width: var(--branch-now);
+  padding: var(--gap-group);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+  overflow: auto;
+  scrollbar-width: none;
+  animation: shell-resolve var(--dur-reveal) var(--ease-std) var(--dur-state) both;
+}
+.shell-branch-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--control-gap);
+  padding-inline: var(--control-inset);
+}
+.shell-branch .ui-heading {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--text-app-title-size);
+  line-height: calc(var(--control-line-height) + var(--space-1));
+  letter-spacing: var(--text-title-tracking);
+}
+.shell-branch-list {
+  display: flex;
+  flex-direction: column;
+}
+.shell-branch-choice.ui-button {
+  max-width: none;
+  justify-content: flex-start;
+  min-height: var(--control-height);
+  padding-inline: var(--control-inset);
+  line-height: var(--control-line-height);
+  border-radius: var(--radius-inner);
+}
+/* Its splitter straddles the outer edge; the half inside the card takes the pointer. */
+.shell-branch-splitter {
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  right: 0;
+  width: var(--splitter-size);
+  display: flex;
+  transform: translateX(50%);
+}
+/* While it is dragged the width follows the pointer, not the panel's motion. */
+.shell-rail:has(.shell-branch-splitter [data-dragging]) {
+  transition: none;
+}
+/* everything above the foot scrolls when it does not fit, and the foot keeps its place. The area reaches past the Rail
+   by the Branch's width so a named item's tag (LUN-12.26) still shows beside it; only the items take the pointer, so the reach never
+   covers the content. Where more lies beyond an edge, that edge fades over a control's height. The mask only uses alpha. */
+.shell-rail-scroll {
+  --rail-tag-room: var(--branch-width);
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--control-between);
+  padding: calc(var(--focus-width) + var(--focus-offset));
+  margin: calc(-1 * (var(--focus-width) + var(--focus-offset)));
+  margin-right: calc(var(--rail-tag-room) * -1);
+  padding-right: var(--rail-tag-room);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  pointer-events: none;
+}
+.shell-rail-scroll::-webkit-scrollbar {
+  display: none;
+}
+.shell-rail-scroll :is(.shell-rail-item, .shell-rail-group) {
+  pointer-events: auto;
+}
+.shell-rail-scroll[data-above] {
+  mask-image: linear-gradient(to bottom, transparent, var(--text-primary) var(--control-height));
+}
+.shell-rail-scroll[data-below] {
+  mask-image: linear-gradient(to top, transparent, var(--text-primary) var(--control-height));
+}
+.shell-rail-scroll[data-above][data-below] {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    var(--text-primary) var(--control-height),
+    var(--text-primary) calc(100% - var(--control-height)),
+    transparent
+  );
+}
+.shell-rail-foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--control-between);
+  margin-top: auto;
+}
+/* A Workspace's overlays (z-index inside it) must never paint over a Stage that comes after it. */
+/* VW4: every Workspace keeps `--pad-settings` to the Rail and to the Peek; a Stage fills the full area. */
+.shell-workspace:not(.shell-stage) {
+  left: calc(var(--workspace-inset) - var(--shell-gap) + var(--pad-settings));
+  right: calc(var(--workspace-inset) - var(--shell-gap) + var(--pad-settings));
+}
+.shell-workspace {
+  isolation: isolate;
+  position: absolute;
+  left: var(--workspace-inset);
+  right: var(--workspace-inset);
+  top: var(--shell-edge);
+  bottom: var(--workspace-anchor-bottom);
+  overflow: auto;
+  outline: none;
+}
+.shell-workspace:focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+/* A layer's heading takes focus when it opens and draws no ring (LUN-11.6): the Stage's title and an Inspector section's. */
+.shell-stage h1[tabindex='-1']:focus-visible,
+.shell-inspector-section h2[tabindex='-1']:focus-visible {
+  outline: none;
+}
+.shell-stage-bare.shell-stage {
+  bottom: var(--shell-edge);
+  padding: 0;
+  overflow: hidden;
+}
+.shell-stage {
+  padding: var(--pad-settings);
+  background: var(--surface-raised);
+  border-radius: var(--radius-surface);
+  box-shadow: var(--shadow-raised-hover);
+}
+/* The splitter straddles the Inspector's inner edge; the frame keeps its box. */
+.shell-inspector-splitter {
+  position: absolute;
+  inset-block: 0;
+  right: calc(var(--peek-width) + var(--inspector-now));
+  width: var(--splitter-size);
+  display: flex;
+  transform: translateX(50%);
+  z-index: 1;
+}
+.shell-composite {
+  position: absolute;
+  top: var(--shell-edge);
+  right: var(--shell-edge);
+  bottom: var(--shell-edge);
+  width: var(--peek-width);
+  background: var(--surface-raised);
+  border-radius: var(--radius-surface);
+  box-shadow: var(--shadow-raised-hover);
+}
+/* LUN-17.9: an empty Peek (`data-peek-empty`, value from peek-empty.ts) keeps its card, goes quiet or gives its width away. */
+.shell[data-peek-empty='quiet'] .shell-composite {
+  background: none;
+  box-shadow: none;
+}
+.shell[data-peek-empty='wide'] .shell-composite {
+  display: none;
+}
+.shell[data-peek-empty='wide'] .shell-workspace,
+.shell[data-peek-empty='wide'] .shell-anchor-frame {
+  right: var(--shell-edge);
+}
+.shell-peek {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  width: var(--peek-width);
+  padding: var(--rail-pad);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--control-between);
+}
+/* LUN-12.15: the commit and the trash in two slots that keep their place at the bottom of the Peek. */
+.shell-peek-foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--control-between);
+}
+.shell-peek-slot {
+  position: relative;
+  min-width: var(--control-height);
+  min-height: var(--control-height);
+  display: grid;
+  place-items: center;
+}
+/* With the Inspector open the commit and the trash run from their slots across it as bars with their names; the Inspector ends above. */
+.shell-peek-bar.ui-button {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  width: calc(var(--inspector-now) + var(--peek-width) - var(--rail-pad) * 2);
+  min-height: var(--control-height);
+  justify-content: space-between;
+  white-space: nowrap;
+  /* The name starts on the line of the Inspector's text: the inner edge of a block (LUN-12.16). */
+  padding-left: calc(var(--gap-group) - var(--rail-pad) + var(--control-inset));
+}
+/* LUN-12.40: a small divider between two groups of the Rail's bottom block or of the Peek's actions. */
+.shell-divider {
+  flex: none;
+  /* Centred under the icons of the Rail and the Peek (owner, 2026-11-19). */
+  align-self: center;
+  width: var(--control-line-height);
+  height: var(--line-width);
+  background: var(--line);
+}
+.shell-peek-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--control-between);
+}
+.shell-inspector-frame {
+  position: absolute;
+  inset-block: 0;
+  right: var(--peek-width);
+  width: var(--inspector-now);
+  min-width: var(--inspector-min);
+  max-width: var(--inspector-max);
+  overflow: auto;
+  scroll-snap-type: y mandatory;
+  /* LUN-12.25: no scrollbar; the line in the active section icon shows how far a section is scrolled. */
+  scrollbar-width: none;
+}
+.shell[data-inspected] .shell-inspector-frame {
+  bottom: calc(var(--rail-pad) + var(--control-height) * 2 + var(--control-between) * 2);
+}
+.shell-inspector-frame[hidden] {
+  display: none;
+}
+.shell-inspector-context {
+  height: 100%;
+}
+.shell-inspector-section {
+  height: 100%;
+  min-height: 100%;
+  padding: var(--gap-group);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+}
+.shell-inspector-section .ui-heading {
+  margin: 0;
+  font-size: var(--text-app-title-size);
+  line-height: calc(var(--control-line-height) + var(--space-1));
+  letter-spacing: var(--text-title-tracking);
+}
+.shell-inspector-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: none;
+  /* LUN-11.5: a ring stands outside its control; a scrolling part keeps that room on every side and gives it back, so no ring is
+     cut and nothing moves. The same in the Rail and a Stage's body. */
+  padding: calc(var(--focus-width) + var(--focus-offset));
+  margin: calc(-1 * (var(--focus-width) + var(--focus-offset)));
+}
+/* LUN-12.16: every text starts on one line, the inner edge of a block. Text without a block moves in by the block's inset, so a block
+   hangs out towards the card's edge. */
+.shell-inspector-head,
+.shell-inspector-body .stage-group > :is(.stage-heading, p) {
+  padding-inline: var(--control-inset);
+}
+/* Fields and bare rows hang out, their text on the text edge (IN2, LUN-12.16): buttons and icon buttons stand on the edge itself; a
+   text button puts its words there; in a row of icon buttons only the first moves in. */
+.shell-inspector-body .ui-button:not(.ui-select-trigger, [data-variant='text']) {
+  margin-inline-start: var(--control-inset);
+}
+.shell-inspector-body .ui-button[data-variant='text'] {
+  margin-inline-start: calc(var(--control-inset) - var(--space-1));
+}
+.shell-inspector-body * + .ui-button.ui-icon-button {
+  margin-inline-start: 0;
+}
+/* Groups in a section stand a section gap apart (LUN-12.16). */
+.shell-inspector-body > .stage-group + .stage-group {
+  margin-block-start: var(--gap-section);
+}
+/* The Rail and the Peek are cards around buttons a control high; their icons are a text line, as in every button (LUN-17.5). */
+:is(.shell-peek, .shell-rail) .ui-button.ui-icon-button {
+  width: var(--control-height);
+  height: var(--control-height);
+}
+:is(.shell-peek, .shell-rail) .ui-button .ui-icon,
+.shell-rail-icon .ui-icon {
+  width: var(--control-line-height);
+  height: var(--control-line-height);
+}
+/* LUN-5.2: an icon or a bar at the card's edge follows the card's corner, outer radius minus the Rail's padding (the inner radius at every size). */
+:is(.shell-peek, .shell-rail) .ui-button {
+  border-radius: max(var(--radius-none), calc(var(--radius-surface) - var(--rail-pad)));
+}
+.shell-section-icon {
+  position: relative;
+  display: flex;
+}
+/* The line lane (LUN-17.28): inside the button, its surface outside the line, the ends 4 px from the edges. */
+.shell-section-line {
+  position: absolute;
+  top: var(--space-1);
+  bottom: var(--space-1);
+  right: var(--line-air);
+  width: calc(var(--line-width) * 2);
+  pointer-events: none;
+}
+.shell-section-line::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--control-on-ink);
+  opacity: 0.25;
+}
+.shell-section-progress {
+  position: absolute;
+  inset: 0;
+  transform-origin: top;
+  background: var(--control-on-ink);
+}
+/* LUN-9.8: the dwell. A line on the icon fills once, evenly, because it shows time passing; then the section shows. It never loops
+   and does not run back: leaving the icon takes it away at once. */
+.shell-section-charge::before,
+.shell-section-charge .shell-section-progress {
+  background: var(--text-primary);
+}
+.shell-section-charge .shell-section-progress {
+  animation: shell-dwell var(--dur-dwell) linear both;
+}
+@keyframes shell-dwell {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.shell-anchor-frame {
+  position: absolute;
+  left: var(--workspace-inset);
+  right: var(--workspace-inset);
+  bottom: var(--shell-edge);
+  width: min(var(--anchor-width), calc(100% - var(--workspace-inset) * 2));
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  box-sizing: border-box;
+  padding: var(--control-between);
+  cursor: text;
+  border-radius: var(--radius-surface);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-raised-hover);
+  overflow: hidden;
+}
+.shell[data-inspected] .shell-composite {
+  width: calc(var(--peek-width) + var(--inspector-now));
+}
+/* LUN-12.5: in Peek mode the Inspector lies over the Workspace, which keeps its width; in Fixed mode the Workspace gives way. */
+.shell[data-inspected][data-inspector-mode='fixed'] .shell-workspace {
+  right: calc(var(--workspace-inspected-inset) - var(--shell-gap) + var(--pad-settings));
+}
+.shell-anchor-frame:not([data-open]) {
+  display: var(--anchor-closed-display);
+}
+.shell-anchor-frame[hidden] {
+  display: none;
+}
+.shell[data-inspected][data-inspector-mode='fixed'] .shell-anchor-frame {
+  right: var(--workspace-inspected-inset);
+}
+.shell[data-inspected][data-inspector-mode='fixed'] .shell-anchor-frame:not([data-open]) {
+  width: min(
+    var(--anchor-width),
+    calc(100% - var(--workspace-inset) - var(--workspace-inspected-inset))
+  );
+}
+/* LUN-12.28: taken, the Anchor is wider (640 at size L, `--anchor-open-width`). It grows as the toolbar search does (LUN-11.20:
+   `--dur-reveal`, `--ease-std`), without overshoot (LUN-9.4). */
+.shell-anchor-frame[data-open] {
+  width: min(var(--anchor-open-width), calc(100% - var(--workspace-inset) * 2));
+}
+.shell-rail-action {
+  display: contents;
+}
+/* LUN-17.2: the search is a Rail icon at size XS only. */
+.shell-rail-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+/* LUN-12.23: the line that joins one step icon to the one above, in the gap between them, centred on the icon column. */
+.shell-rail-step > .flow-line {
+  --flow-start: scaleY(0);
+  position: absolute;
+  top: calc(var(--control-between) * -1);
+  left: calc((var(--rail-width) - var(--rail-pad) * 2 - var(--graph-edge-width)) / 2);
+  width: var(--graph-edge-width);
+  height: var(--control-between);
+}
+.shell-rail-search {
+  display: var(--rail-search-display);
+}
+/* LUN-9.9: the Peek's card grows in `--dur-panel` and goes back in `--dur-reveal`, and the Workspace follows it. What the card holds
+   resolves by opacity in `--dur-reveal`, starting `--dur-state` after the card. No slide, no overshoot. */
+.shell-composite {
+  transition: width var(--dur-reveal) var(--ease-std);
+}
+.shell-workspace,
+.shell-anchor-frame {
+  transition:
+    right var(--dur-reveal) var(--ease-std),
+    width var(--dur-reveal) var(--ease-std);
+}
+.shell[data-inspected] :is(.shell-composite, .shell-workspace) {
+  transition-duration: var(--dur-panel);
+}
+.shell[data-inspector-mode='peek'] .shell-inspector-frame:not([hidden]),
+.shell[data-inspector-mode='peek'] .shell-peek-bar {
+  animation: shell-resolve var(--dur-reveal) var(--ease-std) var(--dur-state) both;
+}
+@keyframes shell-resolve {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shell-rail {
+    transition-duration: var(--dur-reduced);
+  }
+  .shell-composite,
+  .shell-workspace,
+  .shell-anchor-frame,
+  .ui-command-search,
+  .ui-command-icon,
+  .ui-command-results {
+    transition: none;
+  }
+  .shell[data-inspector-mode='peek'] .shell-inspector-frame:not([hidden]),
+  .shell[data-inspector-mode='peek'] .shell-peek-bar,
+  .shell-branch,
+  .shell-section-charge .shell-section-progress {
+    animation: none;
+  }
+}
+.shell-document {
+  background: var(--surface-page);
+  border-radius: var(--radius-surface);
+}
+.shell-workspace[hidden] {
+  display: none;
+}
+
+/* The choices a Peek action opens: checkbox rows, one under the other. */
+.shell-peek-choices {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-1);
+  outline: none;
+}
+
+/* The Anchor as one object (LUN-12.28): a card around one field, --control-between of it on every side. At rest: the bar. Taken:
+   wider, its icon inverted, the field a well, the results on the same card above it. */
+.shell-anchor-frame {
+  --anchor-corner: max(var(--radius-none), calc(var(--radius-surface) - var(--control-between)));
+}
+.ui-command-search {
+  display: flex;
+  align-items: center;
+  gap: var(--control-gap);
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  flex: none;
+  height: var(--control-height);
+  padding-inline: 0 var(--control-inset);
+  border-radius: var(--anchor-corner);
+  font-size: var(--text-app-body-size);
+  transition: box-shadow var(--dur-state) var(--ease-std);
+}
+/* The icon sits in a square as high as the field that follows the card's corner; taken, it is inverted like every current thing
+   (LUN-12.12). */
+.ui-command-icon {
+  flex: none;
+  width: var(--control-height);
+  height: var(--control-height);
+  display: grid;
+  place-items: center;
+  border-radius: var(--anchor-corner);
+  transition:
+    background-color var(--dur-state) var(--ease-std),
+    color var(--dur-state) var(--ease-std);
+}
+.shell-anchor-frame[data-open] .ui-command-icon {
+  background: var(--control-on);
+  color: var(--control-on-ink);
+}
+.shell-anchor-frame[data-open] .ui-command-icon .ui-icon {
+  color: var(--control-on-ink);
+}
+/* Taken, the field is a well in the card: white with the inset shadow, as every input is (LUN-12.13), so the results above read as
+   what was found and the well as where one writes. The icon and the text do not move within it. */
+.shell-anchor-frame[data-open] .ui-command-search {
+  box-shadow: var(--shadow-field-inset);
+}
+/* What is searched is said once, at the end, in the text colour. */
+.ui-command-context {
+  color: var(--text-primary);
+  font-size: var(--text-label-size);
+  line-height: var(--label-line);
+  white-space: nowrap;
+  max-width: 40%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ui-command-input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: var(--control-height);
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  line-height: var(--control-line-height);
+}
+/* No ring on the field: the inverted icon, the wider bar and the caret show that it is taken (LUN-12.28). */
+.ui-command-input:focus-visible {
+  outline: none;
+}
+/* The browser's own clear mark does not belong to the bar; the field has its cross. */
+.ui-command-input::-webkit-search-cancel-button {
+  display: none;
+}
+/* The results stay in the page so that they can fold away; closed, they are out of reach (`inert`). */
+.ui-command-results {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-reveal) var(--ease-std);
+}
+.ui-command-results[data-listed] {
+  grid-template-rows: 1fr;
+}
+.ui-command-results-inner {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.ui-command-results[data-listed] .ui-command-results-inner {
+  padding-bottom: var(--control-between);
+}
+.ui-command-list {
+  max-height: calc(var(--control-height) * 8);
+  overflow: auto;
+  outline: none;
+  scrollbar-width: none;
+}
+/* Results are rows a control high; their text, and a group's name, stand on the edge of the text typed. */
+.ui-command-result,
+.ui-command-group,
+.ui-command-empty {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: var(--control-height);
+  margin: 0;
+  padding: var(--control-pad) var(--control-inset) var(--control-pad)
+    calc(var(--control-height) + var(--control-gap));
+  color: var(--text-primary);
+  font-size: var(--text-app-body-size);
+  line-height: var(--control-line-height);
+}
+.ui-command-group {
+  font-size: var(--text-label-size);
+  font-weight: var(--weight-strong);
+}
+.ui-command-result {
+  width: 100%;
+  border-radius: var(--radius-inner);
+  outline: none;
+  white-space: normal;
+  text-align: left;
+}
+.ui-command-result:hover,
+.ui-command-result[data-focused],
+.ui-command-result[aria-selected='true'] {
+  background: var(--surface-selected);
+}
+.ui-command-result[aria-disabled='true'] {
+  color: var(--text-secondary);
+  opacity: 1;
+}
+.ui-command-results-inner > .ui-button {
+  align-self: flex-start;
+  margin-inline-start: calc(var(--control-height) + var(--control-gap) - var(--space-1));
+}
+/* Forced colours drop the grounds that say what is taken and what is current: an outline says it there. */
+@media (forced-colors: active) {
+  .shell-anchor-frame[data-open] .ui-command-icon,
+  .ui-command-result[aria-selected='true'] {
+    outline: var(--focus-width) solid Highlight;
+    outline-offset: calc(var(--focus-width) * -1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-command-search,
+  .ui-command-icon,
+  .ui-command-results {
+    transition: none;
+  }
+}

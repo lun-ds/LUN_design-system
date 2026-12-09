@@ -1,0 +1,12 @@
+The rules (ai/), the identity (identity/) and the documentation (docs/, the README files, CHANGELOG.md) of LUN are
+licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+Copyright 2026 Fabian Schmidt
+
+You may share and adapt them for any purpose, also commercially, as long as you give appropriate credit, link to the
+licence and say whether you changed something.
+
+Credit: "LUN design system by Fabian Schmidt, https://github.com/lun-ds/LUN_design-system, CC BY 4.0".
+
+The full text of the licence: https://creativecommons.org/licenses/by/4.0/legalcode
+SPDX-License-Identifier: CC-BY-4.0

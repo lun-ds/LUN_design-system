@@ -1,0 +1,1504 @@
+/*
+ * @lun-ds/web: the look of LUN's web components (LUN-18.2). Classes carry the prefix `lun-`, state is an attribute, every
+ * value is a token. The sizes are the desktop's px system (LUN-17.31, LUN-18.5): heights, insets and gaps come from
+ * `@lun-ds/tokens/density.css` (M by default, `data-density` changes it for what stands in an element), the type from the
+ * desktop's scale, weights by their job (LUN-3.12). The one measure of its own is H0, the web's largest type. The markup each
+ * class expects is a fixture in contract/.
+ */
+
+/* An icon is as high as a text line (LUN-17.31). */
+.lun-icon {
+  flex: none;
+  display: block;
+  width: var(--control-line-height);
+  height: var(--control-line-height);
+}
+
+/* Button: a <button> or an <a>, a control high (LUN-17.31); a size is the size of what it stands in (`data-density`). */
+.lun-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--control-gap);
+  min-height: var(--control-height);
+  padding: var(--control-pad) var(--control-inset);
+  border: 0;
+  border-radius: var(--radius-inner);
+  font-family: var(--font-family);
+  font-size: var(--text-app-body-size);
+  font-weight: var(--weight-medium);
+  line-height: var(--control-line-height);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: box-shadow var(--dur-state) var(--ease-std);
+}
+.lun-button[data-variant='primary'] {
+  background: var(--action);
+  color: var(--action-ink);
+}
+.lun-button[data-variant='solid'] {
+  background: var(--control-on);
+  color: var(--control-on-ink);
+}
+.lun-button[data-variant='danger'] {
+  background: var(--signal-danger);
+  color: var(--signal-danger-ink);
+}
+.lun-button[data-variant='ghost'] {
+  background: var(--surface-block);
+  color: var(--text-primary);
+}
+.lun-button[data-variant='text'] {
+  background: transparent;
+  color: var(--text-primary);
+}
+.lun-button[data-variant='text']:hover {
+  background: var(--surface-selected);
+}
+.lun-button:not([data-variant='text']):hover {
+  box-shadow: var(--shadow-raised-hover);
+}
+.lun-button:focus-visible,
+.lun-breadcrumb a:focus-visible,
+.lun-pagination a:focus-visible,
+.lun-footer a:focus-visible,
+.lun-header a:focus-visible,
+.lun-header button:focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* Breadcrumb: the current page is medium and not a link; the way back is a text button's row. */
+.lun-breadcrumb-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--control-between);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-family);
+  font-size: var(--text-app-body-size);
+}
+.lun-breadcrumb-item {
+  display: flex;
+  align-items: center;
+  gap: var(--control-between);
+}
+.lun-breadcrumb-item a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+  padding-inline: var(--space-1);
+  border-radius: var(--radius-inner);
+  color: var(--text-primary);
+  line-height: var(--control-line-height);
+  text-decoration: none;
+}
+.lun-breadcrumb-item a:hover {
+  background: var(--surface-selected);
+}
+.lun-breadcrumb-item [aria-current='page'] {
+  font-weight: var(--weight-medium);
+}
+
+/* Pagination: every page a square a control high; the current page inverts; a gap is plain dots. */
+.lun-pagination {
+  display: flex;
+  align-items: center;
+  gap: var(--control-between);
+  font-family: var(--font-family);
+  font-size: var(--text-app-body-size);
+}
+.lun-pagination-page,
+.lun-pagination-step {
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  border-radius: var(--radius-inner);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: background var(--dur-state) var(--ease-std);
+}
+.lun-pagination-page:hover,
+.lun-pagination-step:hover {
+  background: var(--surface-selected);
+}
+.lun-pagination-page[aria-current='page'] {
+  background: var(--control-on);
+  color: var(--control-on-ink);
+  font-weight: var(--weight-medium);
+}
+.lun-pagination-gap {
+  width: var(--control-line-height);
+  text-align: center;
+}
+
+/* Footer: on the inverted ground; the bottom stays free under a floating anchor (data-anchor-zone). */
+.lun-footer {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-section);
+  padding: calc(var(--gap-section) * 2) var(--pad-settings);
+  background: var(--control-on);
+  color: var(--control-on-ink);
+  font-family: var(--font-family);
+  font-size: var(--text-app-body-size);
+}
+.lun-footer[data-anchor-zone] {
+  padding-block-end: calc(var(--pad-settings) + var(--web-anchor-zone));
+}
+.lun-footer-main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(calc(var(--control-height) * 6), 100%), 1fr));
+  gap: var(--gap-section);
+  align-items: start;
+}
+.lun-footer-brand {
+  margin: 0;
+  font-size: var(--text-stage-title-size);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--text-title-tracking);
+  line-height: var(--text-section-leading);
+}
+.lun-footer ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lun-footer-column {
+  flex-direction: column;
+  gap: var(--control-between);
+}
+.lun-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+  color: inherit;
+  line-height: var(--control-line-height);
+  text-decoration: none;
+}
+.lun-footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+}
+.lun-footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--gap-section);
+}
+.lun-footer-legal-links {
+  flex-wrap: wrap;
+  gap: 0 var(--gap-group);
+}
+.lun-footer-legal a,
+.lun-footer-note {
+  color: var(--n300);
+  font-size: var(--text-label-size);
+}
+.lun-footer-note {
+  margin: 0;
+}
+
+/* Project card (LUN-18.9): a tile like a widget of the desktop (LUN-11.71): raised, with the card's one shadow, the picture above and the
+   words below, nothing over the picture. The words stand one inset in from the card's own air (LUN-7.13). The whole card is one link, the title's; under the pointer or the focus the surface
+   turns to the selected one, as every surface of LUN does. */
+.lun-project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-surface);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-card);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+}
+.lun-project-card:is(:hover, :focus-within) {
+  background: var(--surface-selected);
+}
+.lun-project-card-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.lun-project-card[data-ratio='1-1'] .lun-project-card-image {
+  aspect-ratio: 1;
+}
+.lun-project-card[data-ratio='3-2'] .lun-project-card-image {
+  aspect-ratio: 3 / 2;
+}
+.lun-project-card[data-ratio='16-9'] .lun-project-card-image {
+  aspect-ratio: 16 / 9;
+}
+.lun-project-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: calc(var(--control-between) + var(--control-inset));
+}
+.lun-project-card-category {
+  margin: 0 0 var(--label-gap);
+  font-size: var(--text-label-size);
+  line-height: var(--text-control-leading);
+}
+.lun-project-card-title {
+  margin: 0;
+  font-size: var(--text-app-title-size);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--text-title-tracking);
+  line-height: var(--text-section-leading);
+}
+.lun-project-card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+.lun-project-card-title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.lun-project-card-description {
+  margin: var(--control-between) 0 0;
+  font-size: var(--text-app-body-size);
+  line-height: var(--text-body-leading);
+}
+/* The sign of what a click does: a text button's measures on a surface that is the whole card, so it is no control of its own. */
+.lun-project-card-action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--control-gap);
+  margin-top: auto;
+  padding-top: var(--gap-group);
+  font-size: var(--text-app-body-size);
+  font-weight: var(--weight-medium);
+  line-height: var(--control-line-height);
+}
+.lun-project-card:is(:hover, :focus-within) .lun-project-card-action {
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+}
+.lun-project-card:has(a:focus-visible) {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+.lun-project-card a:focus-visible {
+  outline: none;
+}
+
+/* Header (LUN-18.8): on every width the navigation is a layer that the menu button opens (no script): the page colour over the whole
+   screen, the links in H1, the one action at the foot. It comes in by a fade. */
+.lun-header {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-section);
+  min-height: calc(var(--control-height) * 2);
+  padding-inline: var(--pad-settings);
+  font-family: var(--font-family);
+  color: var(--text-primary);
+}
+.lun-header[data-tone='light']:not([data-scrolled]) {
+  color: var(--n000);
+}
+.lun-header-brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+  color: inherit;
+  font-size: var(--text-app-title-size);
+  font-weight: var(--weight-strong);
+  letter-spacing: 0.06em;
+  text-decoration: none;
+}
+.lun-header-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--control-gap);
+  min-height: var(--control-height);
+  color: var(--text-primary);
+  font-size: var(--text-stage-title-size);
+  letter-spacing: var(--text-title-tracking);
+  line-height: var(--text-section-leading);
+  text-decoration: none;
+}
+.lun-header-link:hover {
+  text-decoration: underline;
+  text-decoration-thickness: var(--focus-width);
+  text-underline-offset: var(--space-1);
+}
+.lun-header-link[aria-current='page'] {
+  font-weight: var(--weight-medium);
+}
+/* The page the reader is on carries a dot after its name, as a state does on the desktop (a dot is `--space-1` twice). */
+.lun-header-link[aria-current='page']::after {
+  content: '';
+  flex: none;
+  width: calc(var(--space-1) * 2);
+  height: calc(var(--space-1) * 2);
+  border-radius: var(--radius-inner);
+  background: var(--control-on);
+}
+.lun-header-action {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: var(--control-height);
+  padding: var(--control-pad) var(--control-inset);
+  border-radius: var(--radius-inner);
+  background: var(--action);
+  color: var(--action-ink);
+  font-size: var(--text-app-body-size);
+  font-weight: var(--weight-medium);
+  line-height: var(--control-line-height);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.lun-header-toggle,
+.lun-header-close {
+  display: grid;
+  place-items: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.lun-header-toggle:hover,
+.lun-header-close:hover {
+  background: var(--surface-selected);
+  color: var(--text-primary);
+}
+.lun-header[data-tone='light']:not([data-scrolled]) .lun-header-toggle:hover {
+  background: var(--n800);
+  color: var(--n000);
+}
+.lun-header-nav {
+  box-sizing: border-box;
+  color: var(--text-primary);
+  opacity: 0;
+  transition:
+    opacity var(--dur-panel) var(--ease-std),
+    overlay var(--dur-panel) allow-discrete,
+    display var(--dur-panel) allow-discrete;
+}
+/* The layer: the whole screen on the page colour, in the top layer so it covers the toggle; it brings its own close. */
+.lun-header-nav:popover-open {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--control-between);
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: calc(var(--control-height) * 2 + var(--gap-section)) var(--pad-settings)
+    var(--pad-settings);
+  border: 0;
+  overflow-y: auto;
+  background: var(--surface-page);
+  opacity: 1;
+}
+@starting-style {
+  .lun-header-nav:popover-open {
+    opacity: 0;
+  }
+}
+/* The close stands where the toggle stood, so that one button seems to turn into the other: half of what the header is higher than a
+   button from the top, the page's edge from the side. */
+.lun-header-nav .lun-header-close {
+  position: absolute;
+  top: calc(var(--control-height) / 2);
+  inset-inline-end: var(--pad-settings);
+}
+.lun-header-nav .lun-header-action {
+  margin-top: auto;
+}
+/* The page behind a layer does not scroll. */
+body:has(.lun-header-nav:popover-open) {
+  overflow: hidden;
+}
+/* Scroll behaviour (LUN-18.8): `data-scroll` names it, and it only adds to a header that already works (LUN-18.3): the module sets
+   `data-ready`, and without it the header is static. Every kind stays at the top of the screen, bare while the page is at its top
+   and on the page surface once it has scrolled (`data-scrolled`). */
+.lun-header[data-ready] {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  transition:
+    background var(--dur-panel) var(--ease-std),
+    min-height var(--dur-panel) var(--ease-std),
+    transform var(--dur-panel) var(--ease-std);
+}
+.lun-header[data-ready][data-scrolled] {
+  background: var(--surface-page);
+}
+/* condense: the bar gets lower and the name smaller while the page is not at its top. */
+.lun-header[data-ready][data-scroll='condense'][data-scrolled] {
+  min-height: calc(var(--control-height) + var(--control-between) * 2);
+}
+.lun-header[data-ready][data-scroll='condense'][data-scrolled] .lun-header-brand {
+  font-size: var(--text-section-size);
+}
+/* hide: the bar leaves while the reader scrolls down and returns at the first move up, at the top and where the keyboard is. */
+.lun-header[data-ready][data-scroll='hide'][data-hidden]:not(:focus-within) {
+  transform: translateY(-100%);
+}
+/* float: the name goes with the page, the menu button stays, as a button that floats (a raised surface under it). */
+.lun-header[data-ready][data-scroll='float'][data-scrolled] {
+  background: transparent;
+  pointer-events: none;
+}
+.lun-header[data-ready][data-scroll='float'][data-scrolled] .lun-header-brand {
+  visibility: hidden;
+}
+.lun-header[data-ready][data-scroll='float'][data-scrolled] .lun-header-toggle {
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-card);
+  color: var(--text-primary);
+  pointer-events: auto;
+}
+.lun-header[data-ready][data-scroll='float'][data-scrolled] .lun-header-toggle:hover {
+  background: var(--surface-selected);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lun-button,
+  .lun-pagination-page,
+  .lun-pagination-step,
+  .lun-header[data-ready],
+  .lun-header-nav {
+    transition: none;
+  }
+}
+
+/* Field (LUN-11.3 to LUN-11.4, LUN-18.6): the name stays above the box on the web, the hint and the message under it, on the desktop's
+   measures: the box a control high, its text a line, the name one small line. The box is recessed as on the desktop, on the block
+   surface because a page stands on the page surface; focus is a line in the lane at its foot, an error the line in signal red (LUN-11.81). */
+.lun-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--label-gap);
+  min-width: 0;
+  font-family: var(--font-family);
+}
+.lun-field-label {
+  color: var(--text-primary);
+  font-size: var(--text-label-size);
+  font-weight: var(--weight-strong);
+  line-height: var(--label-line);
+}
+/* The name stands in the empty box and moves above it with the first value or the caret, as on the desktop (LUN-11.3, LUN-18.6). No
+   script: an empty text box is known by its placeholder, an empty select by its empty choice. Where a browser cannot tell, the name
+   stays above. */
+.lun-field-label {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  transform-origin: left top;
+  transition:
+    transform var(--dur-state) var(--ease-std),
+    font-size var(--dur-state) var(--ease-std);
+}
+.lun-field:has(
+    > .lun-field-box > :is(input, textarea).lun-field-input:placeholder-shown:not(:focus)
+  )
+  > .lun-field-label,
+.lun-field:has(> .lun-field-box > select.lun-field-input > option[value='']:checked)
+  > .lun-field-label {
+  transform: translate(
+    var(--control-inset),
+    calc(var(--label-line) + var(--label-gap) + var(--control-pad))
+  );
+  font-size: var(--text-app-body-size);
+  font-weight: var(--weight-regular);
+  line-height: var(--control-line-height);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lun-field-label {
+    transition: none;
+  }
+}
+.lun-field-box {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--control-gap);
+  width: 100%;
+  min-height: var(--control-height);
+  padding: var(--control-pad) var(--control-inset);
+  border-radius: var(--radius-inner);
+  background: var(--surface-block);
+  box-shadow: var(--shadow-field-inset);
+  color: var(--text-primary);
+}
+.lun-field-box::after {
+  content: '';
+  position: absolute;
+  inset: auto var(--space-1) var(--line-air);
+  height: var(--progress-height);
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+}
+.lun-field-box:focus-within::after {
+  opacity: 1;
+}
+.lun-field-box:has([aria-invalid='true'])::after {
+  background: var(--signal-danger);
+  opacity: 1;
+}
+.lun-field-input {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--text-app-body-size);
+  line-height: var(--control-line-height);
+}
+textarea.lun-field-input {
+  min-height: calc(var(--control-line-height) * 4);
+  resize: vertical;
+}
+select.lun-field-input {
+  appearance: none;
+  cursor: pointer;
+  padding-inline-end: calc(var(--control-line-height) + var(--control-gap));
+}
+.lun-field-box:has(select) > .lun-icon {
+  position: absolute;
+  inset-inline-end: var(--control-inset);
+  pointer-events: none;
+}
+.lun-field-input::placeholder {
+  color: var(--text-tertiary);
+}
+.lun-field-hint,
+.lun-field-message {
+  margin: 0;
+  font-size: var(--text-label-size);
+  line-height: var(--text-control-leading);
+}
+.lun-field-hint {
+  color: var(--text-secondary);
+}
+.lun-field-message {
+  color: var(--text-danger);
+}
+/* A select has no caret to show focus: it keeps the ring for the keyboard (LUN-11.81). */
+.lun-field-box:has(select:focus-visible) {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* Checkbox (LUN-17.29): a row on the button's measures, bare at rest, the sign as high as the text line, the row answers as a whole. */
+.lun-check {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-grid;
+  grid-template-columns: var(--control-line-height) auto;
+  align-items: center;
+  gap: var(--control-gap);
+  min-height: var(--control-height);
+  padding-inline: var(--control-inset);
+  border-radius: var(--radius-inner);
+  font-family: var(--font-family);
+  font-size: var(--text-app-body-size);
+  line-height: var(--control-line-height);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.lun-check:hover {
+  background: var(--surface-selected);
+}
+.lun-check-input {
+  grid-area: 1 / 1;
+  appearance: none;
+  box-sizing: border-box;
+  width: var(--control-line-height);
+  height: var(--control-line-height);
+  margin: 0;
+  border-radius: var(--radius-inner);
+  background: var(--surface-block);
+  box-shadow: var(--shadow-field-inset);
+  cursor: inherit;
+}
+.lun-check:hover .lun-check-input {
+  background: var(--surface-page);
+}
+.lun-check-input:checked {
+  background: var(--control-on);
+}
+.lun-check > .lun-icon {
+  grid-area: 1 / 1;
+  color: var(--control-on-ink);
+  opacity: 0;
+  pointer-events: none;
+}
+.lun-check-input:checked + .lun-icon {
+  opacity: 1;
+}
+.lun-check:has(.lun-check-input:focus-visible) {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+.lun-check-input:focus-visible {
+  outline: none;
+}
+.lun-check-label {
+  grid-column: 2;
+}
+
+/* Search (LUN-11.88): the field with the search icon in front, which is the submit button; its name is the placeholder. */
+.lun-search {
+  margin: 0;
+  font-family: var(--font-family);
+}
+.lun-search .lun-field-box {
+  padding-inline-start: 0;
+}
+.lun-field-action {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--control-height);
+  height: var(--control-height);
+  margin-block: calc(var(--control-pad) * -1);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.lun-field-action:hover {
+  background: var(--surface-selected);
+}
+.lun-field-action:focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: calc(var(--focus-offset) * -1);
+}
+
+/* Section: a band with its heading (H1), on the system's edge and its spacing between topics. */
+.lun-section {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-section);
+  padding: calc(var(--gap-section) * 2) var(--pad-settings);
+  background: var(--surface-page);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+}
+.lun-section[data-tone='block'] {
+  background: var(--surface-block);
+}
+.lun-section[data-tone='inverse'] {
+  background: var(--control-on);
+  color: var(--control-on-ink);
+}
+.lun-section-title {
+  margin: 0;
+  font-size: var(--text-stage-title-size);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--text-title-tracking);
+  line-height: var(--text-section-leading);
+}
+.lun-section-body {
+  font-size: var(--text-app-body-size);
+  line-height: var(--text-body-leading);
+}
+.lun-section-body > :first-child {
+  margin-top: 0;
+}
+.lun-section-body > :last-child {
+  margin-bottom: 0;
+}
+
+/* Hero: the one h1 of a page in H0, the web's largest type, a line, the actions. */
+.lun-hero {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gap-section);
+  padding: calc(var(--gap-section) * 2) var(--pad-settings);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+}
+.lun-hero-title {
+  margin: 0;
+  font-size: var(--text-web-hero-size);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--text-web-hero-tracking);
+  line-height: var(--text-web-hero-leading);
+}
+.lun-hero-text {
+  max-width: 36ch;
+  margin: 0;
+  font-size: var(--text-app-title-size);
+  line-height: var(--text-body-leading);
+}
+.lun-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--control-between);
+}
+
+/* Showreel: a large surface, the screen less a margin of 3 % above, below and left and 12 % on the right, where the steps stand; it
+   grows with the screen up to a cap and is then centred. Slides lie on one another and the current one shows. */
+.lun-reel {
+  --lun-reel-edge: 3vw;
+  --lun-reel-side: max(12vw, calc(var(--space-9) * 1.25));
+  --lun-reel-marker: calc(var(--control-line-height) + var(--space-1) * 2);
+  --lun-reel-line: var(--line-width);
+  --lun-reel-from: scaleY(0);
+  --lun-reel-to: scaleY(1);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--lun-reel-side);
+  width: 100%;
+  max-width: calc(var(--space-9) * 16);
+  height: min(100vh, calc(var(--space-9) * 10));
+  margin-inline: auto;
+  padding: var(--lun-reel-edge) 0 var(--lun-reel-edge) var(--lun-reel-edge);
+  font-family: var(--font-family);
+  font-size: var(--text-app-body-size);
+  color: var(--text-primary);
+}
+/* Without the cap the reel fills any screen. */
+.lun-reel[data-cap='none'] {
+  max-width: none;
+  height: 100vh;
+}
+@supports (height: 100svh) {
+  .lun-reel {
+    height: min(100svh, calc(var(--space-9) * 10));
+  }
+}
+@supports (height: 100svh) {
+  .lun-reel[data-cap='none'] {
+    height: 100svh;
+  }
+}
+
+.lun-reel-view {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-surface);
+  background: var(--surface-block);
+}
+.lun-reel-slide {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--dur-panel) var(--ease-std),
+    visibility 0s linear var(--dur-panel);
+}
+.lun-reel-slide[data-active],
+.lun-reel:not([data-ready]) .lun-reel-slide:first-child,
+.lun-reel:not([data-ready]) .lun-reel-slide:target {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+.lun-reel:not([data-ready]):has(.lun-reel-slide:target) .lun-reel-slide:first-child:not(:target) {
+  visibility: hidden;
+  opacity: 0;
+}
+.lun-reel-media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lun-reel-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--gap-group);
+  min-width: 0;
+  padding-inline: var(--gap-group) var(--control-between);
+}
+/* The steps are the desktop Stepper's (LUN-11.98, LUN-11.64): a square marker with the number, the name beside it in the text colour,
+   one still line that joins the markers. The marker says the state: the current one is inverted, the ones before it are selected. The
+   segment under the current step fills for as long as the slide stays, and ends where the next step begins; it is no loop, the segments
+   go back at once when the reel starts again. */
+.lun-reel-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lun-reel-steps > li {
+  position: relative;
+}
+.lun-reel-step {
+  display: flex;
+  align-items: center;
+  gap: var(--control-gap);
+  min-height: var(--control-height);
+  color: var(--text-primary);
+  font-size: var(--text-app-body-size);
+  line-height: var(--control-line-height);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+.lun-reel-step:hover {
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+}
+.lun-reel-number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--lun-reel-marker);
+  height: var(--lun-reel-marker);
+  border-radius: var(--radius-inner);
+  background: var(--surface-block);
+  font-size: var(--text-label-size);
+  font-variant-numeric: tabular-nums;
+}
+.lun-reel-steps > li:has(~ li > [aria-current='true']) .lun-reel-number {
+  background: var(--surface-selected);
+}
+.lun-reel-step[aria-current='true'] {
+  font-weight: var(--weight-medium);
+}
+.lun-reel-step[aria-current='true'] .lun-reel-number {
+  background: var(--control-on);
+  color: var(--control-on-ink);
+}
+.lun-reel-steps > li:not(:last-child)::before,
+.lun-reel-steps > li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: calc((var(--lun-reel-marker) - var(--lun-reel-line)) / 2);
+  top: calc((var(--control-height) + var(--lun-reel-marker)) / 2);
+  width: var(--lun-reel-line);
+  height: calc(var(--control-height) - var(--lun-reel-marker) + var(--gap-group));
+}
+.lun-reel-steps > li:not(:last-child)::before {
+  background: var(--line);
+}
+.lun-reel-steps > li:not(:last-child)::after {
+  background: var(--text-primary);
+  transform: var(--lun-reel-from);
+  transform-origin: top left;
+}
+.lun-reel-steps > li:has(~ li > [aria-current='true'])::after {
+  transform: var(--lun-reel-to);
+}
+.lun-reel-steps > li:has(> [data-running])::after {
+  animation: lun-reel-fill var(--lun-reel-duration) linear forwards;
+}
+.lun-reel[data-paused] .lun-reel-steps > li:has(> [data-running])::after {
+  animation-play-state: paused;
+}
+@keyframes lun-reel-fill {
+  from {
+    transform: var(--lun-reel-from);
+  }
+  to {
+    transform: var(--lun-reel-to);
+  }
+}
+/* The pause stands in the steps' own measure (W9): a row a control high with a marker's square in it, so that it lines up with them. */
+.lun-reel-pause {
+  display: grid;
+  justify-items: start;
+  align-items: center;
+  align-self: flex-start;
+  box-sizing: border-box;
+  width: var(--control-height);
+  height: var(--control-height);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.lun-reel-pause > .lun-icon {
+  grid-area: 1 / 1;
+  box-sizing: border-box;
+  width: var(--lun-reel-marker);
+  height: var(--lun-reel-marker);
+  padding: var(--space-1);
+  border-radius: var(--radius-inner);
+  background: var(--surface-block);
+}
+.lun-reel-pause:hover > .lun-icon {
+  background: var(--surface-selected);
+}
+.lun-reel-pause[hidden] {
+  display: none;
+}
+.lun-reel-pause > .lun-icon {
+  grid-area: 1 / 1;
+}
+.lun-reel-pause[aria-pressed='false'] > .lun-icon:last-child,
+.lun-reel-pause[aria-pressed='true'] > .lun-icon:first-child {
+  display: none;
+}
+.lun-reel a:focus-visible,
+.lun-reel-pause:focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: calc(var(--focus-offset) * -1);
+}
+@media (max-width: 45rem) {
+  /* A narrow screen puts the steps under the picture, in a row that scrolls. */
+  .lun-reel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    padding: var(--lun-reel-edge);
+  }
+  .lun-reel-side {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    padding: var(--control-between) 0 0;
+  }
+  .lun-reel-steps {
+    flex-direction: row;
+    gap: var(--gap-group);
+    min-width: 0;
+    overflow-x: auto;
+  }
+  .lun-reel-step {
+    flex: none;
+  }
+  /* In a row there is no room for a line between markers: the segment is a bar under the step that is current. */
+  .lun-reel {
+    --lun-reel-from: scaleX(0);
+    --lun-reel-to: scaleX(1);
+  }
+  .lun-reel-steps > li:not(:last-child)::before {
+    display: none;
+  }
+  .lun-reel-steps > li:not(:last-child)::after,
+  .lun-reel-steps > li:last-child::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    width: auto;
+    height: var(--progress-height);
+    background: var(--text-primary);
+    transform: var(--lun-reel-from);
+    transform-origin: left;
+  }
+  .lun-reel-steps > li:has(~ li > [aria-current='true'])::after {
+    transform: var(--lun-reel-from);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lun-reel-slide {
+    transition: none;
+  }
+  .lun-reel-steps > li:has(> [data-running])::after {
+    animation: none;
+  }
+}
+
+/* Article (LUN-18.10): a post reads on one measure (--text-measure), in the page's text size, its title H1, its headings H2 and H3 in
+   the strong weight, no line and no grey. */
+.lun-article {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-section);
+  max-width: var(--text-measure);
+  font-family: var(--font-family);
+  font-size: var(--text-app-body-size);
+  color: var(--text-primary);
+}
+.lun-article-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+}
+.lun-article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--label-gap) var(--gap-group);
+  margin: 0;
+  font-size: var(--text-label-size);
+  line-height: var(--label-line);
+}
+.lun-article-category {
+  font-weight: var(--weight-medium);
+}
+.lun-article-date {
+  font-variant-numeric: tabular-nums;
+}
+.lun-article-title {
+  margin: 0;
+  font-size: var(--text-stage-title-size);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--text-title-tracking);
+  line-height: var(--text-section-leading);
+  overflow-wrap: break-word;
+}
+.lun-article-lede {
+  margin: 0;
+  font-size: var(--text-app-title-size);
+  line-height: var(--text-body-leading);
+}
+.lun-article-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+  line-height: var(--text-body-leading);
+}
+.lun-article-body > :is(p, ul, ol, h2, h3) {
+  margin: 0;
+}
+.lun-article-body > :is(h2, h3) {
+  margin-top: var(--gap-group);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--text-title-tracking);
+  line-height: var(--text-section-leading);
+}
+.lun-article-body > h2 {
+  font-size: var(--text-app-title-size);
+}
+.lun-article-body > h3 {
+  font-size: var(--text-section-size);
+}
+.lun-article-body > :is(ul, ol) {
+  padding-inline-start: var(--gap-section);
+}
+.lun-article-body a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+}
+.lun-article-body a:hover {
+  text-decoration-thickness: var(--focus-width);
+}
+.lun-article-body > :is(.lun-figure, .lun-quote) {
+  margin-block: var(--gap-group);
+}
+.lun-article-footer {
+  margin-top: var(--gap-group);
+}
+
+/* Quote: large type (H1's size, regular: it is said, not a title), the one who said it below; the words stand alone, so there is no
+   mark and no bar beside them. */
+.lun-quote {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+  margin: 0;
+  font-family: var(--font-family);
+  color: var(--text-primary);
+}
+.lun-quote-text {
+  margin: 0;
+}
+.lun-quote-text > p {
+  margin: 0;
+  font-size: var(--text-stage-title-size);
+  letter-spacing: var(--text-title-tracking);
+  line-height: var(--text-section-leading);
+}
+.lun-quote-source {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--label-gap) var(--gap-group);
+  font-size: var(--text-label-size);
+  line-height: var(--label-line);
+}
+.lun-quote-author {
+  font-weight: var(--weight-medium);
+}
+.lun-quote-role {
+  font-weight: var(--weight-regular);
+}
+
+/* Figure: the picture keeps its own shape unless a ratio is given; the caption is text in the text colour below it. */
+.lun-figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--control-between);
+  margin: 0;
+  font-family: var(--font-family);
+  color: var(--text-primary);
+}
+.lun-figure-media {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-surface);
+  object-fit: cover;
+}
+.lun-figure[data-ratio='4-5'] .lun-figure-media {
+  aspect-ratio: 4 / 5;
+}
+.lun-figure[data-ratio='1-1'] .lun-figure-media {
+  aspect-ratio: 1;
+}
+.lun-figure[data-ratio='3-2'] .lun-figure-media {
+  aspect-ratio: 3 / 2;
+}
+.lun-figure[data-ratio='16-9'] .lun-figure-media {
+  aspect-ratio: 16 / 9;
+}
+.lun-figure-caption {
+  font-size: var(--text-label-size);
+  line-height: var(--text-control-leading);
+}
+
+/* Tags: links as a button's measures on the block surface; the current one inverts and is medium (LUN-3.12, LUN-12.12). */
+.lun-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--control-between);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lun-tag {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--control-height);
+  padding: var(--control-pad) var(--control-inset);
+  border-radius: var(--radius-inner);
+  background: var(--surface-block);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  font-size: var(--text-app-body-size);
+  line-height: var(--control-line-height);
+  text-decoration: none;
+}
+.lun-tag:hover {
+  background: var(--surface-selected);
+}
+.lun-tag[aria-current='true'] {
+  background: var(--control-on);
+  color: var(--control-on-ink);
+  font-weight: var(--weight-medium);
+}
+.lun-tag:focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* Tabs: views of one thing. Bare at rest, the chosen tab inverts (LUN-11.13), they stand apart by the gap of blocks. Without a script
+   the first panel shows and a link shows its panel by :target, and the tab that is chosen is told by the same selector. */
+.lun-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+  font-family: var(--font-family);
+  font-size: var(--text-app-body-size);
+  color: var(--text-primary);
+}
+.lun-tabs-list {
+  display: flex;
+  gap: var(--gap-group);
+  max-width: 100%;
+  overflow-x: auto;
+}
+.lun-tab {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--control-height);
+  padding: var(--control-pad) var(--control-inset);
+  border-radius: var(--radius-inner);
+  color: inherit;
+  line-height: var(--control-line-height);
+  text-decoration: none;
+}
+.lun-tab:hover {
+  background: var(--surface-selected);
+}
+.lun-tab[aria-current='true'],
+.lun-tab[aria-selected='true'] {
+  background: var(--control-on);
+  color: var(--control-on-ink);
+  font-weight: var(--weight-medium);
+}
+.lun-tab:focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: calc(var(--focus-offset) * -1);
+}
+.lun-tabs:not([data-ready]) .lun-tabs-list ~ .lun-tab-panel {
+  display: none;
+}
+.lun-tabs:not([data-ready]) .lun-tabs-list + .lun-tab-panel,
+.lun-tabs:not([data-ready]) .lun-tab-panel:target {
+  display: block;
+}
+.lun-tabs:not([data-ready]):has(.lun-tab-panel:target)
+  .lun-tabs-list
+  + .lun-tab-panel:not(:target) {
+  display: none;
+}
+/* The chosen tab without a script: the first, or the one whose panel is the target (up to six; the panels follow at any number). */
+.lun-tabs:not([data-ready]):has(.lun-tab-panel:target) .lun-tab[aria-current='true'] {
+  background: transparent;
+  color: inherit;
+  font-weight: var(--weight-regular);
+}
+.lun-tabs:not([data-ready]):has(.lun-tab-panel:nth-of-type(1):target) .lun-tab:nth-child(1),
+.lun-tabs:not([data-ready]):has(.lun-tab-panel:nth-of-type(2):target) .lun-tab:nth-child(2),
+.lun-tabs:not([data-ready]):has(.lun-tab-panel:nth-of-type(3):target) .lun-tab:nth-child(3),
+.lun-tabs:not([data-ready]):has(.lun-tab-panel:nth-of-type(4):target) .lun-tab:nth-child(4),
+.lun-tabs:not([data-ready]):has(.lun-tab-panel:nth-of-type(5):target) .lun-tab:nth-child(5),
+.lun-tabs:not([data-ready]):has(.lun-tab-panel:nth-of-type(6):target) .lun-tab:nth-child(6) {
+  background: var(--control-on);
+  color: var(--control-on-ink);
+  font-weight: var(--weight-medium);
+}
+
+/* Video (LUN-18.11): the picture in its own shape and LUN's transport inside it, as the desktop's Player has it (LUN-12.34): an inverted
+   card `--control-between` from the picture's lower edge, shown while the video is paused and for three seconds after the pointer, a key
+   or the focus while it plays; hidden it keeps its place and the focus brings it back. Without a script none of this exists and the
+   browser's own controls stand. */
+.lun-video {
+  display: flex;
+  flex-direction: column;
+  gap: var(--control-between);
+  margin: 0;
+  font-family: var(--font-family);
+  color: var(--text-primary);
+}
+.lun-video-picture {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-surface);
+  background: var(--control-on);
+  color: var(--control-on-ink);
+  overflow: hidden;
+  container-type: inline-size;
+}
+.lun-video[data-ratio='4-5'] .lun-video-picture {
+  aspect-ratio: 4 / 5;
+}
+.lun-video[data-ratio='1-1'] .lun-video-picture {
+  aspect-ratio: 1;
+}
+.lun-video[data-ratio='3-2'] .lun-video-picture {
+  aspect-ratio: 3 / 2;
+}
+.lun-video-picture:fullscreen {
+  aspect-ratio: auto;
+  border-radius: var(--radius-none);
+}
+.lun-video-media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* The captions stand above the bar, in a card of the ink, and do not jump when the bar goes. */
+.lun-video-cue {
+  position: absolute;
+  inset: auto 0 calc(var(--control-height) + var(--control-between) * 4);
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 80%;
+  margin: 0 auto;
+  padding: var(--space-1) var(--control-between);
+  border-radius: var(--radius-inner);
+  background: var(--control-on);
+  color: var(--control-on-ink);
+  font-size: var(--text-app-body-size);
+  line-height: var(--text-control-leading);
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+}
+.lun-video-bar {
+  position: absolute;
+  inset: auto var(--control-between) var(--control-between);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--control-gap);
+  padding: var(--control-between);
+  border-radius: max(var(--radius-none), calc(var(--radius-surface) - var(--control-between)));
+  background: var(--control-on);
+  color: var(--control-on-ink);
+  font-size: var(--text-app-body-size);
+  transition: opacity var(--dur-panel) var(--ease-std);
+}
+.lun-video-bar[hidden] {
+  display: none;
+}
+.lun-video-bar[data-shown='false'] {
+  opacity: 0;
+  pointer-events: none;
+}
+.lun-video-bar:has(:focus-visible) {
+  opacity: 1;
+  pointer-events: auto;
+}
+.lun-video-bar button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  padding: 0;
+  border: 0;
+  border-radius: max(var(--radius-none), calc(var(--radius-surface) - var(--control-between) * 2));
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.lun-video-captions[hidden],
+.lun-video-full[hidden] {
+  display: none;
+}
+.lun-video-bar button:hover {
+  background: var(--surface-selected);
+  color: var(--text-primary);
+}
+.lun-video-bar button:focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: calc(var(--focus-width) * -1);
+}
+.lun-video-bar button > .lun-icon {
+  grid-area: 1 / 1;
+}
+.lun-video-play[aria-pressed='false'] > .lun-icon:last-child,
+.lun-video-play[aria-pressed='true'] > .lun-icon:first-child,
+.lun-video-sound[aria-pressed='false'] > .lun-icon:last-child,
+.lun-video-sound[aria-pressed='true'] > .lun-icon:first-child {
+  display: none;
+}
+/* What is switched on is drawn inverted again inside the inverted bar. */
+.lun-video-captions[aria-pressed='true'],
+.lun-video-sound[aria-pressed='true'] {
+  background: var(--control-on-ink);
+  color: var(--control-on);
+}
+.lun-video-time,
+.lun-video-length {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* The position: a track in the height of a progress line with room around it for the hand; the range on it is the native control. */
+.lun-video-position {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: var(--control-height);
+}
+.lun-video-position::before,
+.lun-video-fill {
+  content: '';
+  position: absolute;
+  inset: calc(50% - var(--progress-height) / 2) 0 auto 0;
+  height: var(--progress-height);
+  background: color-mix(in srgb, var(--control-on-ink) 30%, transparent);
+}
+.lun-video-fill {
+  right: auto;
+  width: calc(var(--lun-video-progress, 0) * 100%);
+  background: var(--control-on-ink);
+}
+.lun-video-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+.lun-video-range::-webkit-slider-runnable-track {
+  height: var(--control-height);
+  background: transparent;
+}
+.lun-video-range::-moz-range-track {
+  height: var(--control-height);
+  background: transparent;
+}
+/* The head is a square, as every point in LUN. */
+.lun-video-range::-webkit-slider-thumb {
+  appearance: none;
+  width: calc(var(--space-1) * 2);
+  height: calc(var(--space-1) * 2);
+  margin-top: calc((var(--control-height) - var(--space-1) * 2) / 2);
+  border: 0;
+  border-radius: var(--radius-none);
+  background: var(--control-on-ink);
+}
+.lun-video-range::-moz-range-thumb {
+  width: calc(var(--space-1) * 2);
+  height: calc(var(--space-1) * 2);
+  border: 0;
+  border-radius: var(--radius-none);
+  background: var(--control-on-ink);
+}
+.lun-video-range:focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: calc(var(--focus-width) * -1);
+}
+.lun-video-caption {
+  font-size: var(--text-label-size);
+  line-height: var(--text-control-leading);
+}
+/* A narrow picture puts the position above the buttons, so that no control goes. */
+@container (max-width: 30rem) {
+  .lun-video-bar {
+    flex-wrap: wrap;
+  }
+  .lun-video-position {
+    order: -1;
+    flex: 1 0 100%;
+  }
+  .lun-video-length {
+    margin-inline-end: auto;
+  }
+  .lun-video-cue {
+    bottom: calc(var(--control-height) * 2 + var(--control-between) * 4);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lun-video-bar {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .lun-video-bar {
+    border: var(--line-width) solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+}

@@ -1,0 +1,730 @@
+/* Stage templates (docs/design/TEMPLATES.md): layout only, in the tokens' words. */
+.stage-frame {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-section);
+}
+.stage-frame-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--label-gap);
+}
+.stage-frame-title {
+  margin: 0;
+  font-size: var(--text-stage-title-size);
+  line-height: var(--control-height);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--text-title-tracking);
+}
+.stage-frame-secondary {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-app-body-size);
+  line-height: var(--control-line-height);
+}
+/* LUN-17.33: one text edge in a Stage, as in the Inspector (LUN-12.16). Headings, the title among them, free text and buttons move in
+   by one inset; what is a block (a field, a row, a list, a table, a tile) stands on the edge itself. */
+:is(.stage-frame-head, .stage-note, .stage-section-head),
+:is(.stage-group, .stage-split-main, .stage-split-side, .stage-steps-body, .stage-detail-main)
+  > :is(h2, h3, p) {
+  padding-inline-start: var(--control-inset);
+}
+:is(.stage-group, .stage-steps-body, .stage-detail-main)
+  > .ui-button:not(.ui-select-trigger, [data-variant='text']) {
+  margin-inline-start: var(--control-inset);
+}
+:is(.stage-group, .stage-steps-body, .stage-detail-main) > .ui-button[data-variant='text'] {
+  margin-inline-start: calc(var(--control-inset) - var(--space-1));
+}
+/* LUN-17.12: only the Stage's title wears the title size. A heading under it that carries a view reads as the Inspector's does. */
+:is(.stage-steps-body, .stage-detail-main) > :is(h2, h3) {
+  margin: 0;
+  font-size: var(--text-app-title-size);
+  line-height: calc(var(--control-line-height) + var(--space-1));
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--text-title-tracking);
+}
+.stage-frame-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  /* Room for a focus ring at the body's edge, given back (LUN-11.5). */
+  padding: calc(var(--focus-width) + var(--focus-offset));
+  margin: calc(-1 * (var(--focus-width) + var(--focus-offset)));
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+}
+/* WorkspaceSplit: two panes and a splitter. Default shares come from the ratio, a dragged size replaces the second pane's share,
+   and a row without room for both token minimums stacks (WorkspaceSplit measures it and sets data-stacked). */
+.workspace-split {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  overflow: auto;
+  /* Carries the width below which a row stacks: a custom property cannot be measured, a resolved length can. */
+  scroll-padding-inline-start: var(--split-stack);
+}
+.workspace-split[data-orientation='column'] {
+  flex-direction: column;
+}
+.workspace-split[data-stacked] {
+  flex-direction: column;
+  gap: var(--gap-section);
+}
+.workspace-split-pane {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.workspace-split[data-orientation='row']:not([data-stacked]) > .workspace-split-pane {
+  min-width: var(--split-min-inline);
+}
+.workspace-split[data-orientation='column'] > .workspace-split-pane {
+  min-height: var(--split-min-block);
+}
+.workspace-split[data-orientation='row']:not([data-stacked]) > .workspace-split-pane:first-child {
+  flex: 2 1 0;
+}
+.workspace-split[data-orientation='row']:not([data-stacked])
+  > .workspace-split-pane:last-child:not(:first-child) {
+  flex: 1 1 0;
+}
+.workspace-split[data-orientation='row']:not([data-stacked])[data-ratio='1:1']
+  > .workspace-split-pane {
+  flex: 1 1 0;
+}
+.workspace-split[data-orientation='row']:not([data-stacked])[data-ratio='1:2']
+  > .workspace-split-pane:first-child {
+  flex: 1 1 0;
+}
+.workspace-split[data-orientation='row']:not([data-stacked])[data-ratio='1:2']
+  > .workspace-split-pane:last-child:not(:first-child) {
+  flex: 2 1 0;
+}
+.workspace-split[data-orientation='row']:not([data-stacked])[data-single] > .workspace-split-pane {
+  flex: 1 1 0;
+}
+.workspace-split[data-orientation='column'] > .workspace-split-pane:first-child {
+  flex: 1 1 0;
+}
+.workspace-split[data-orientation='column'] > .workspace-split-pane:last-child:not(:first-child) {
+  flex: 0 1 auto;
+  max-height: 38%;
+}
+.workspace-split[data-stacked] > .workspace-split-pane {
+  flex: 0 0 auto;
+  max-height: 100%;
+}
+.workspace-split-handle {
+  flex: none;
+  display: flex;
+}
+.workspace-split[data-orientation='row'] > .workspace-split-handle {
+  width: var(--splitter-size);
+}
+/* Rows are closer together than columns: the handle between them takes the group gap. */
+.workspace-split[data-orientation='column'] > .workspace-split-handle {
+  height: var(--gap-group);
+}
+.workspace-split-handle[hidden] {
+  display: none;
+}
+.stage-split-main,
+.stage-split-side {
+  max-height: 100%;
+  overflow: auto;
+  gap: var(--gap-group);
+}
+.stage-split-main {
+  gap: var(--control-between);
+}
+.stage-split-main > *,
+.stage-split-side > * {
+  flex: none;
+}
+.stage-sections {
+  /* A setting's name and its control must be read as one: at a wider measure the eye loses the row. */
+  max-width: calc(var(--prompt-width) * 1.5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-section);
+}
+.stage-section {
+  display: flex;
+  flex-wrap: wrap;
+  /* The name and its control are one line, the help under the name (SE1). */
+  align-items: flex-start;
+  gap: var(--gap-group) var(--gap-section);
+}
+.stage-section-head {
+  flex: 1 1 calc(var(--inspector-width) * 0.5);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--label-gap);
+}
+.stage-section-head > .ui-heading {
+  line-height: var(--control-height);
+}
+/* The help belongs to its title: only the head's gap between them, not a field's distance to its description. */
+.stage-section-head > .ui-description {
+  margin: 0;
+  line-height: var(--label-line);
+}
+/* The control stands at the right of its name; where there is no room, as in a Split's side, it moves under it. */
+.stage-section-body {
+  flex: 0 1 var(--inspector-min);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+}
+.stage-section-body > .ui-switch {
+  align-self: flex-end;
+}
+.stage-single {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-section);
+  max-width: var(--prompt-width);
+}
+/* The column and, where there is room for both, one picture that helps the task (LUN-17.15). */
+.stage-single-pair {
+  display: grid;
+  grid-template-columns: minmax(0, var(--prompt-width));
+  align-items: start;
+  gap: var(--gap-section);
+}
+.stage-single-pair[data-wide] {
+  grid-template-columns: minmax(0, var(--prompt-width)) minmax(0, 1fr);
+}
+.stage-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-section);
+  padding: var(--pad-settings);
+  border-radius: var(--radius-inner);
+  background: var(--surface-block);
+}
+/* Shared: one heading size, one help text, one small note; topics stand apart by white space (LUN-17.12). */
+.stage-heading {
+  margin: 0;
+  font-size: var(--text-section-size);
+  font-weight: var(--weight-strong);
+  line-height: calc(var(--control-line-height) + var(--space-1));
+}
+.stage-help,
+.stage-note {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-app-body-size);
+  line-height: var(--control-line-height);
+}
+.stage-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+}
+/* List and detail. */
+.stage-detail {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: var(--stage-detail-list, var(--inspector-width)) auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0;
+}
+.stage-detail[data-stacked] {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap-section);
+}
+/* The list of a detail is the Branch's list of choices: rows a control high that touch (DL1). */
+.stage-detail-list {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+/* A row of a list, not a free button: it takes the list's width (LUN-17.27 is for buttons). */
+.stage-detail-list > .ui-button {
+  max-width: none;
+  justify-content: flex-start;
+  min-height: var(--control-height);
+  padding-block: calc((var(--control-height) - var(--control-line-height)) / 2);
+  padding-inline: var(--control-inset);
+  line-height: var(--control-line-height);
+  gap: var(--control-gap);
+  text-align: left;
+}
+.stage-detail-handle {
+  align-self: stretch;
+  display: flex;
+  width: var(--splitter-size);
+}
+.stage-detail-main {
+  min-width: 0;
+  max-width: calc(var(--prompt-width) * 1.5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-section);
+}
+/* Table: many items with the same facts. Rows stand apart by their height, not by lines. */
+.stage-table-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-section);
+}
+.stage-table-scroll {
+  overflow-x: auto;
+}
+.stage-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.stage-table-head,
+.stage-table-cell {
+  height: var(--control-height);
+  padding: 0 var(--control-inset);
+  line-height: var(--control-line-height);
+  font-size: var(--text-control-size);
+  font-weight: var(--weight-regular);
+  text-align: left;
+  outline: none;
+}
+.stage-table-head {
+  color: var(--text-primary);
+  font-size: var(--text-label-size);
+  font-weight: var(--weight-strong);
+}
+.stage-table-head[data-align='end'],
+.stage-table-cell[data-align='end'] {
+  text-align: right;
+}
+/* A row that opens answers as a button does (LUN-11.85). The surface lies on the cells, so that the ends are round; the press lies on
+   the row, or it would draw a seam between the columns. */
+.stage-table-row {
+  border-radius: var(--radius-inner);
+}
+.stage-table-row > :first-child {
+  border-radius: var(--radius-inner) 0 0 var(--radius-inner);
+}
+.stage-table-row > :last-child {
+  border-radius: 0 var(--radius-inner) var(--radius-inner) 0;
+}
+.stage-table-row:is([data-hovered], [data-focus-visible]) > * {
+  background: var(--surface-selected);
+}
+.stage-table-row[data-pressed] {
+  background: var(--surface-selected);
+  box-shadow: var(--shadow-field-inset);
+}
+.stage-table-row[data-pressed] > * {
+  background: transparent;
+}
+.stage-table-row[data-focus-visible] {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: calc(var(--focus-offset) * -1);
+}
+.stage-table-empty {
+  padding: var(--pad-settings);
+}
+/* Steps: where one is, then the one decision under them, in the middle. */
+.stage-steps {
+  width: 100%;
+  max-width: calc(var(--prompt-width) * 2 + var(--gap-section));
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--gap-section) * 2);
+}
+.stage-steps-body {
+  display: grid;
+  justify-content: center;
+  grid-template-columns: minmax(0, var(--prompt-width));
+  /* A question and its answer belong together (ST2). */
+  gap: var(--gap-group);
+}
+.stage-steps-body > .ui-button {
+  align-self: flex-start;
+}
+/* Overview: a few figures, then two lists built alike. */
+.stage-overview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-section);
+}
+.stage-overview-figures .ui-status-list[data-layout='columns'] {
+  grid-template-columns: repeat(auto-fit, minmax(calc(var(--inspector-width) / 2), 1fr));
+}
+/* The figures stand on the Stage's text edge, under its heading and over its lists. */
+.stage-overview-figures .ui-status-list[data-layout='columns'] .ui-status-row {
+  padding-inline: var(--control-inset);
+}
+.stage-overview-figures .ui-status-list[data-layout='columns'] dd {
+  min-height: 0;
+  padding-block: 0;
+  font-size: var(--text-stage-title-size);
+  font-weight: var(--weight-strong);
+  line-height: var(--control-height);
+}
+.stage-overview-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--inspector-width), 100%), 1fr));
+  align-items: start;
+  gap: calc(var(--gap-section) * 2);
+}
+/* Board: items in the column of their state. */
+.stage-board {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(var(--inspector-min), 1fr);
+  gap: var(--gap-section);
+  overflow-x: auto;
+}
+.stage-board-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+}
+/* A column's name and count stand on its cards' text edge (BD1). */
+.stage-board-column > .stage-heading {
+  padding-inline: calc(var(--control-between) + var(--control-inset));
+}
+.stage-board-count {
+  color: var(--text-secondary);
+  font-weight: var(--weight-regular);
+}
+/* Focus: one message and one next step, in the middle. */
+.stage-focus {
+  flex: 1;
+  display: grid;
+  place-items: center;
+}
+.stage-focus > * {
+  max-width: var(--prompt-width);
+}
+/* Canvas: the content fills the Stage; the tools float on it. */
+.stage-canvas-view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--control-between);
+}
+.stage-canvas {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: grid;
+  place-items: end center;
+  padding: var(--pad-settings);
+  border-radius: var(--radius-inner);
+  background: var(--surface-selected);
+}
+.stage-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--stage-tile-min), 100%), 1fr));
+  gap: var(--gap-group);
+  align-content: start;
+}
+/* A tile is a card around rows (TI1): `--control-between` of the card around, every word one inset further in, rows and fields
+   hanging out to the card's air. The card stands on the block edge, so its words stand that air beyond the words beside it. */
+.stage-tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--control-between);
+  min-width: 0;
+  padding: var(--control-between);
+  border-radius: var(--radius-surface);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-card);
+}
+.stage-tile[data-bare] {
+  gap: var(--label-gap);
+  padding-block: calc(
+    var(--control-between) + (var(--control-height) - var(--control-line-height)) / 2
+  );
+}
+.stage-tile
+  > :not(
+    .stage-tile-foot,
+    .stage-tile-preview,
+    .stage-tile-tools,
+    .stage-table-view,
+    .ui-status-list,
+    .ui-action-list,
+    .ui-field,
+    .ui-select,
+    .ui-switch,
+    .ui-checkbox,
+    .ui-radio-group,
+    .ui-empty
+  ) {
+  margin-inline: var(--control-inset);
+}
+.stage-tile[data-bare] > * {
+  line-height: var(--control-line-height);
+}
+.stage-tile > .ui-icon {
+  width: var(--control-line-height);
+  height: var(--control-line-height);
+  margin-block-start: calc((var(--control-height) - var(--control-line-height)) / 2);
+}
+.stage-tile-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.stage-tile .stage-heading {
+  line-height: var(--control-height);
+}
+.stage-tile .stage-help {
+  padding-block-end: calc((var(--control-height) - var(--control-line-height)) / 2);
+}
+/* The action is always in the tile's bottom corner, so tiles of different heights read alike. A word at the start stands on the
+   text edge, a button at the end on the card's air; a text button's words stand an inset in. */
+.stage-tile-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--control-gap);
+  min-height: var(--control-height);
+}
+.stage-tile-foot > :first-child:not(.ui-button) {
+  margin-inline-start: var(--control-inset);
+}
+.stage-tile-foot > :last-child:not(:first-child) {
+  margin-inline-start: auto;
+}
+.stage-tile .ui-button[data-variant='text'] {
+  padding-inline: var(--control-inset);
+}
+.stage-tile[data-span='all'] {
+  grid-column: 1 / -1;
+}
+.stage-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--control-between);
+}
+.stage-preview > .ui-person-card {
+  max-width: var(--prompt-width);
+}
+/* ShellGhost: the shell's own geometry at a fixed inner size, in the shell's own tokens, scaled to fit. */
+.shell-ghost {
+  position: relative;
+  width: 100%;
+  max-width: var(--ghost-width);
+  overflow: hidden;
+  border-radius: var(--radius-surface);
+  background: var(--surface-selected);
+}
+.shell-ghost-inner {
+  position: relative;
+  width: var(--ghost-width);
+  height: var(--ghost-height);
+  transform-origin: top left;
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: var(--text-app-body-size);
+}
+.shell-ghost-rail {
+  position: absolute;
+  top: var(--shell-edge);
+  bottom: var(--shell-edge);
+  left: var(--shell-edge);
+  width: var(--rail-width);
+  padding: var(--rail-pad);
+  display: flex;
+  flex-direction: column;
+  gap: var(--control-between);
+  border-radius: var(--radius-surface);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-raised-hover);
+  overflow: hidden;
+}
+.shell-ghost-inner[data-words] .shell-ghost-rail {
+  width: calc(var(--rail-width) + var(--branch-width));
+}
+.shell-ghost-rail-item {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-height: var(--control-height);
+}
+.shell-ghost-icon {
+  flex: none;
+  width: var(--control-line-height);
+  height: var(--control-line-height);
+  margin-inline: calc((var(--rail-width) - var(--rail-pad) * 2 - var(--control-line-height)) / 2);
+  border-radius: var(--radius-inner);
+  background: var(--surface-selected);
+}
+.shell-ghost-label {
+  white-space: nowrap;
+  color: var(--text-secondary);
+}
+.shell-ghost-work {
+  position: absolute;
+  left: var(--workspace-inset);
+  right: var(--workspace-inset);
+  top: var(--shell-edge);
+  bottom: var(--workspace-anchor-bottom);
+  overflow: hidden;
+}
+.shell-ghost-inner[data-words] .shell-ghost-work {
+  left: calc(var(--shell-edge) + var(--rail-width) + var(--branch-width) + var(--shell-gap));
+}
+.shell-ghost-inner[data-inspector='open'] .shell-ghost-work {
+  right: var(--workspace-inspected-inset);
+}
+.shell-ghost-stage {
+  height: 100%;
+  padding: var(--gap-group);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+  border-radius: var(--radius-surface);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-raised-hover);
+  overflow: hidden;
+}
+.shell-ghost-title {
+  margin: 0;
+  font-size: var(--text-app-title-size);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--text-title-tracking);
+}
+.shell-ghost-line {
+  margin: 0;
+  color: var(--text-secondary);
+}
+.shell-ghost-bar {
+  display: block;
+  height: var(--space-1);
+  width: 60%;
+  border-radius: var(--radius-inner);
+  background: var(--surface-selected);
+}
+.shell-ghost-bar[data-wide] {
+  width: 90%;
+}
+.shell-ghost-composite {
+  position: absolute;
+  top: var(--shell-edge);
+  right: var(--shell-edge);
+  bottom: var(--shell-edge);
+  width: var(--peek-width);
+  display: flex;
+  flex-direction: row-reverse;
+  border-radius: var(--radius-surface);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-raised-hover);
+}
+.shell-ghost-inner[data-inspector='open'] .shell-ghost-composite {
+  width: calc(var(--peek-width) + var(--inspector-width));
+}
+.shell-ghost-peek {
+  flex: none;
+  width: var(--peek-width);
+  padding: var(--rail-pad);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--control-between);
+}
+.shell-ghost-peek .shell-ghost-icon {
+  margin-inline: 0;
+}
+.shell-ghost-inspector {
+  flex: none;
+  width: var(--inspector-width);
+  padding: var(--gap-group);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+}
+.shell-ghost-anchor {
+  position: absolute;
+  left: var(--workspace-inset);
+  right: var(--workspace-inset);
+  bottom: var(--shell-edge);
+  width: min(var(--anchor-width), calc(100% - var(--workspace-inset) * 2));
+  height: var(--anchor-height);
+  margin-inline: auto;
+  display: var(--anchor-closed-display);
+  align-items: center;
+  padding: 0 var(--control-inset);
+  border-radius: var(--radius-surface);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-raised-hover);
+  overflow: hidden;
+}
+.shell-ghost-inner[data-inspector='open'] .shell-ghost-anchor {
+  right: var(--workspace-inspected-inset);
+  width: min(
+    var(--anchor-width),
+    calc(100% - var(--workspace-inset) - var(--workspace-inspected-inset))
+  );
+}
+.shell-ghost-graph {
+  position: relative;
+  height: 100%;
+}
+.shell-ghost-dot {
+  position: absolute;
+  width: calc(var(--space-7) * 3);
+  height: var(--space-7);
+  border-radius: var(--radius-surface);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-raised-hover);
+  transform: translate(-50%, -50%);
+}
+.shell-ghost-dot[data-spot='a'] {
+  left: 20%;
+  top: 30%;
+}
+.shell-ghost-dot[data-spot='b'] {
+  left: 50%;
+  top: 50%;
+}
+.shell-ghost-dot[data-spot='c'] {
+  left: 75%;
+  top: 25%;
+}
+.shell-ghost-links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: var(--line);
+  stroke-width: var(--graph-edge-width);
+}
+.shell-ghost-list {
+  height: 100%;
+  border-radius: var(--radius-surface);
+  background: var(--surface-page);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+  padding: var(--gap-group);
+}
+.shell-ghost-list .shell-ghost-bar {
+  height: var(--space-1);
+  width: 70%;
+}
+.shell-ghost-list .shell-ghost-bar[data-indent] {
+  margin-left: var(--space-4);
+  width: 55%;
+}

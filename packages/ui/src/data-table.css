@@ -1,0 +1,362 @@
+/* DataTable (TW1 to TW6): one grid for the head and every row, so that columns line up without a measure of their own. */
+/* The table: one grid for the head and every row, so that columns line up without a measure of their own. */
+.ui-data-table {
+  --dt-handle: var(--control-height);
+  display: grid;
+  grid-template-columns: var(--dt-columns);
+  column-gap: var(--control-between);
+  font-size: var(--text-app-body-size);
+}
+.ui-dt-head,
+.ui-dt-row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+/* The head is one row of the system. A column's name is a name, in the text colour; its count is a footnote (LUN-3.12). */
+.ui-dt-head {
+  position: sticky;
+  top: 0;
+  /* Above the rows' first column, which stays left at the same level. */
+  z-index: 2;
+  margin-bottom: var(--control-between);
+  background: var(--surface-page);
+  color: var(--text-primary);
+  font-size: var(--text-label-size);
+  line-height: var(--control-line-height);
+}
+.ui-dt-head > span {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: baseline;
+  column-gap: var(--control-gap);
+  min-height: var(--control-height);
+  padding: var(--control-pad) var(--control-inset);
+  box-sizing: border-box;
+}
+/* The column being worked in has its name at the strong weight. */
+.ui-dt-head > [data-active] {
+  font-weight: var(--weight-strong);
+}
+.ui-dt-head small {
+  font-size: inherit;
+  font-weight: var(--weight-regular);
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+/* The progress of the column worked in, as on a node of the graph (LUN-12.22): the track, done, and checked painted over it. It lies
+   in the line lane at the head's foot and takes no room (LUN-17.28). */
+.ui-dt-progress {
+  position: absolute;
+  right: var(--space-1);
+  bottom: var(--line-air);
+  left: var(--space-1);
+  height: var(--progress-height);
+  background: var(--progress-open);
+}
+.ui-dt-progress i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--progress-translated);
+}
+.ui-dt-progress i[data-checked] {
+  background: var(--progress-reviewed);
+}
+/* What stays in place when the table scrolls sideways: the row's number and the first column. */
+.ui-dt-stays {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: inherit;
+}
+.ui-dt-stays-first {
+  left: calc(var(--dt-handle) + var(--control-between));
+}
+.ui-dt-head > .ui-dt-stays {
+  position: sticky;
+}
+.ui-dt-head > .ui-dt-stays-first,
+.ui-dt-cell.ui-dt-stays-first {
+  box-shadow: calc(var(--control-between) * -1) 0 0 var(--dt-ground, var(--surface-page));
+}
+.ui-dt-head > [data-kind='number'] {
+  justify-content: flex-end;
+}
+/* A head that sorts can be pressed: bare at rest, with a surface under the pointer (LUN-11.85), as large as the head: it reaches over
+   the head's own padding, so that a count beside it keeps its place. */
+.ui-dt-sort {
+  margin: calc(var(--control-pad) * -1) calc(var(--control-inset) * -1);
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--control-gap);
+  min-height: var(--control-height);
+  padding: var(--control-pad) var(--control-inset);
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.ui-dt-head > [data-kind='number'] .ui-dt-sort {
+  justify-content: flex-end;
+}
+.ui-dt-sort:hover {
+  background: var(--surface-selected);
+}
+.ui-dt-sort:focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: calc(var(--focus-width) * -1);
+}
+/* The order is a small triangle: up for rising, down for falling. */
+.ui-dt-sort i {
+  width: 0;
+  height: 0;
+  border: var(--space-1) solid transparent;
+  border-top: 0;
+  border-bottom-color: currentColor;
+}
+.ui-dt-sort i[data-down] {
+  transform: rotate(180deg);
+}
+
+/* Rows are kept apart by white space and a block on the chosen one, never by lines (LUN-17.12). A row holds its fields with
+   --space-1 above and below, as an open list holds its options. */
+.ui-dt-row {
+  --dt-ground: var(--surface-page);
+  position: relative;
+  background: var(--dt-ground);
+  align-items: start;
+  padding-block: var(--space-1);
+  border-radius: var(--radius-inner);
+}
+.ui-dt-row:hover {
+  --dt-ground: var(--surface-block);
+}
+.ui-dt-row[data-selected],
+.ui-dt-row[data-chosen] {
+  --dt-ground: var(--surface-selected);
+}
+/* Rows not drawn in a window keep their room (TW7). */
+.ui-dt-spacer {
+  grid-column: 1 / -1;
+}
+.ui-dt-rowhead {
+  display: contents;
+}
+/* The row's number is its handle. On the chosen row it is inverted: the one sign of "this one" (LUN-12.12). */
+.ui-dt-handle {
+  width: var(--dt-handle);
+  height: var(--control-height);
+  border: 0;
+  border-radius: var(--radius-inner);
+  color: var(--text-tertiary);
+  font: inherit;
+  font-size: var(--text-label-size);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.ui-dt-row[data-selected] .ui-dt-handle,
+.ui-dt-row[data-selected]:hover .ui-dt-handle,
+.ui-dt-row[data-chosen] .ui-dt-handle,
+.ui-dt-row[data-chosen]:hover .ui-dt-handle {
+  background: var(--control-on);
+  color: var(--control-on-ink);
+}
+.ui-dt-handle:focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+.ui-dt-cell {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: var(--control-height);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-inline: var(--control-inset);
+  line-height: var(--control-line-height);
+}
+.ui-dt-cell[data-kind='number'] {
+  align-items: end;
+  font-variant-numeric: tabular-nums;
+}
+.ui-dt-cell[data-kind='write'] {
+  justify-content: flex-start;
+  padding-inline: 0;
+}
+.ui-dt-cell[data-kind='state'] {
+  white-space: nowrap;
+}
+.ui-dt-label {
+  color: var(--text-tertiary);
+  font-size: var(--text-label-size);
+  line-height: var(--label-line);
+}
+/*
+ * Grey reads, white writes (LUN-12.13). A field in a resting row is only its text; on the chosen row and under focus it is a
+ * field: white with the inset shadow. It grows with its text and never scrolls inside.
+ */
+.ui-dt-field {
+  field-sizing: content;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--control-height);
+  margin: 0;
+  padding: var(--control-pad) var(--control-inset);
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: none;
+  color: var(--text-primary);
+  font: inherit;
+  line-height: var(--control-line-height);
+  resize: none;
+  outline: none;
+}
+.ui-dt-field::placeholder {
+  color: var(--text-tertiary);
+}
+/* An empty field says so only where one writes: on the chosen row and under focus. */
+.ui-dt-row:not([data-selected]) .ui-dt-field:not(:focus)::placeholder {
+  color: transparent;
+}
+.ui-dt-row[data-selected] .ui-dt-field,
+.ui-dt-field:focus {
+  background-color: var(--surface-page);
+  box-shadow: var(--shadow-field-inset);
+}
+/* A field in a cell says its state as every field does (LUN-11.81): focus is a line in its ink in the lane at its foot, in place of a
+   ring; with a finding the line is red and stays. A textarea has no pseudo-element, so the line is drawn into its ground. */
+.ui-dt-field:focus,
+.ui-dt-field[aria-invalid] {
+  background-image: linear-gradient(var(--dt-line, currentColor), var(--dt-line, currentColor));
+  background-position: center bottom var(--line-air);
+  background-size: calc(100% - var(--space-1) * 2) var(--progress-height);
+  background-repeat: no-repeat;
+}
+.ui-dt-field[aria-invalid] {
+  --dt-line: var(--text-danger);
+}
+/* Forced colours drop a drawn ground: the line gives way to an outline. */
+@media (forced-colors: active) {
+  .ui-dt-field:focus,
+  .ui-dt-field[aria-invalid] {
+    outline: var(--focus-width) solid Highlight;
+    outline-offset: calc(var(--focus-width) * -1);
+  }
+}
+/* A tracked entry: its field fills the cell, so that its text stands on the edge of its column's name. A done entry has the line in
+   the lane at its start, as high as its text; a checked one the check at its end, where a choice has its sign (LUN-17.23). */
+.ui-dt-cell[data-tracked] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+.ui-dt-cell[data-tracked] > * {
+  grid-column: 1;
+}
+.ui-dt-cell[data-tracked] .ui-dt-field {
+  grid-row: 1;
+  padding-inline-end: calc(var(--control-inset) + var(--control-line-height) + var(--control-gap));
+}
+.ui-dt-cell[data-tracked] .ui-state-line {
+  z-index: 1;
+  grid-row: 1;
+  margin: var(--control-pad) 0 var(--control-pad) var(--line-air);
+  pointer-events: none;
+}
+.ui-dt-check {
+  z-index: 1;
+  grid-row: 1;
+  align-self: start;
+  justify-self: end;
+  display: flex;
+  margin: var(--control-pad) var(--control-inset) 0 0;
+  pointer-events: none;
+}
+
+/* A finding is words under the field or the state, on their text edge, in the danger colour: the system reports it. */
+.ui-dt-finding {
+  color: var(--text-danger);
+  font-size: var(--text-label-size);
+  line-height: var(--label-line);
+  white-space: normal;
+  max-width: 16ch;
+}
+.ui-dt-cell[data-kind='state'] .ui-dt-finding {
+  margin-inline-start: calc(var(--progress-height) + var(--control-gap));
+}
+.ui-dt-cell[data-kind='write'] .ui-dt-finding {
+  max-width: none;
+  padding: var(--label-gap) var(--control-inset) 0;
+}
+
+/*
+ * Lines the user may draw (LUN-17.16): the right edge of a column's name sets its width, the lower edge of a row's number
+ * its height. They show only under the pointer or focus; a double press gives the column or row its own size back.
+ */
+.ui-dt-grip-column {
+  position: absolute;
+  z-index: 1;
+  inset: 0 calc((var(--grip-size) + var(--control-between)) / -2) 0 auto;
+  width: var(--grip-size);
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+}
+.ui-dt-grip-column::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: var(--line-width);
+  background: transparent;
+}
+.ui-dt-grip-column:hover::after,
+.ui-dt-grip-column:focus-visible::after {
+  background: var(--text-primary);
+}
+/* The row's grip stays low: at the size of --grip-size it would cover the row's number. Its line is thin, its hit zone four steps of --space-1 (LUN-17.32). */
+.ui-dt-grip-row {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--space-1) * -2);
+  z-index: 2;
+  width: var(--dt-handle);
+  height: calc(var(--space-1) * 4);
+  background: none;
+  cursor: row-resize;
+  touch-action: none;
+  outline: none;
+}
+.ui-dt-grip-row::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  height: var(--line-width);
+  background: transparent;
+}
+.ui-dt-grip-row:hover::after,
+.ui-dt-grip-row:focus-visible::after {
+  background: var(--text-primary);
+}
+/* A row with a drawn height keeps it: what does not fit is cut off, and a field in it scrolls on its own. */
+.ui-dt-row[data-sized] {
+  overflow: hidden;
+  align-items: stretch;
+}
+.ui-dt-row[data-sized] .ui-dt-cell {
+  overflow: hidden;
+  justify-content: flex-start;
+}
+.ui-dt-row[data-sized] .ui-dt-cell[data-tracked] {
+  grid-template-rows: minmax(0, 1fr);
+}
+.ui-dt-row[data-sized] .ui-dt-field {
+  field-sizing: fixed;
+  min-height: 0;
+  height: 100%;
+  overflow: auto;
+}

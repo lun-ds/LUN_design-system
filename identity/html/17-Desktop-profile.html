@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LUN · 17 Desktop profile</title>
+<link rel="stylesheet" href="./tokens.css"><link rel="stylesheet" href="./identity.css"><link rel="stylesheet" href="./deck.css">
+
+</head><body>
+<main class="deck">
+<section class="op" data-label="Opener" data-screen-label="01 Opener"><h1>Desktop profile</h1><p>What holds for desktop software only. The core stays valid for every other medium.</p><nav data-ch="17"></nav></section>
+<section data-label="Sizes" data-screen-label="02 Sizes">
+<div class="hd"><span>LUN</span><span class="hn"><i>17</i><b>Desktop profile</b></span></div>
+<h2>One size setting for the whole app.</h2>
+<div class="foot" style="display:grid;grid-template-columns:repeat(2,1fr);gap:48px 24px">
+<div class="pt"><b>XS, S, M, L and Auto</b><span>S is the default. Auto follows the window: from 2560 L, from 1920 M, from 1100 S, below that XS.</span></div>
+<div class="pt"><b>Controls follow the size</b><span>They take no size of their own, in any package. The web takes the same sizes.</span></div>
+<div class="pt"><b>Targets per size</b><span>At least 24 px. Buttons, rows and shell slots: 24, 32, 36, 40 on the 4 px grid.</span></div>
+<div class="pt"><b>The Rail steps with it</b><span>XS 32, S 40, M 52, L 56: a card around its buttons. It keeps that width. The Peek is as wide as the Rail; the Branch as wide as the Inspector.</span></div>
+</div>
+</section>
+<section data-label="Shell" data-screen-label="03 Shell">
+<div class="hd"><span>LUN</span><span class="hn"><i>17</i><b>Desktop profile</b></span></div>
+<h2>The Rail starts at Home.</h2>
+<div class="foot" style="display:grid;grid-template-columns:repeat(2,1fr);gap:48px 24px">
+<div class="pt"><b>Home, then Back or Close</b><span>Back leads one layer down; Close leaves when nothing is below. Esc does the same.</span></div>
+<div class="pt"><b>The Inspector lives in Workspaces</b><span>A Stage keeps its actions and commit in the Peek and its settings in its template.</span></div>
+<div class="pt"><b>Input in the Inspector</b><span>Its commit sits in the Peek. The Sheet stays for touch and small surfaces.</span></div>
+<div class="pt"><b>An empty Peek has one switch</b><span>Wide by default: it gives its width to the Stage. Card keeps its surface; quiet keeps its place without one.</span></div>
+<div class="pt"><b>The Anchor grows when taken</b><span>XS 384, S 416, M 512, L 640.</span></div>
+<div class="pt"><b>A mandatory step has no Rail top</b><span>While a step allows nothing else, Home, Back and Close are not drawn and Esc does nothing. Afterwards Home is first again.</span></div>
+</div>
+</section>
+<section data-label="Stage" data-screen-label="04 Stage">
+<div class="hd"><span>LUN</span><span class="hn"><i>17</i><b>Desktop profile</b></span></div>
+<h2>A Stage fills one named template.</h2>
+<div class="foot" style="display:grid;grid-template-columns:repeat(2,1fr);gap:48px 24px">
+<div class="pt"><b>Twelve templates</b><span>Column, rows, list and detail, split, preview, tiles, table, steps, overview, board, focus, canvas. No page layout of its own. Tiles only for items of equal weight. A new template enters through a decision.</span></div>
+<div class="pt"><b>One weight, one job</b><span>Larger, with white space between topics instead of tiles or lines. 600 orders and names, also the heads of a Stage table and the names of fields and facts; 500 acts and shows where you are; 400 is read. Only from a real 600 cut.</span></div>
+<div class="pt"><b>Settings show their effect</b><span>Live, accepted in the Peek. The app changes only on accept.</span></div>
+<div class="pt"><b>Leaving with changes asks</b><span>Cancel, Don't save, Save.</span></div>
+<div class="pt"><b>One text edge</b><span>The title, headings and free text move in by one inset; fields, rows, tables and tiles stand on the block edge. A tile is a card around rows, so its words stand its air further in.</span></div>
+<div class="pt"><b>One title</b><span>Only the Stage's title wears the title size. A step's question reads as the Inspector's heading and stands close to its answer.</span></div>
+</div>
+</section>
+<section data-label="Table" data-screen-label="05b Table"><div class="hd"><span>LUN</span><span class="hn"><i>17</i><b>Desktop profile</b></span></div>
+<h2>One table to work in.</h2>
+<div class="foot" style="display:grid;grid-template-columns:repeat(2,1fr);gap:48px 24px">
+<div class="pt"><b>One grid, no lines</b><span>The head and the first column stay; a column is never narrower than three units, and beyond that the table scrolls sideways.</span></div>
+<div class="pt"><b>White is for writing</b><span>A written cell is only its text until its row is chosen; then it is a field.</span></div>
+<div class="pt"><b>Only the number inverts</b><span>The chosen row steps to a block; its number is the one dark part.</span></div>
+<div class="pt"><b>States where you work</b><span>The column worked in shows them: a line when translated, a check when approved. Every column's name carries the count.</span></div>
+<div class="pt"><b>Approve is the commit</b><span>Once per entry; focus goes on to the next row in the same column. Mod+Enter does the same.</span></div>
+<div class="pt"><b>Draw the sizes</b><span>A column's width and a row's height by their edges; arrows move by 10; a double press resets.</span></div>
+</div>
+</section>
+
+<section data-label="Growing views" data-screen-label="05 Growing views">
+<div class="hd"><span>LUN</span><span class="hn"><i>17</i><b>Desktop profile</b></span></div>
+<h2>A view grows with its content.</h2>
+<div class="foot" style="display:grid;grid-template-columns:repeat(2,1fr);gap:48px 24px">
+<div class="pt"><b>One column first</b><span>A second column comes only with content. The free column may hold one picture that helps the task, never decoration.</span></div>
+<div class="pt"><b>The line between panes moves</b><span>It is a separator, reachable by keyboard.</span></div>
+<div class="pt"><b>Waiting is quiet</b><span>A placeholder appears only after about 300 ms.</span></div>
+<div class="pt"><b>Proportions are remembered</b><span>Per user.</span></div>
+</div>
+</section>
+
+<section data-label="One px system" data-screen-label="06 One px system">
+<div class="hd"><span>LUN</span><span class="hn"><i>17</i><b>Desktop profile</b></span></div>
+<h2>One system of measures, on a 4 px grid.</h2>
+<div class="foot" style="display:grid;grid-template-columns:repeat(2,1fr);gap:48px 24px">
+<div class="pt"><b>Every row has one height</b><span>24, 32, 36, 40 from XS to L: button, field, choice, option. Its line is 16, 16, 20, 24.</span></div>
+<div class="pt"><b>Few distances</b><span>At the sides 8, 8, 12, 16. Inside 4, 8, 8, 8. Between elements 4, 4, 8, 8. Between blocks 8, 12, 16, 20.</span></div>
+<div class="pt"><b>Beside the grid</b><span>Only strokes and the line lane. Corner radii are form.</span></div>
+<div class="pt"><b>Every area</b><span>Controls, shell, Stages, tables, widgets, timeline: all stand on the system. The older measures are gone.</span></div>
+</div>
+</section>
+</main>
+<script src="./deck.js"></script>
+</body></html>

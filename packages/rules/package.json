@@ -1,0 +1,32 @@
+{
+  "name": "@lun-ds/rules",
+  "version": "0.10.0",
+  "description": "The LUN design rules as Markdown for people and AI agents, with a machine-readable index.",
+  "license": "CC-BY-4.0",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lun-ds/LUN_design-system.git",
+    "directory": "packages/rules"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "NOTICE"
+  ],
+  "exports": {
+    "./index.json": "./dist/index.json",
+    "./SKILL.md": "./dist/SKILL.md",
+    "./ai/*": "./dist/ai/*",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "author": "Fabian Schmidt",
+  "homepage": "https://github.com/lun-ds/LUN_design-system#readme"
+}

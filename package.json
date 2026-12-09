@@ -1,0 +1,75 @@
+{
+  "name": "lun-design-system",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/tokens",
+    "packages/rules",
+    "packages/ui",
+    "packages/web"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "test": "npm run tokens:check && npm run check:rules && npm test --workspaces",
+    "check:rules": "node tools/check-rules.mjs",
+    "pack:all": "node tools/pack.mjs",
+    "check:consumer": "node tools/consumer-check.mjs",
+    "version:set": "node tools/version.mjs",
+    "release": "node tools/release.mjs",
+    "icons:update": "node tools/icons.mjs",
+    "web:icons": "node tools/web-icons.mjs",
+    "web:icons:check": "node tools/web-icons.mjs --check",
+    "tokens:generate": "node packages/tokens/scripts/generate.mjs",
+    "tokens:check": "node packages/tokens/scripts/generate.mjs --check",
+    "verify": "node tools/verify.mjs",
+    "format": "prettier --write \"packages/**/*.{ts,tsx,mjs,css,json}\" \"tools/**/*.mjs\" \"gallery/**/*.{ts,tsx,css,html,json}\" \"*.mjs\" package.json",
+    "format:check": "prettier --check \"packages/**/*.{ts,tsx,mjs,css,json}\" \"tools/**/*.mjs\" \"gallery/**/*.{ts,tsx,css,html,json}\" \"*.mjs\" package.json",
+    "lint": "eslint packages tools gallery \"*.mjs\"",
+    "typecheck": "tsc --noEmit -p packages/ui && tsc --noEmit -p gallery",
+    "check:docs": "node tools/check-docs.mjs",
+    "check:identity": "node tools/check-identity.mjs",
+    "identity:shots": "node tools/identity-shots.mjs",
+    "identity:pdf": "node tools/identity-pdf.mjs",
+    "check:licenses": "node tools/check-licenses.mjs",
+    "check:lun-css": "node tools/check-lun-css.mjs",
+    "inventory": "node tools/inventory.mjs",
+    "inventory:check": "node tools/inventory.mjs --check",
+    "catalog": "node tools/catalog.mjs",
+    "catalog:check": "node tools/catalog.mjs --check",
+    "atomic": "node tools/atomic.mjs",
+    "atomic:check": "node tools/atomic.mjs --check",
+    "gallery": "vite --config gallery/vite.config.ts",
+    "test:e2e": "playwright test -c gallery",
+    "test:tools": "node --test tools/*.test.mjs",
+    "test:webkit": "playwright test -c gallery --browser=webkit --grep-invert \"screenshot|3D transform\""
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.64.1",
+    "@types/node": "24.19.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.2",
+    "eslint": "10.13.0",
+    "prettier": "3.9.10",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.71.2",
+    "vite": "8.3.4"
+  },
+  "overrides": {
+    "@eslint/config-array": "0.23.5",
+    "playwright-core": "1.64.1"
+  },
+  "license": "Apache-2.0",
+  "prettier": {
+    "singleQuote": true,
+    "trailingComma": "all",
+    "printWidth": 100
+  }
+}

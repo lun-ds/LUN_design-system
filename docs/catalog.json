@@ -1,0 +1,5159 @@
+[
+  {
+    "name": "ActionList",
+    "kind": "component",
+    "module": "ActionList.tsx",
+    "status": "stable",
+    "gallery": "action-list",
+    "purpose": "Rows that each start one action, bare at rest (LUN-11.63, V5). Every row ends with its icon, or with an arrow where it names none, so that it is never taken for text. Nothing stays selected: a row acts and returns to rest. Built on a React Aria ListBox with `selectionMode=\"none\"`, so the arrows, Home and End move and Enter acts through React Aria and Space through a key handler of ours (React Aria's Space selects). A row's description is part of its accessible name. Without actions it renders nothing: the caller shows an EmptyState.",
+    "rules": [
+      "LUN-11.63"
+    ],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "actions",
+        "required": true,
+        "type": "readonly Action[]",
+        "doc": ""
+      },
+      {
+        "name": "onAction",
+        "required": true,
+        "type": "(id: string) => void",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "Alert",
+    "kind": "component",
+    "module": "Alert.tsx",
+    "status": "stable",
+    "gallery": "alert",
+    "purpose": "A message that stays until it is dealt with; the title says what happened. For a state (success, warning, danger) the whole surface takes the signal colour; `info` stands on the block surface (LUN-11.24).",
+    "rules": [
+      "LUN-11.24"
+    ],
+    "props": [
+      {
+        "name": "variant",
+        "required": false,
+        "type": "\"danger\" | \"info\" | \"success\" | \"warning\"",
+        "doc": ""
+      },
+      {
+        "name": "title",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "ReactNode",
+        "doc": ""
+      },
+      {
+        "name": "actionLabel",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "onAction",
+        "required": false,
+        "type": "(() => void)",
+        "doc": ""
+      },
+      {
+        "name": "dismissLabel",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "onDismiss",
+        "required": false,
+        "type": "(() => void)",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "Button",
+    "kind": "component",
+    "module": "Button.tsx",
+    "status": "stable",
+    "gallery": "button",
+    "purpose": "",
+    "rules": [
+      "LUN-11.77"
+    ],
+    "props": [
+      {
+        "name": "variant",
+        "required": false,
+        "type": "\"ghost\" | \"primary\" | \"solid\" | \"danger\" | \"text\" | \"floating\"",
+        "doc": "How important the action is (`primary`, `solid`, `danger`) or, for a quiet one, where it stands (LUN-11.77)."
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "IconName",
+        "doc": "An icon before the text."
+      },
+      {
+        "name": "iconEnd",
+        "required": false,
+        "type": "IconName",
+        "doc": "An icon after the text."
+      },
+      {
+        "name": "truncate",
+        "required": false,
+        "type": "boolean",
+        "doc": "A text longer than the button's maximum width is cut with an ellipsis instead of wrapping."
+      }
+    ]
+  },
+  {
+    "name": "IconButton",
+    "kind": "component",
+    "module": "Button.tsx",
+    "status": "stable",
+    "gallery": "button",
+    "purpose": "",
+    "rules": [
+      "LUN-11.77"
+    ],
+    "props": [
+      {
+        "name": "className",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "variant",
+        "required": false,
+        "type": "\"ghost\" | \"primary\" | \"solid\" | \"danger\" | \"text\" | \"floating\"",
+        "doc": "How important the action is (`primary`, `solid`, `danger`) or, for a quiet one, where it stands (LUN-11.77)."
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "icon",
+        "required": true,
+        "type": "IconName",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "CategoryDot",
+    "kind": "component",
+    "module": "CategoryDot.tsx",
+    "status": "stable",
+    "gallery": "category-dot",
+    "purpose": "Marks a category beside its label; the label carries the meaning, so the dot is decorative.",
+    "rules": [],
+    "props": [
+      {
+        "name": "category",
+        "required": true,
+        "type": "Category",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "Checkbox",
+    "kind": "component",
+    "module": "Checkbox.tsx",
+    "status": "stable",
+    "gallery": "checkbox",
+    "purpose": "An independent yes or no as a row, bare at rest: the box inverts, the row does not (A44, LUN-17.29).",
+    "rules": [
+      "LUN-11.80",
+      "LUN-17.29"
+    ],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "checked",
+        "required": true,
+        "type": "boolean",
+        "doc": ""
+      },
+      {
+        "name": "onChange",
+        "required": true,
+        "type": "(checked: boolean) => void",
+        "doc": ""
+      },
+      {
+        "name": "description",
+        "required": false,
+        "type": "string",
+        "doc": "A second line under the name; part of the accessible name."
+      },
+      {
+        "name": "mixed",
+        "required": false,
+        "type": "boolean",
+        "doc": "Some of what the checkbox stands for is chosen, as \"all rows\" over a table with a few chosen."
+      },
+      {
+        "name": "invalid",
+        "required": false,
+        "type": "boolean",
+        "doc": "The error state (LUN-11.80): the row is red and shows no message of its own; the system says what is wrong."
+      },
+      {
+        "name": "signSide",
+        "required": false,
+        "type": "SignSide",
+        "doc": ""
+      },
+      {
+        "name": "aria-describedby",
+        "required": false,
+        "type": "string",
+        "doc": "The id of the system's message about this choice."
+      }
+    ]
+  },
+  {
+    "name": "DataTable",
+    "kind": "component",
+    "module": "DataTable.tsx",
+    "status": "stable",
+    "gallery": "data-table",
+    "purpose": "The table to work in (TW1 to TW6): text side by side in many languages and records with facts of many kinds, in one grid. The head stays on top and the first column stays left. A row is chosen by a press anywhere on it or by its number; the number of the chosen row is inverted, the row itself only steps to a block, so that a field in it stays white (grey reads, white writes). A tracked column has a state per cell and the count of what is done under its name; the column worked in (`active`) shows them: a done entry as a line at its start, a checked one as a check at its end, and the progress as a line at the head's foot (LUN-17.23). The right edge of a column's name sets its width and the lower edge of a row's number its height; the product keeps what is drawn (LUN-17.18). Sorting and what is shown stay the product's: the table draws `sort` and calls `onSort`; it never sorts or filters itself.",
+    "rules": [
+      "LUN-12.22",
+      "LUN-17.18",
+      "LUN-17.23"
+    ],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "columns",
+        "required": true,
+        "type": "readonly TableColumn[]",
+        "doc": ""
+      },
+      {
+        "name": "rows",
+        "required": true,
+        "type": "readonly TableRow[]",
+        "doc": ""
+      },
+      {
+        "name": "marks",
+        "required": true,
+        "type": "Readonly<Record<string, \"open\" | \"done\" | \"checked\">>",
+        "doc": "A product's state words, each as a line of LUN-12.22."
+      },
+      {
+        "name": "selected",
+        "required": true,
+        "type": "string | null",
+        "doc": ""
+      },
+      {
+        "name": "active",
+        "required": true,
+        "type": "string | null",
+        "doc": "The column being worked in, when a tracked column is."
+      },
+      {
+        "name": "sort",
+        "required": true,
+        "type": "{ id: string; down: boolean; } | null",
+        "doc": ""
+      },
+      {
+        "name": "widths",
+        "required": true,
+        "type": "Readonly<Record<string, number>>",
+        "doc": "Widths and heights the user has drawn. A column or row without one sizes itself."
+      },
+      {
+        "name": "heights",
+        "required": true,
+        "type": "Readonly<Record<string, number>>",
+        "doc": ""
+      },
+      {
+        "name": "onSelect",
+        "required": true,
+        "type": "(row: string, column?: string) => void",
+        "doc": ""
+      },
+      {
+        "name": "onSort",
+        "required": true,
+        "type": "(id: string) => void",
+        "doc": ""
+      },
+      {
+        "name": "onCell",
+        "required": true,
+        "type": "(row: string, column: string, value: string) => void",
+        "doc": ""
+      },
+      {
+        "name": "onWidth",
+        "required": true,
+        "type": "(column: string, width: number | null) => void",
+        "doc": ""
+      },
+      {
+        "name": "onHeight",
+        "required": true,
+        "type": "(row: string, height: number | null) => void",
+        "doc": ""
+      },
+      {
+        "name": "labels",
+        "required": true,
+        "type": "{ empty: string; row: (n: number) => string; width: (column: string) => string; height: (n",
+        "doc": ""
+      },
+      {
+        "name": "windowed",
+        "required": false,
+        "type": "boolean",
+        "doc": "TW7: draw only the rows in view of the nearest scrolling ancestor (and a little beyond), so that 100,000 rows stay smooth. Rows of unknown height are estimated from those measured; the chosen row is always drawn, so focus and keys keep working."
+      },
+      {
+        "name": "chosen",
+        "required": false,
+        "type": "readonly string[]",
+        "doc": "TW8: rows chosen together for a batch action, besides the one row being worked in (`selected`)."
+      },
+      {
+        "name": "onChoose",
+        "required": false,
+        "type": "((rows: string[]) => void)",
+        "doc": "With it, Shift and a press on a row choose the rows from the selected one to it, Cmd or Ctrl and a press add or remove one row, and a plain press leaves only the selected row (`useTableKeys` gives Shift and the arrows)."
+      }
+    ]
+  },
+  {
+    "name": "resolveDensity",
+    "kind": "function",
+    "module": "density.ts",
+    "status": "beta",
+    "gallery": null,
+    "purpose": "",
+    "rules": [],
+    "props": []
+  },
+  {
+    "name": "useDensity",
+    "kind": "hook",
+    "module": "density.ts",
+    "status": "beta",
+    "gallery": null,
+    "purpose": "The step lives on <html>, so Dialogs and Toasts outside the shell follow it.",
+    "rules": [],
+    "props": []
+  },
+  {
+    "name": "useResolvedDensity",
+    "kind": "hook",
+    "module": "density.ts",
+    "status": "beta",
+    "gallery": null,
+    "purpose": "The step that `mode` gives at the current window width, kept current while the window is resized. For a picture of the size, never to set it.",
+    "rules": [],
+    "props": []
+  },
+  {
+    "name": "EmptyState",
+    "kind": "component",
+    "module": "EmptyState.tsx",
+    "status": "stable",
+    "gallery": "empty-state",
+    "purpose": "Nothing here yet: what is missing and the one next step.",
+    "rules": [],
+    "props": [
+      {
+        "name": "title",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "level",
+        "required": false,
+        "type": "1 | 2",
+        "doc": ""
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "ReactNode",
+        "doc": ""
+      },
+      {
+        "name": "actionLabel",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "onAction",
+        "required": false,
+        "type": "(() => void)",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "SectionHeading",
+    "kind": "component",
+    "module": "feedback.tsx",
+    "status": "stable",
+    "gallery": "feedback",
+    "purpose": "",
+    "rules": [],
+    "props": []
+  },
+  {
+    "name": "GraphCanvas",
+    "kind": "component",
+    "module": "GraphCanvas.tsx",
+    "status": "stable",
+    "gallery": "graph-canvas",
+    "purpose": "",
+    "rules": [],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "nodes",
+        "required": true,
+        "type": "readonly GraphNode[]",
+        "doc": ""
+      },
+      {
+        "name": "edges",
+        "required": true,
+        "type": "readonly GraphEdge[]",
+        "doc": ""
+      },
+      {
+        "name": "frames",
+        "required": false,
+        "type": "readonly GraphFrame[]",
+        "doc": ""
+      },
+      {
+        "name": "positions",
+        "required": true,
+        "type": "Readonly<Record<string, GraphPoint>>",
+        "doc": ""
+      },
+      {
+        "name": "selected",
+        "required": true,
+        "type": "ReadonlySet<string>",
+        "doc": ""
+      },
+      {
+        "name": "relays",
+        "required": false,
+        "type": "Readonly<Record<string, readonly GraphPoint[]>>",
+        "doc": "Points a person has set on a wire to lead it, by the edge's key (`from.join(':') + '>' + to.join(':')`)."
+      },
+      {
+        "name": "wireShape",
+        "required": false,
+        "type": "\"angular\" | \"curved\"",
+        "doc": "G12: curved is the default; `angular` (orthogonal) is the option. Both have the same width, colours and hops."
+      },
+      {
+        "name": "fitRequest",
+        "required": false,
+        "type": "number",
+        "doc": "Counts up to fit the view to the graph again. The view also fits when the canvas first shows."
+      },
+      {
+        "name": "view",
+        "required": false,
+        "type": "View",
+        "doc": "G13: the product keeps the view per graph. Given, the canvas shows it and does not fit when it first shows; without it the canvas keeps its own."
+      },
+      {
+        "name": "onView",
+        "required": false,
+        "type": "((view: View) => void)",
+        "doc": "Called with every change of the view, so the product can keep it for the next time the graph opens."
+      },
+      {
+        "name": "onPositions",
+        "required": true,
+        "type": "(next: Record<string, GraphPoint>) => void",
+        "doc": ""
+      },
+      {
+        "name": "onSelected",
+        "required": true,
+        "type": "(next: ReadonlySet<string>) => void",
+        "doc": ""
+      },
+      {
+        "name": "onRelays",
+        "required": false,
+        "type": "((next: Record<string, readonly GraphPoint[]>) => void)",
+        "doc": "Without it a double press on a wire does nothing."
+      },
+      {
+        "name": "onField",
+        "required": false,
+        "type": "((node: string, port: string, value: string) => void)",
+        "doc": ""
+      },
+      {
+        "name": "labels",
+        "required": true,
+        "type": "GraphCanvasLabels",
+        "doc": ""
+      },
+      {
+        "name": "readOnly",
+        "required": false,
+        "type": "boolean",
+        "doc": "no moving, connecting, relays or fields; panning, zooming and choosing stay."
+      },
+      {
+        "name": "arrangeRequest",
+        "required": false,
+        "type": "number",
+        "doc": "G15: each change arranges the chosen nodes (all of them when fewer than two are chosen) on the grid and reports it through `onPositions`; the product's Peek action is a button that raises it."
+      },
+      {
+        "name": "arrange",
+        "required": false,
+        "type": "\"tree\" | \"grid\"",
+        "doc": "`grid` fills rows in reading order; `tree` puts a node one column right of its furthest source. Default `grid`."
+      },
+      {
+        "name": "canDrop",
+        "required": false,
+        "type": "((nodes: string[], target: string) => boolean)",
+        "doc": "G15: whether the dragged nodes may be dropped on this node (a document on a folder). The target is highlighted on approach."
+      },
+      {
+        "name": "onDropOnNode",
+        "required": false,
+        "type": "((nodes: string[], target: string) => void)",
+        "doc": "G15: the nodes were let go on a target that `canDrop` accepted. They go back to where they were; the product applies the move as one undoable change."
+      },
+      {
+        "name": "onConnectEmpty",
+        "required": false,
+        "type": "((from: End, at: GraphPoint, screen: GraphPoint) => void)",
+        "doc": "G14: a wire released on empty ground. `at` is the place in the graph (snapped), `screen` the place in the window; the product opens its Anchor there with the nodes that fit, and connects the one chosen."
+      },
+      {
+        "name": "onInsert",
+        "required": false,
+        "type": "((node: string, edge: GraphEdge) => void)",
+        "doc": "G14: a node dropped on a wire with Alt held, or Alt+Enter on a node while a wire is chosen. The product splits the wire and connects the node into it, as one change."
+      },
+      {
+        "name": "onEnter",
+        "required": false,
+        "type": "((node: string) => void)",
+        "doc": "G14: a double press or Enter on a node. The product shows the graph inside it and puts its level in the Workspace path."
+      },
+      {
+        "name": "onConnect",
+        "required": false,
+        "type": "((from: End, to: End) => void)",
+        "doc": "A drag from an output port to an input port, or Enter on an output port, arrows and Enter by keyboard."
+      },
+      {
+        "name": "canConnect",
+        "required": false,
+        "type": "((from: End, to: End) => boolean)",
+        "doc": "Whether an input can take a wire from an output; without it every input of another node can."
+      },
+      {
+        "name": "selectedEdge",
+        "required": false,
+        "type": "string | null",
+        "doc": "The chosen wire's key; it is drawn in `--text-primary`, never wider (G5)."
+      },
+      {
+        "name": "onSelectEdge",
+        "required": false,
+        "type": "((key: string | null) => void)",
+        "doc": ""
+      },
+      {
+        "name": "onSelectFrame",
+        "required": false,
+        "type": "((id: string) => void)",
+        "doc": "A press on a frame's name; it gets the frame's `id`, or its label."
+      },
+      {
+        "name": "selectedFrame",
+        "required": false,
+        "type": "string | null",
+        "doc": "the chosen frame's `id` (or label); its name is drawn as chosen."
+      },
+      {
+        "name": "renderBody",
+        "required": false,
+        "type": "((node: GraphNode) => ReactNode)",
+        "doc": "Content below a node's port rows (a table, a plot); the node grows by it, the ports keep their places."
+      },
+      {
+        "name": "renderField",
+        "required": false,
+        "type": "((node: GraphNode, port: GraphPort) => ReactNode)",
+        "doc": "Replaces the plain field at an open input."
+      },
+      {
+        "name": "onKey",
+        "required": false,
+        "type": "((key: GraphKey, event: KeyboardEvent) => void)",
+        "doc": "Keys the product acts on: Delete and Backspace, Mod+Z, Shift+Mod+Z, Mod+D, Mod+G, Esc. The canvas keeps no history."
+      }
+    ]
+  },
+  {
+    "name": "GraphPortShape",
+    "kind": "component",
+    "module": "GraphCanvas.tsx",
+    "status": "stable",
+    "gallery": "graph-canvas",
+    "purpose": "The type of a port as a shape in the text colour: filled when a wire is on it, open when not (G3).",
+    "rules": [],
+    "props": [
+      {
+        "name": "type",
+        "required": true,
+        "type": "GraphPortType",
+        "doc": ""
+      },
+      {
+        "name": "on",
+        "required": true,
+        "type": "boolean",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "GraphList",
+    "kind": "component",
+    "module": "GraphList.tsx",
+    "status": "stable",
+    "gallery": "graph-list",
+    "purpose": "The same graph as rows (G9): icon, name, state or kind, where it leads. It is the way for a screen reader, a small screen and a panel without a pointer, and it MUST exist wherever there is a canvas. Notes and slots are not rows. A press chooses a node.",
+    "rules": [],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "nodes",
+        "required": true,
+        "type": "readonly GraphNode[]",
+        "doc": ""
+      },
+      {
+        "name": "edges",
+        "required": true,
+        "type": "readonly GraphEdge[]",
+        "doc": ""
+      },
+      {
+        "name": "selected",
+        "required": true,
+        "type": "ReadonlySet<string>",
+        "doc": ""
+      },
+      {
+        "name": "onSelected",
+        "required": true,
+        "type": "(next: ReadonlySet<string>) => void",
+        "doc": ""
+      },
+      {
+        "name": "labels",
+        "required": true,
+        "type": "{ to: (names: string) => string; }",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "Icon",
+    "kind": "component",
+    "module": "Icon.tsx",
+    "status": "stable",
+    "gallery": "icon",
+    "purpose": "An icon in the colour of its context: the shape is a mask over `currentColor`, so it follows the theme and the surface it stands on (dark, an inverted control, forced colours) and never stays black. `tone=\"danger\"` draws it in the danger colour instead (a stop at rest, LUN-12.39).",
+    "rules": [
+      "LUN-12.39"
+    ],
+    "props": [
+      {
+        "name": "name",
+        "required": true,
+        "type": "IconName",
+        "doc": ""
+      },
+      {
+        "name": "tone",
+        "required": false,
+        "type": "\"danger\"",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "ICON_STROKE",
+    "kind": "value",
+    "module": "Icon.tsx",
+    "status": "stable",
+    "gallery": "icon",
+    "purpose": "LUN's line weight: Tabler's 2 is drawn at 1.5 so the icons match the hairlines and type.",
+    "rules": [],
+    "props": []
+  },
+  {
+    "name": "iconUrl",
+    "kind": "function",
+    "module": "Icon.tsx",
+    "status": "stable",
+    "gallery": "icon",
+    "purpose": "The icon as a data URL of an SVG with LUN's stroke; built once per name.",
+    "rules": [],
+    "props": []
+  },
+  {
+    "name": "isIconName",
+    "kind": "function",
+    "module": "Icon.tsx",
+    "status": "stable",
+    "gallery": "icon",
+    "purpose": "Whether a name is in LUN's icon set (for names that come from data, such as a product's settings).",
+    "rules": [],
+    "props": []
+  },
+  {
+    "name": "JobQueue",
+    "kind": "component",
+    "module": "JobQueue.tsx",
+    "status": "stable",
+    "gallery": "job-queue",
+    "purpose": "The queue of background jobs (LP2, LUN-12.47): one row per job on the block surface, the kind's icon in a well, the name above what it does and when, and one slot at the end for the job's action (cancel, open, retry: the host's). The row's lower edge is the progress line of LUN-12.22 across the whole row: measured, dashed while the job runs without a figure, and in the danger colour where a failed job stopped. The order is the host's.",
+    "rules": [
+      "LUN-12.22",
+      "LUN-12.47"
+    ],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": "The name of the list for a screen reader."
+      },
+      {
+        "name": "jobs",
+        "required": true,
+        "type": "readonly JobItem[]",
+        "doc": ""
+      },
+      {
+        "name": "renderAction",
+        "required": false,
+        "type": "((job: JobItem) => ReactNode)",
+        "doc": "The action at the end of a row: a button whose words and effect the host gives."
+      },
+      {
+        "name": "progressLabel",
+        "required": true,
+        "type": "(job: JobItem) => string",
+        "doc": "The name of a row's progress bar, for example `${name} progress`."
+      }
+    ]
+  },
+  {
+    "name": "NumberField",
+    "kind": "component",
+    "module": "NumberField.tsx",
+    "status": "stable",
+    "gallery": "number-field",
+    "purpose": "A number typed in, stepped with the arrows or dragged (LUN-11.87). It holds a least and a most: a typed value is taken on leaving or Enter and is set to the nearest limit. The mouse wheel changes nothing. Converting between units is the product's.",
+    "rules": [
+      "LUN-11.3",
+      "LUN-11.86",
+      "LUN-11.87"
+    ],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": "The accessible name, and the name the field shows when `showLabel` is set (LUN-11.3)."
+      },
+      {
+        "name": "description",
+        "required": false,
+        "type": "string",
+        "doc": "A quiet line under the field that says what is wanted."
+      },
+      {
+        "name": "showLabel",
+        "required": false,
+        "type": "boolean",
+        "doc": ""
+      },
+      {
+        "name": "value",
+        "required": true,
+        "type": "number | null",
+        "doc": "The number, or `null` while the field is empty."
+      },
+      {
+        "name": "onChange",
+        "required": true,
+        "type": "(value: number | null) => void",
+        "doc": ""
+      },
+      {
+        "name": "minValue",
+        "required": false,
+        "type": "number",
+        "doc": ""
+      },
+      {
+        "name": "maxValue",
+        "required": false,
+        "type": "number",
+        "doc": ""
+      },
+      {
+        "name": "step",
+        "required": false,
+        "type": "number",
+        "doc": "What an arrow key adds; Shift adds ten steps. Dragging adds one per 4 px."
+      },
+      {
+        "name": "formatOptions",
+        "required": false,
+        "type": "NumberFormatOptions",
+        "doc": "How the number is written. Without grouping unless asked: a size is \"1280\", not \"1,280\"."
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "IconName",
+        "doc": ""
+      },
+      {
+        "name": "clearLabel",
+        "required": false,
+        "type": "string",
+        "doc": "The word for the cross that clears the field (LUN-11.86)."
+      },
+      {
+        "name": "stepLabels",
+        "required": false,
+        "type": "{ decrease: string; increase: string; }",
+        "doc": "The words for minus and plus at the end, for touch. They are the one button at the end: no unit to choose, no cross."
+      },
+      {
+        "name": "scrub",
+        "required": false,
+        "type": "boolean",
+        "doc": "Dragging the name, or a fixed unit, sideways changes the number. The arrows do the same without a pointer."
+      },
+      {
+        "name": "isInvalid",
+        "required": false,
+        "type": "boolean",
+        "doc": ""
+      },
+      {
+        "name": "isPending",
+        "required": false,
+        "type": "boolean",
+        "doc": "The value is being saved or checked: the working line runs in its line lane."
+      },
+      {
+        "name": "isRequired",
+        "required": false,
+        "type": "boolean",
+        "doc": ""
+      },
+      {
+        "name": "autoFocus",
+        "required": false,
+        "type": "boolean",
+        "doc": ""
+      },
+      {
+        "name": "aria-describedby",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "units",
+        "required": false,
+        "type": "readonly string[]",
+        "doc": "The units to choose from: the unit becomes one button at the end, its list growing out of it."
+      },
+      {
+        "name": "unit",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "OrientationCube",
+    "kind": "component",
+    "module": "OrientationCube.tsx",
+    "status": "stable",
+    "gallery": "orientation-cube",
+    "purpose": "The orientation cube of a 3D Workspace (LUN-12.51): a small cube that turns with the camera. A press on a face aligns the view to it (`onAlign`), a drag orbits (`onOrbit`, the new yaw and pitch), a drag with Shift or the middle button pans (`onPan`, the movement since the last event), the wheel zooms (`onZoom`). With the keyboard Enter or Space aligns to the face that looks at you, Home returns to the isometric view (`onAlign('iso')`); other keys go to `onKeyDown`, where the host maps the arrows to orbit and pan and plus and minus to zoom. It draws in two dimensions from the camera's rotation: no renderer, no dependency. The host places it and gives every word.",
+    "rules": [
+      "LUN-12.51"
+    ],
+    "props": [
+      {
+        "name": "yaw",
+        "required": true,
+        "type": "number",
+        "doc": "The camera's rotation about the vertical and the horizontal axis, in radians."
+      },
+      {
+        "name": "pitch",
+        "required": true,
+        "type": "number",
+        "doc": ""
+      },
+      {
+        "name": "onOrbit",
+        "required": true,
+        "type": "(yaw: number, pitch: number) => void",
+        "doc": ""
+      },
+      {
+        "name": "onPan",
+        "required": false,
+        "type": "((dx: number, dy: number) => void)",
+        "doc": ""
+      },
+      {
+        "name": "onAlign",
+        "required": true,
+        "type": "(face: CubeFace | \"iso\") => void",
+        "doc": ""
+      },
+      {
+        "name": "onZoom",
+        "required": false,
+        "type": "((delta: number) => void)",
+        "doc": ""
+      },
+      {
+        "name": "onKeyDown",
+        "required": false,
+        "type": "((event: KeyboardEvent<HTMLCanvasElement>) => void)",
+        "doc": "The keys the cube does not take itself, such as the arrows."
+      },
+      {
+        "name": "labels",
+        "required": true,
+        "type": "{ name: string; description: string; hint: string; faces: Record<CubeFace, string>; }",
+        "doc": ""
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "Dialog",
+    "kind": "component",
+    "module": "overlays.tsx",
+    "status": "stable",
+    "gallery": "overlays",
+    "purpose": "",
+    "rules": [],
+    "props": [
+      {
+        "name": "title",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "cancelLabel",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      },
+      {
+        "name": "cancelDisabled",
+        "required": false,
+        "type": "boolean",
+        "doc": ""
+      },
+      {
+        "name": "action",
+        "required": false,
+        "type": "((close: () => void) => ReactNode)",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "Menu",
+    "kind": "component",
+    "module": "overlays.tsx",
+    "status": "stable",
+    "gallery": "overlays",
+    "purpose": "",
+    "rules": [],
+    "props": []
+  },
+  {
+    "name": "MenuItem",
+    "kind": "component",
+    "module": "overlays.tsx",
+    "status": "stable",
+    "gallery": "overlays",
+    "purpose": "",
+    "rules": [],
+    "props": []
+  },
+  {
+    "name": "Popover",
+    "kind": "component",
+    "module": "overlays.tsx",
+    "status": "stable",
+    "gallery": "overlays",
+    "purpose": "",
+    "rules": [],
+    "props": []
+  },
+  {
+    "name": "PageStack",
+    "kind": "component",
+    "module": "PageStack.tsx",
+    "status": "stable",
+    "gallery": "page-stack",
+    "purpose": "A stack of A4 pages on the page colour (LUN-12.52): each page is a white sheet with the card's shadow, one page's height of 297 to its width of 210, its margin a tenth of its width and its number at the foot. The stack is as wide as it may be (to 748) in the width it is given and sets the text size with it. The pages, and where one ends and the next begins, are the host's: it hands over the content of each page. With `overview` the pages are thumbnails to press (`onPage`), the way to reveal a page; a stack takes no part in the text on it. The text editor, the pagination and the formatting are the host's.",
+    "rules": [
+      "LUN-12.52"
+    ],
+    "props": [
+      {
+        "name": "pages",
+        "required": true,
+        "type": "readonly ReactNode[]",
+        "doc": "The content of each page, in order."
+      },
+      {
+        "name": "overview",
+        "required": false,
+        "type": "boolean",
+        "doc": "Show the pages as thumbnails to press."
+      },
+      {
+        "name": "onPage",
+        "required": false,
+        "type": "((index: number) => void)",
+        "doc": "A thumbnail was pressed: the page's index."
+      },
+      {
+        "name": "labels",
+        "required": true,
+        "type": "{ pages: string; page: (number: number) => string; open: (number: number) => string; }",
+        "doc": ""
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "Pending",
+    "kind": "component",
+    "module": "Pending.tsx",
+    "status": "stable",
+    "gallery": "pending",
+    "purpose": "A placeholder that names what is on its way (\"Reading the plugins …\"), in the place the content will take. It stays out of the way for a fast answer: nothing shows until `active` has lasted `PENDING_MS`, and nothing shows once it ends.",
+    "rules": [],
+    "props": [
+      {
+        "name": "active",
+        "required": true,
+        "type": "boolean",
+        "doc": ""
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "PENDING_MS",
+    "kind": "value",
+    "module": "Pending.tsx",
+    "status": "stable",
+    "gallery": "pending",
+    "purpose": "Content that is not coming for a while is named, not framed empty (rule 7): shown only once the wait passes this.",
+    "rules": [],
+    "props": []
+  },
+  {
+    "name": "PersonRow",
+    "kind": "component",
+    "module": "PersonRow.tsx",
+    "status": "stable",
+    "gallery": "person-row",
+    "purpose": "A person in a list (PS1, LUN-11.102): initials or image, the name and the role in one row that can be pressed. The current one is inverted and says so with `aria-current`. The host supplies the list, what a role means and what a press does.",
+    "rules": [
+      "LUN-11.102"
+    ],
+    "props": [
+      {
+        "name": "name",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "role",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "image",
+        "required": false,
+        "type": "string",
+        "doc": "The person's picture; without it the initials stand."
+      },
+      {
+        "name": "selected",
+        "required": false,
+        "type": "boolean",
+        "doc": ""
+      },
+      {
+        "name": "onPress",
+        "required": true,
+        "type": "() => void",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "Player",
+    "kind": "component",
+    "module": "Player.tsx",
+    "status": "stable",
+    "gallery": "player",
+    "purpose": "The Player (LUN-12.34, VW1): the picture at 16:9 with the caption of the moment, and one transport line below it: play, the time, the position, the length, the speed and sound off. It knows a time and a length and nothing of tracks. `media` is the product's video or a placeholder; the Player keeps it at 16:9 on the card radius and draws the caption over it. Play is never Volcano: it commits nothing. The position is a slider: the arrows move it by 5 s, Shift by one frame. PI1: `controls=\"inside\"` puts the transport in a card inside the picture's lower edge, shown while paused and for 3 s after the pointer, a key or focus while it plays, faded in `--dur-panel`; hidden it stays focusable and focus brings it back.",
+    "rules": [
+      "LUN-12.34"
+    ],
+    "props": [
+      {
+        "name": "media",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      },
+      {
+        "name": "aspect",
+        "required": false,
+        "type": "number",
+        "doc": "Width over height of the picture, the media's own; 16:9 when none is given (LUN-12.34)."
+      },
+      {
+        "name": "time",
+        "required": true,
+        "type": "number",
+        "doc": ""
+      },
+      {
+        "name": "duration",
+        "required": true,
+        "type": "number",
+        "doc": ""
+      },
+      {
+        "name": "fps",
+        "required": true,
+        "type": "number",
+        "doc": ""
+      },
+      {
+        "name": "playing",
+        "required": true,
+        "type": "boolean",
+        "doc": ""
+      },
+      {
+        "name": "rate",
+        "required": true,
+        "type": "number",
+        "doc": ""
+      },
+      {
+        "name": "rates",
+        "required": false,
+        "type": "readonly number[]",
+        "doc": "The speeds a press on the speed goes through, in this order."
+      },
+      {
+        "name": "muted",
+        "required": true,
+        "type": "boolean",
+        "doc": ""
+      },
+      {
+        "name": "caption",
+        "required": false,
+        "type": "string",
+        "doc": "The text of the moment, drawn in the picture's lower tenth."
+      },
+      {
+        "name": "onPlaying",
+        "required": true,
+        "type": "(playing: boolean) => void",
+        "doc": ""
+      },
+      {
+        "name": "onSeek",
+        "required": true,
+        "type": "(time: number) => void",
+        "doc": ""
+      },
+      {
+        "name": "onRate",
+        "required": true,
+        "type": "(rate: number) => void",
+        "doc": ""
+      },
+      {
+        "name": "onMuted",
+        "required": true,
+        "type": "(muted: boolean) => void",
+        "doc": ""
+      },
+      {
+        "name": "loop",
+        "required": false,
+        "type": "boolean",
+        "doc": "VW10: the In/Out range repeats. With `onLoop` the transport line has a toggle for it; the product seeks back to In."
+      },
+      {
+        "name": "onLoop",
+        "required": false,
+        "type": "((loop: boolean) => void)",
+        "doc": ""
+      },
+      {
+        "name": "controls",
+        "required": false,
+        "type": "\"inside\" | \"below\"",
+        "doc": "PI1: where the transport stands: `below` the picture (default) or `inside` it, over its lower edge."
+      },
+      {
+        "name": "controlsShown",
+        "required": false,
+        "type": "boolean",
+        "doc": "PI4: with `inside`, whether the bar is shown. Without it the Player shows it while paused and for 3 s after use while it plays."
+      },
+      {
+        "name": "labels",
+        "required": true,
+        "type": "{ player: string; play: string; pause: string; position: string; speed: (rate: number) => ",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "ProgressRing",
+    "kind": "component",
+    "module": "ProgressRing.tsx",
+    "status": "stable",
+    "gallery": "progress-ring",
+    "purpose": "A ring that fills with a measured value (BJ1, LUN-12.47): from the top, clockwise, in the ink of its context over a quiet track. With no value (`null`) it is a full ring drawn dashed: work that runs without a reliable figure. It is as high as a control and takes the colour of the text it stands in, so it follows the theme and an inverted surface. With a `label` it is a progress bar for a screen reader; without one it is only a picture, for a place that already says it in words (the Rail's entry has its name).",
+    "rules": [
+      "LUN-12.47"
+    ],
+    "props": [
+      {
+        "name": "value",
+        "required": true,
+        "type": "number | null",
+        "doc": "0 to 100, or `null` for work without a figure."
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "doc": "The name of what runs. Needed unless the ring is decoration."
+      },
+      {
+        "name": "valueText",
+        "required": false,
+        "type": "string",
+        "doc": "The words for the value, as the host says them (`72 %`, `Running`)."
+      }
+    ]
+  },
+  {
+    "name": "RadioGroup",
+    "kind": "component",
+    "module": "RadioGroup.tsx",
+    "status": "stable",
+    "gallery": "radio-group",
+    "purpose": "One exclusive choice as rows, bare at rest (LUN-17.29). Every row carries a circle, filled in the chosen row, which inverts. A row's description is part of its accessible name. Without options it renders nothing: the caller shows an EmptyState.",
+    "rules": [
+      "LUN-11.80",
+      "LUN-17.29"
+    ],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "options",
+        "required": true,
+        "type": "readonly RadioOption[]",
+        "doc": ""
+      },
+      {
+        "name": "value",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "onChange",
+        "required": true,
+        "type": "(id: string) => void",
+        "doc": ""
+      },
+      {
+        "name": "invalid",
+        "required": false,
+        "type": "boolean",
+        "doc": "The error state (LUN-11.80): the rows are red and show no message of their own; the system says what is wrong."
+      },
+      {
+        "name": "signSide",
+        "required": false,
+        "type": "SignSide",
+        "doc": ""
+      },
+      {
+        "name": "aria-describedby",
+        "required": false,
+        "type": "string",
+        "doc": "The id of the system's message about this choice."
+      }
+    ]
+  },
+  {
+    "name": "DialogTrigger",
+    "kind": "component",
+    "module": "re-exports of react-aria-components",
+    "status": "beta",
+    "gallery": null,
+    "purpose": "A DialogTrigger opens a dialog when a trigger element is pressed.",
+    "rules": [],
+    "props": []
+  },
+  {
+    "name": "MenuTrigger",
+    "kind": "component",
+    "module": "re-exports of react-aria-components",
+    "status": "beta",
+    "gallery": null,
+    "purpose": "",
+    "rules": [],
+    "props": []
+  },
+  {
+    "name": "CommentComposer",
+    "kind": "component",
+    "module": "Review.tsx",
+    "status": "stable",
+    "gallery": "review",
+    "purpose": "The field to write a comment or a reply in: Enter sends, Shift+Enter breaks the line, Escape lets go (`onCancel`), as in every chat.",
+    "rules": [],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "value",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "onChange",
+        "required": true,
+        "type": "(value: string) => void",
+        "doc": ""
+      },
+      {
+        "name": "onSend",
+        "required": true,
+        "type": "() => void",
+        "doc": ""
+      },
+      {
+        "name": "onCancel",
+        "required": true,
+        "type": "() => void",
+        "doc": ""
+      },
+      {
+        "name": "sendLabel",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "CommentGroup",
+    "kind": "component",
+    "module": "Review.tsx",
+    "status": "stable",
+    "gallery": "review",
+    "purpose": "The comments on one part, under a divider that names it (the part's name and its kind on the text edge, then a line). `draft` is the composer while a new comment is written there.",
+    "rules": [],
+    "props": [
+      {
+        "name": "id",
+        "required": true,
+        "type": "string",
+        "doc": "The target's id, kept as `data-group` for a host that follows the scroll."
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "kind",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "groupLabel",
+        "required": true,
+        "type": "string",
+        "doc": "The section's name for a screen reader (`Comments on …`)."
+      },
+      {
+        "name": "threadsLabel",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "ReactNode",
+        "doc": ""
+      },
+      {
+        "name": "draft",
+        "required": false,
+        "type": "ReactNode",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "CommentList",
+    "kind": "component",
+    "module": "Review.tsx",
+    "status": "stable",
+    "gallery": "review",
+    "purpose": "The comments as an Inspector section (LUN-12.48): a head that stays at the top (what is shown in words, a button to add a comment on the selection, a button for the filter that unfolds in place, never over the Inspector), then the page's comments and one `CommentGroup` per part. The filter is a radio group per question. `listRef` gives the host the scrolling list, to follow it.",
+    "rules": [
+      "LUN-12.48"
+    ],
+    "props": [
+      {
+        "name": "summary",
+        "required": true,
+        "type": "string",
+        "doc": "What is shown, in words: `All threads · everyone`."
+      },
+      {
+        "name": "addLabel",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "onAdd",
+        "required": true,
+        "type": "() => void",
+        "doc": ""
+      },
+      {
+        "name": "filterLabel",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "filtering",
+        "required": true,
+        "type": "boolean",
+        "doc": "Whether the filter is unfolded, and the request to change it."
+      },
+      {
+        "name": "onFilter",
+        "required": true,
+        "type": "(open: boolean) => void",
+        "doc": ""
+      },
+      {
+        "name": "filtered",
+        "required": true,
+        "type": "boolean",
+        "doc": "Whether a filter is on: the button shows it."
+      },
+      {
+        "name": "filters",
+        "required": true,
+        "type": "readonly { label: string; value: string; onChange: (value: string) => void; options: reado",
+        "doc": ""
+      },
+      {
+        "name": "listRef",
+        "required": false,
+        "type": "Ref<HTMLDivElement>",
+        "doc": ""
+      },
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "CommentThread",
+    "kind": "component",
+    "module": "Review.tsx",
+    "status": "stable",
+    "gallery": "review",
+    "purpose": "One comment and its replies (LUN-12.48): a card with a tail to the side it stands on (everyone else's on the left in the page colour, yours on the right in the selected grey). Pressing it unfolds it in place: inverted while open (LUN-12.12), its replies joined by the still line of a flow (LUN-11.64), a field to answer, and the actions beyond replying. The check at its corner resolves it: flat on the block surface, one line. The host owns the thread and which one is open; `onOpen` and `onClose` ask for it.",
+    "rules": [
+      "LUN-11.64",
+      "LUN-12.12",
+      "LUN-12.48"
+    ],
+    "props": [
+      {
+        "name": "thread",
+        "required": true,
+        "type": "ReviewThread",
+        "doc": ""
+      },
+      {
+        "name": "me",
+        "required": true,
+        "type": "string",
+        "doc": "The person signed in: their comments stand on the right and are called \"You\"."
+      },
+      {
+        "name": "name",
+        "required": true,
+        "type": "(author: string) => string",
+        "doc": "The words for an author."
+      },
+      {
+        "name": "open",
+        "required": true,
+        "type": "boolean",
+        "doc": ""
+      },
+      {
+        "name": "onOpen",
+        "required": true,
+        "type": "() => void",
+        "doc": ""
+      },
+      {
+        "name": "onClose",
+        "required": true,
+        "type": "() => void",
+        "doc": ""
+      },
+      {
+        "name": "onResolve",
+        "required": true,
+        "type": "() => void",
+        "doc": ""
+      },
+      {
+        "name": "onReply",
+        "required": false,
+        "type": "((text: string) => void)",
+        "doc": "The reply to send; without it there is no field to answer."
+      },
+      {
+        "name": "onDelete",
+        "required": false,
+        "type": "(() => void)",
+        "doc": "With it the open comment has a Delete action."
+      },
+      {
+        "name": "onMove",
+        "required": false,
+        "type": "((target: string) => void)",
+        "doc": "With it the open comment has a Move action to one of `moveTargets`."
+      },
+      {
+        "name": "moveTargets",
+        "required": false,
+        "type": "readonly ReviewTarget[]",
+        "doc": ""
+      },
+      {
+        "name": "labels",
+        "required": true,
+        "type": "{ thread: (author: string) => string; you: string; actions: string; move: string; delete: ",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "FindingMark",
+    "kind": "component",
+    "module": "Review.tsx",
+    "status": "stable",
+    "gallery": "review",
+    "purpose": "A finding's warning line, as the Timeline draws it on a clip: a short upright line in the warning colour, no words (the reason is in the pin's name).",
+    "rules": [],
+    "props": [
+      {
+        "name": "style",
+        "required": false,
+        "type": "CSSProperties",
+        "doc": ""
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "ReviewPin",
+    "kind": "component",
+    "module": "Review.tsx",
+    "status": "stable",
+    "gallery": "review",
+    "purpose": "A mark on the work (LUN-12.48): the comment's pin at the target, inverted while it is the current one (LUN-12.12), and a finding as the warning line beside it. With no comment shown the pin is the warning sign. The host places it: the pin takes the `style` of the place and a Workspace decides where it stands (a margin, the end of a clip, beside a 3D object).",
+    "rules": [
+      "LUN-12.12",
+      "LUN-12.48"
+    ],
+    "props": [
+      {
+        "name": "mark",
+        "required": true,
+        "type": "ReviewMark",
+        "doc": ""
+      },
+      {
+        "name": "onOpen",
+        "required": true,
+        "type": "() => void",
+        "doc": ""
+      },
+      {
+        "name": "style",
+        "required": false,
+        "type": "CSSProperties",
+        "doc": ""
+      },
+      {
+        "name": "line",
+        "required": false,
+        "type": "boolean",
+        "doc": "False where the Workspace draws the finding's line along the target itself (text)."
+      },
+      {
+        "name": "labels",
+        "required": true,
+        "type": "{ comments: (target: string) => string; findings: (target: string, reasons: readonly strin",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "RowGroup",
+    "kind": "component",
+    "module": "RowGroup.tsx",
+    "status": "stable",
+    "gallery": "row-group",
+    "purpose": "The rows of one block, such as checkboxes and switches: they stand on each other, only the block's outer corners are round.",
+    "rules": [],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "Stack",
+    "kind": "component",
+    "module": "RowGroup.tsx",
+    "status": "stable",
+    "gallery": "row-group",
+    "purpose": "The blocks of a form, a group gap apart. Where it holds a switch and signs stand before their text, all texts begin on one edge.",
+    "rules": [],
+    "props": [
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "SearchField",
+    "kind": "component",
+    "module": "SearchField.tsx",
+    "status": "stable",
+    "gallery": "search-field",
+    "purpose": "The field a search is typed in (LUN-11.88): the search icon in front, the cross always there, and its name as its placeholder, never shown above. Enter sends it, not while an input method is still composing characters. The first Escape clears it; with nothing to clear Escape goes on to the layer that holds the field. It keeps its width: only the Anchor and a toolbar's folding search grow when taken (LUN-12.28, LUN-11.20).",
+    "rules": [
+      "LUN-11.20",
+      "LUN-11.88",
+      "LUN-12.28"
+    ],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": "The accessible name, and the placeholder, such as \"Search projects\"."
+      },
+      {
+        "name": "clearLabel",
+        "required": true,
+        "type": "string",
+        "doc": "The word for the cross that clears the field."
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "((value: string) => void)",
+        "doc": ""
+      },
+      {
+        "name": "onSubmit",
+        "required": false,
+        "type": "((value: string) => void)",
+        "doc": "Called with the text when Enter is pressed. Whether to search while typing is the product's."
+      },
+      {
+        "name": "isPending",
+        "required": false,
+        "type": "boolean",
+        "doc": "Searching is going on: the working line runs in the field's line lane."
+      },
+      {
+        "name": "autoFocus",
+        "required": false,
+        "type": "boolean",
+        "doc": ""
+      },
+      {
+        "name": "aria-describedby",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "SegmentedControl",
+    "kind": "component",
+    "module": "SegmentedControl.tsx",
+    "status": "stable",
+    "gallery": "segmented-control",
+    "purpose": "One choice out of two to five that stand in a line and set how something is shown, a viewport for one (LUN-11.30). A radio group's behaviour without a sign of choice, since something is always chosen: the chosen segment inverts. All segments are as wide as the widest. Where every segment has an icon and the words do not fit, the icons stand alone; without icons, use a Select. Without options it renders nothing.",
+    "rules": [
+      "LUN-11.30"
+    ],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": "The accessible name of the whole control."
+      },
+      {
+        "name": "options",
+        "required": true,
+        "type": "readonly Segment[]",
+        "doc": ""
+      },
+      {
+        "name": "value",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "onChange",
+        "required": true,
+        "type": "(id: string) => void",
+        "doc": ""
+      },
+      {
+        "name": "iconOnly",
+        "required": false,
+        "type": "boolean",
+        "doc": "Icons alone, whatever the room. A segment keeps its label as its name."
+      },
+      {
+        "name": "fill",
+        "required": false,
+        "type": "boolean",
+        "doc": "As wide as its row, instead of as wide as its content."
+      },
+      {
+        "name": "variant",
+        "required": false,
+        "type": "\"floating\" | \"row\"",
+        "doc": "`floating`: over a picture or a working ground, as a floating Button stands."
+      }
+    ]
+  },
+  {
+    "name": "SegmentText",
+    "kind": "component",
+    "module": "SegmentText.tsx",
+    "status": "stable",
+    "gallery": "segment-text",
+    "purpose": "Text that is chosen by its sentences (LUN-12.53): a part is shaded quietly under the pointer; a press chooses it, a second press on the chosen part chooses the word under the pointer; a drag keeps the browser's own selection and chooses nothing. Each part is a button for the keyboard: the chosen one (or the first) holds the tab stop, Enter or Space chooses, the arrows move between parts. The host splits the text (`segments`), keeps the choice and says what it means.",
+    "rules": [
+      "LUN-12.53"
+    ],
+    "props": [
+      {
+        "name": "segments",
+        "required": true,
+        "type": "readonly TextSegment[]",
+        "doc": ""
+      },
+      {
+        "name": "selected",
+        "required": true,
+        "type": "string | null",
+        "doc": "The chosen part, or null."
+      },
+      {
+        "name": "onSelect",
+        "required": true,
+        "type": "(id: string) => void",
+        "doc": ""
+      },
+      {
+        "name": "onWord",
+        "required": false,
+        "type": "((id: string, word: ChosenWord) => void)",
+        "doc": "A second press chose this word of the chosen part."
+      }
+    ]
+  },
+  {
+    "name": "Head",
+    "kind": "component",
+    "module": "Select.tsx",
+    "status": "stable",
+    "gallery": "select",
+    "purpose": "The first row of the open list, where the box was: a press on it closes. For a pointer only; keys close with Escape.",
+    "rules": [],
+    "props": [
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "Options",
+    "kind": "component",
+    "module": "Select.tsx",
+    "status": "stable",
+    "gallery": "select",
+    "purpose": "",
+    "rules": [],
+    "props": [
+      {
+        "name": "choices",
+        "required": true,
+        "type": "readonly { id: string; label: string; }[]",
+        "doc": ""
+      },
+      {
+        "name": "multiple",
+        "required": true,
+        "type": "boolean",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "placeOf",
+    "kind": "function",
+    "module": "Select.tsx",
+    "status": "stable",
+    "gallery": "select",
+    "purpose": "Where the open list goes (LUN-11.7): down, as many rows as fit, five at most. When not even three fit, or all there are, and there is more room above, it goes up.",
+    "rules": [
+      "LUN-11.7"
+    ],
+    "props": []
+  },
+  {
+    "name": "Select",
+    "kind": "component",
+    "module": "Select.tsx",
+    "status": "stable",
+    "gallery": "select",
+    "purpose": "One or several values out of a list (LUN chapter 11). Open, the field itself grows and holds the options (LUN-11.7). One choice closes it; several keep it open. Typing a first letter jumps to its option.",
+    "rules": [
+      "LUN-11.3",
+      "LUN-11.7",
+      "LUN-11.81"
+    ],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "choices",
+        "required": true,
+        "type": "readonly { id: string; label: string; }[]",
+        "doc": ""
+      },
+      {
+        "name": "showLabel",
+        "required": false,
+        "type": "boolean",
+        "doc": "The select shows its name: in the empty box, and above it once a value is chosen (LUN-11.3)."
+      },
+      {
+        "name": "labelPlacement",
+        "required": false,
+        "type": "\"above\" | \"inside\"",
+        "doc": "`inside` and `above` look the same since 0.9: the name starts inside and moves above. `inside` shows the name."
+      },
+      {
+        "name": "placeholder",
+        "required": false,
+        "type": "string",
+        "doc": "Without a shown name: what the box reads while nothing is chosen, so a field can read \"Add language\"."
+      },
+      {
+        "name": "description",
+        "required": false,
+        "type": "string",
+        "doc": "A quiet line under the select that says what is wanted."
+      },
+      {
+        "name": "invalid",
+        "required": false,
+        "type": "boolean",
+        "doc": "In error the line is red until the system says it is solved; its message is the system's (LUN-11.81)."
+      },
+      {
+        "name": "pending",
+        "required": false,
+        "type": "boolean",
+        "doc": "The choice is being saved or checked: the working line runs."
+      },
+      {
+        "name": "aria-describedby",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "selectionMode",
+        "required": false,
+        "type": "\"single\" | \"multiple\"",
+        "doc": ""
+      },
+      {
+        "name": "value",
+        "required": true,
+        "type": "string | readonly string[]",
+        "doc": ""
+      },
+      {
+        "name": "onChange",
+        "required": true,
+        "type": "((id: string) => void) | ((ids: string[]) => void)",
+        "doc": ""
+      },
+      {
+        "name": "countText",
+        "required": false,
+        "type": "((count: number) => string)",
+        "doc": "What the closed box says when the chosen names do not fit it, such as \"6 languages\": the words are the product's."
+      }
+    ]
+  },
+  {
+    "name": "AnchorBar",
+    "kind": "component",
+    "module": "shell/AnchorBar.tsx",
+    "status": "stable",
+    "gallery": "anchor-bar",
+    "purpose": "The search anchor (LUN-12.28): one object, a card around one field. At rest it is a bar at the bottom centre with the field's name and, once at its end, what is searched with its category dot. Taken (a press anywhere on it, or focus) it is wider (`--anchor-open-width`), its icon is inverted, the field is a well with the cross of a search field, and the results grow out of the card's top edge. The first Escape clears the field; with nothing to clear, Escape closes. The field draws no focus ring: the inverted icon, the wider bar and the caret show where focus is. It is hidden under a bare Stage (`hidden`), and at size XS undrawn until opened, when the Rail shows its icon instead.",
+    "rules": [
+      "LUN-12.28"
+    ],
+    "props": [
+      {
+        "name": "hidden",
+        "required": false,
+        "type": "boolean",
+        "doc": ""
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": "The accessible name of the field, and its placeholder."
+      },
+      {
+        "name": "context",
+        "required": true,
+        "type": "string",
+        "doc": "What the search covers now: the Workspace, a Stage or an Inspector section. Shown at the end of the bar and read with the field."
+      },
+      {
+        "name": "category",
+        "required": false,
+        "type": "Category",
+        "doc": ""
+      },
+      {
+        "name": "clearLabel",
+        "required": true,
+        "type": "string",
+        "doc": "The word for the cross that clears the field."
+      },
+      {
+        "name": "moreLabel",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "emptyLabel",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "providers",
+        "required": true,
+        "type": "readonly SearchProvider[]",
+        "doc": ""
+      },
+      {
+        "name": "open",
+        "required": true,
+        "type": "boolean",
+        "doc": ""
+      },
+      {
+        "name": "inputRef",
+        "required": false,
+        "type": "Ref<HTMLInputElement>",
+        "doc": ""
+      },
+      {
+        "name": "busy",
+        "required": false,
+        "type": "boolean",
+        "doc": "An action is running: the results are not shown."
+      },
+      {
+        "name": "onOpenChange",
+        "required": true,
+        "type": "(open: boolean, restoreFocus?: boolean) => void",
+        "doc": ""
+      },
+      {
+        "name": "onChoose",
+        "required": true,
+        "type": "(id: string, keepOpen: boolean) => boolean | Promise<boolean>",
+        "doc": "A result was chosen; `keepOpen` is true with Ctrl or Cmd held. Answer whether it worked."
+      }
+    ]
+  },
+  {
+    "name": "useAnchorSearch",
+    "kind": "hook",
+    "module": "shell/AnchorBar.tsx",
+    "status": "stable",
+    "gallery": "anchor-bar",
+    "purpose": "The Anchor's search: open or closed, and where focus goes when it closes. Pass `input` to the `AnchorBar` and `open`, `setOpen` to it. `show` is what the Rail's search icon at size XS runs (LUN-17.2).",
+    "rules": [
+      "LUN-17.2"
+    ],
+    "props": []
+  },
+  {
+    "name": "DialogHost",
+    "kind": "component",
+    "module": "shell/DialogHost.tsx",
+    "status": "stable",
+    "gallery": "dialog-host",
+    "purpose": "Shows the one Dialog the shell may have: `show` answers with the chosen id. Esc cancels it first of all (the top of the order in `useShellEsc`). Focus goes to Cancel and returns to where it came from.",
+    "rules": [],
+    "props": [
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "useShellDialogs",
+    "kind": "hook",
+    "module": "shell/DialogHost.tsx",
+    "status": "stable",
+    "gallery": "dialog-host",
+    "purpose": "The host's API, or null outside a `DialogHost`.",
+    "rules": [],
+    "props": []
+  },
+  {
+    "name": "ESC",
+    "kind": "value",
+    "module": "shell/esc.ts",
+    "status": "beta",
+    "gallery": null,
+    "purpose": "The Esc order, top first: a Dialog, the Anchor's search, the Inspector, the topmost Stage (LUN-12.9, LUN-17.6).",
+    "rules": [
+      "LUN-12.9",
+      "LUN-17.6"
+    ],
+    "props": []
+  },
+  {
+    "name": "topEscLayer",
+    "kind": "function",
+    "module": "shell/esc.ts",
+    "status": "beta",
+    "gallery": null,
+    "purpose": "The active layer with the highest priority, or none.",
+    "rules": [],
+    "props": []
+  },
+  {
+    "name": "useEscStack",
+    "kind": "hook",
+    "module": "shell/esc.ts",
+    "status": "beta",
+    "gallery": null,
+    "purpose": "One window-owned stack. Aria popovers that consumed Escape keep their own focus return.",
+    "rules": [],
+    "props": []
+  },
+  {
+    "name": "useShellEsc",
+    "kind": "hook",
+    "module": "shell/esc.ts",
+    "status": "beta",
+    "gallery": null,
+    "purpose": "The shell's Esc order in one call. A Dialog the `DialogHost` shows is the top layer without being named; the product names the rest. The Stage's `dismiss` is the same as the Rail's second item (Back, or Close), so Esc and the Rail never differ.",
+    "rules": [],
+    "props": [
+      {
+        "name": "search",
+        "required": false,
+        "type": "Dismissable",
+        "doc": ""
+      },
+      {
+        "name": "inspector",
+        "required": false,
+        "type": "Dismissable",
+        "doc": ""
+      },
+      {
+        "name": "stage",
+        "required": false,
+        "type": "Dismissable",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "focusAfterCommit",
+    "kind": "function",
+    "module": "shell/focus-return.ts",
+    "status": "beta",
+    "gallery": null,
+    "purpose": "Moves focus after React has committed.",
+    "rules": [],
+    "props": []
+  },
+  {
+    "name": "ReturnStack",
+    "kind": "value",
+    "module": "shell/focus-return.ts",
+    "status": "beta",
+    "gallery": null,
+    "purpose": "What each layer opened from, last in first out; an empty stack answers with the fallback.",
+    "rules": [],
+    "props": []
+  },
+  {
+    "name": "returnTarget",
+    "kind": "function",
+    "module": "shell/focus-return.ts",
+    "status": "beta",
+    "gallery": null,
+    "purpose": "The remembered element if it still takes focus; otherwise the fallback.",
+    "rules": [],
+    "props": []
+  },
+  {
+    "name": "takesFocus",
+    "kind": "function",
+    "module": "shell/focus-return.ts",
+    "status": "beta",
+    "gallery": null,
+    "purpose": "True for an element that is in the document and neither inert nor hidden.",
+    "rules": [],
+    "props": []
+  },
+  {
+    "name": "InspectorFrame",
+    "kind": "component",
+    "module": "shell/InspectorFrame.tsx",
+    "status": "stable",
+    "gallery": "inspector-frame",
+    "purpose": "The Inspector pane: one scrolling page per section, no scrollbar (LUN-12.25), one block per context that has been shown, so a context keeps its scroll and state when the user comes back. It exists only in Workspaces (LUN-17.7); `ShellFrame` draws none under a Stage.",
+    "rules": [
+      "LUN-12.25",
+      "LUN-17.7"
+    ],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": "The accessible name of the pane."
+      },
+      {
+        "name": "resizeLabel",
+        "required": true,
+        "type": "string",
+        "doc": "The accessible name of the splitter on the pane's inner edge."
+      },
+      {
+        "name": "open",
+        "required": true,
+        "type": "boolean",
+        "doc": ""
+      },
+      {
+        "name": "contexts",
+        "required": true,
+        "type": "Readonly<Record<string, readonly InspectorPart[]>>",
+        "doc": ""
+      },
+      {
+        "name": "contextId",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "activeId",
+        "required": true,
+        "type": "string | null",
+        "doc": ""
+      },
+      {
+        "name": "focusRequest",
+        "required": false,
+        "type": "number",
+        "doc": "Counts up each time a section icon is pressed: the section's heading takes focus (LUN-17.7, A48)."
+      },
+      {
+        "name": "jumpRequest",
+        "required": false,
+        "type": "number",
+        "doc": "Counts up each time a section is chosen from the Peek: the pane glides to it. Scrolling there by hand does not count."
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "number | null",
+        "doc": "The user's width, or null for the size's own."
+      },
+      {
+        "name": "onSize",
+        "required": false,
+        "type": "((size: number | null) => void)",
+        "doc": ""
+      },
+      {
+        "name": "onActive",
+        "required": false,
+        "type": "((id: string) => boolean | void | Promise<boolean | void>)",
+        "doc": "Scrolling to another section selects it. Returning false puts the pane back (a draft that cannot be left)."
+      },
+      {
+        "name": "onProgress",
+        "required": false,
+        "type": "((id: string, value: number) => void)",
+        "doc": "Scroll position of a section's body, 0 to 1, for the Peek's line."
+      }
+    ]
+  },
+  {
+    "name": "useInspectorPane",
+    "kind": "hook",
+    "module": "shell/InspectorFrame.tsx",
+    "status": "stable",
+    "gallery": "inspector-frame",
+    "purpose": "The Inspector's state: which section shows, and whether it is open (LUN-12.24). In Peek mode a section icon opens it after the dwell (`--dur-dwell`, 300 ms without a value) and a press or focus at once; it closes `--dur-leave` after the pointer leaves unless focus is inside, on Esc and on a press outside. In Fixed mode it stays open (LUN-12.17). Focus goes back to where it was when the Inspector opened.",
+    "rules": [
+      "LUN-12.17",
+      "LUN-12.24"
+    ],
+    "props": [
+      {
+        "name": "mode",
+        "required": true,
+        "type": "InspectorMode",
+        "doc": ""
+      },
+      {
+        "name": "sectionIds",
+        "required": true,
+        "type": "readonly string[]",
+        "doc": "The sections the current context offers; with none there is nothing to show, in Fixed mode too."
+      },
+      {
+        "name": "enabled",
+        "required": false,
+        "type": "boolean",
+        "doc": "False while a Dialog is open: the pointer and outside presses leave the Inspector alone."
+      },
+      {
+        "name": "initialOpen",
+        "required": false,
+        "type": "boolean",
+        "doc": "Peek mode starts open (a picture of the open Inspector, or a restored session)."
+      }
+    ]
+  },
+  {
+    "name": "PEEK_EMPTY_DEFAULT",
+    "kind": "value",
+    "module": "shell/peek-empty.ts",
+    "status": "beta",
+    "gallery": null,
+    "purpose": "",
+    "rules": [],
+    "props": []
+  },
+  {
+    "name": "peekIsEmpty",
+    "kind": "function",
+    "module": "shell/peek-empty.ts",
+    "status": "beta",
+    "gallery": null,
+    "purpose": "",
+    "rules": [],
+    "props": []
+  },
+  {
+    "name": "NO_PEEK",
+    "kind": "value",
+    "module": "shell/PeekFrame.tsx",
+    "status": "stable",
+    "gallery": "peek-frame",
+    "purpose": "",
+    "rules": [],
+    "props": []
+  },
+  {
+    "name": "PeekFrame",
+    "kind": "component",
+    "module": "shell/PeekFrame.tsx",
+    "status": "stable",
+    "gallery": "peek-frame",
+    "purpose": "The Peek: section icons, neutral actions, then two slots at the bottom that keep their place: the one Volcano commit and, below it, `remove` alone (LUN-12.6, LUN-12.14, LUN-12.15). It is as wide as the Rail. Only a section has something to show (LUN-17.7): a Stage's Peek has no sections. A section icon shows its section after a dwell (LUN-12.24): `chargingId` is the icon whose dwell runs.",
+    "rules": [
+      "LUN-12.14",
+      "LUN-12.15",
+      "LUN-12.24",
+      "LUN-12.6",
+      "LUN-17.7",
+      "LUN-9.8"
+    ],
+    "props": [
+      {
+        "name": "sections",
+        "required": false,
+        "type": "readonly PeekSection[]",
+        "doc": ""
+      },
+      {
+        "name": "selectedId",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "open",
+        "required": false,
+        "type": "boolean",
+        "doc": "The Inspector is open: the selected section shows its scroll line, and the commit and the trash are bars with their names."
+      },
+      {
+        "name": "progress",
+        "required": false,
+        "type": "Readonly<Record<string, number>>",
+        "doc": "Scroll position per section, 0 to 1."
+      },
+      {
+        "name": "navLabel",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "toolbarLabel",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "slots",
+        "required": false,
+        "type": "PeekSlots",
+        "doc": ""
+      },
+      {
+        "name": "chargingId",
+        "required": false,
+        "type": "string | null",
+        "doc": "The section icon whose dwell runs: a line on it fills once (LUN-9.8)."
+      },
+      {
+        "name": "onEnter",
+        "required": false,
+        "type": "((id: string) => void)",
+        "doc": "The pointer came onto a section icon."
+      },
+      {
+        "name": "onLeave",
+        "required": false,
+        "type": "(() => void)",
+        "doc": "The pointer left a section icon."
+      },
+      {
+        "name": "onSelect",
+        "required": false,
+        "type": "((id: string, focus: boolean) => void)",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "duplicateRailIcons",
+    "kind": "function",
+    "module": "shell/RailFrame.tsx",
+    "status": "stable",
+    "gallery": "rail-frame",
+    "purpose": "LUN-12.18: within one Rail an icon names one job. The icons that are used twice, if any; Back and Close keep their own.",
+    "rules": [
+      "LUN-12.18"
+    ],
+    "props": []
+  },
+  {
+    "name": "RailFrame",
+    "kind": "component",
+    "module": "shell/RailFrame.tsx",
+    "status": "stable",
+    "gallery": "rail-frame",
+    "purpose": "The Rail (LUN-12, LUN-17.6): Home first, then Back or Close when a Stage is open, then the Stage's steps, the actions of the view, and a fixed bottom block. It keeps its width (LUN-12.26): an item shows its name beside it after `--dur-dwell` (at once on keyboard focus), and an item with choices fills a line on its outer edge, then opens the Branch beside the icons (LUN-12.27); a press opens it at once. At size XS the search is an icon here until the Anchor opens (LUN-17.2). Every label comes from the caller.",
+    "rules": [
+      "LUN-12.23",
+      "LUN-12.26",
+      "LUN-12.27",
+      "LUN-17.2",
+      "LUN-17.6"
+    ],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": "The accessible name of the navigation landmark."
+      },
+      {
+        "name": "actions",
+        "required": false,
+        "type": "readonly RailAction[]",
+        "doc": ""
+      },
+      {
+        "name": "search",
+        "required": false,
+        "type": "{ label: string; run: () => void; }",
+        "doc": "The Anchor's Rail icon, shown at size XS only."
+      },
+      {
+        "name": "foot",
+        "required": false,
+        "type": "readonly RailFootItem[]",
+        "doc": ""
+      },
+      {
+        "name": "flow",
+        "required": false,
+        "type": "boolean",
+        "doc": "The steps are a flow, each joined to the one above by a line (LUN-12.23); the default. `false`: they are the Stage's parts, equal and in no order (a settings Stage's sections), drawn without the line."
+      },
+      {
+        "name": "steps",
+        "required": false,
+        "type": "readonly RailStepPlain[] | readonly RailStep[]",
+        "doc": ""
+      },
+      {
+        "name": "branch",
+        "required": false,
+        "type": "RailBranch",
+        "doc": ""
+      },
+      {
+        "name": "mandatory",
+        "required": false,
+        "type": "boolean",
+        "doc": ""
+      },
+      {
+        "name": "home",
+        "required": false,
+        "type": "RailHome | null",
+        "doc": ""
+      },
+      {
+        "name": "leave",
+        "required": false,
+        "type": "RailLeave | null",
+        "doc": "Only when a Stage is open: `back` when another layer is below it, `close` when none is."
+      }
+    ]
+  },
+  {
+    "name": "ShellFrame",
+    "kind": "component",
+    "module": "shell/ShellFrame.tsx",
+    "status": "stable",
+    "gallery": "shell-frame",
+    "purpose": "The shell's layout (LUN-12): Rail on the left, Peek on the right, the Workspace between them, a Stage over the Workspace, the Inspector beside the Peek and the Anchor at the bottom. It places the parts with the geometry tokens (`--rail-width`, `--peek-width`, `--shell-edge`, `--workspace-inset`, `--workspace-anchor-bottom`), which change with `data-density` on `<html>`. It fills its parent: the parent has a height (the app gives it the window, a gallery a box).",
+    "rules": [
+      "LUN-12.33",
+      "LUN-12.5",
+      "LUN-17.7",
+      "LUN-17.9"
+    ],
+    "props": [
+      {
+        "name": "rail",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      },
+      {
+        "name": "workspace",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      },
+      {
+        "name": "workspaceLabel",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "workspaceRef",
+        "required": false,
+        "type": "Ref<HTMLElement>",
+        "doc": ""
+      },
+      {
+        "name": "stage",
+        "required": false,
+        "type": "ReactNode",
+        "doc": "The Stage over the Workspace; its first level-1 heading takes focus when it opens."
+      },
+      {
+        "name": "stageLabel",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "stageDepth",
+        "required": false,
+        "type": "number",
+        "doc": "How many Stages are open, for focus return when one closes and another remains."
+      },
+      {
+        "name": "stageBare",
+        "required": false,
+        "type": "boolean",
+        "doc": "A bare Stage fills to the bottom edge; hide the Anchor too (`AnchorBar` `hidden`)."
+      },
+      {
+        "name": "peek",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      },
+      {
+        "name": "inspector",
+        "required": false,
+        "type": "ReactNode",
+        "doc": "The Inspector pane (`InspectorFrame`); dropped while a Stage is open."
+      },
+      {
+        "name": "inspected",
+        "required": false,
+        "type": "boolean",
+        "doc": "The Inspector is open: the Peek widens by its width. Ignored under a Stage."
+      },
+      {
+        "name": "inspectorMode",
+        "required": false,
+        "type": "\"peek\" | \"fixed\"",
+        "doc": "In `peek` the Inspector lies over the Workspace and the Anchor, which keep their width (LUN-12.5); in `fixed` they give way."
+      },
+      {
+        "name": "inspectorSize",
+        "required": false,
+        "type": "number | null",
+        "doc": "The user's Inspector width in px, or null for the size's own."
+      },
+      {
+        "name": "compositeRef",
+        "required": false,
+        "type": "Ref<HTMLDivElement>",
+        "doc": ""
+      },
+      {
+        "name": "onCompositeLeave",
+        "required": false,
+        "type": "(() => void)",
+        "doc": ""
+      },
+      {
+        "name": "peekEmpty",
+        "required": false,
+        "type": "PeekEmpty",
+        "doc": "LUN-17.9: how an empty Peek looks, one value for the whole product."
+      },
+      {
+        "name": "peekIsEmpty",
+        "required": false,
+        "type": "boolean",
+        "doc": ""
+      },
+      {
+        "name": "anchor",
+        "required": false,
+        "type": "ReactNode",
+        "doc": "The `AnchorBar`; the Workspace ends above it."
+      },
+      {
+        "name": "reach",
+        "required": false,
+        "type": "\"inset\" | \"edge\"",
+        "doc": "LUN-12.33: `inset` (default) keeps the Workspace between Rail, Peek and Anchor. `edge` lets the working surface reach the window's edges under them, as a 3D canvas does; what must stay in reach keeps to `--workspace-safe-start/end/top/bottom`."
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "ReactNode",
+        "doc": "Notices and the like, drawn over the frame."
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "style",
+        "required": false,
+        "type": "CSSProperties",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "ShortcutField",
+    "kind": "component",
+    "module": "ShortcutField.tsx",
+    "status": "stable",
+    "gallery": "shortcut-field",
+    "purpose": "Records a shortcut (PS2, LUN-11.103): a button that shows the combination; pressed, it waits for keys (solid while it does), reports the combination and stops. Escape stops without a change, a modifier alone is waited through. The host decides what a combination means: it keeps it by changing `value`, or it names the command that already has it in `conflict`, which the field shows as a warning and keeps the value. A changed value offers its default back. The host supplies its command registry and every word.",
+    "rules": [
+      "LUN-11.103"
+    ],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": "The command's name: it is in the button's accessible name."
+      },
+      {
+        "name": "value",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "defaultValue",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "onChange",
+        "required": true,
+        "type": "(value: string) => void",
+        "doc": "Every combination that is recorded; the host keeps it (`value`) or refuses it (`conflict`)."
+      },
+      {
+        "name": "conflict",
+        "required": false,
+        "type": "{ key: string; command: string; }",
+        "doc": "The combination that was refused and the command that holds it. Gone when the host passes nothing."
+      },
+      {
+        "name": "labels",
+        "required": true,
+        "type": "{ recording: string; change: (label: string, value: string) => string; press: (label: stri",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "shortcutOf",
+    "kind": "function",
+    "module": "ShortcutField.tsx",
+    "status": "stable",
+    "gallery": "shortcut-field",
+    "purpose": "A key combination as text: Cmd, Ctrl, Alt, Shift in that order, then the key in capitals, joined by `+` (`Cmd+Shift+K`, `Space`).",
+    "rules": [],
+    "props": []
+  },
+  {
+    "name": "SplitWords",
+    "kind": "component",
+    "module": "split-words.ts",
+    "status": "beta",
+    "gallery": null,
+    "purpose": "\"Resize {pane}\" in the user's language; the shell provides it. Without a provider the splitter carries the pane's name alone.",
+    "rules": [],
+    "props": []
+  },
+  {
+    "name": "useSplitLabel",
+    "kind": "hook",
+    "module": "split-words.ts",
+    "status": "beta",
+    "gallery": null,
+    "purpose": "",
+    "rules": [],
+    "props": []
+  },
+  {
+    "name": "Splitter",
+    "kind": "component",
+    "module": "Splitter.tsx",
+    "status": "stable",
+    "gallery": "splitter",
+    "purpose": "The handle between two panes: drag it, or focus it and use the arrows (Home and End for the limits); a double click gives the size back to the template's default. `value` is the size in pixels of the pane on one side of it, `reverse` says that it is the pane after the handle. A `vertical` bar sits between columns, a `horizontal` one between rows.",
+    "rules": [],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "orientation",
+        "required": true,
+        "type": "Orientation",
+        "doc": ""
+      },
+      {
+        "name": "value",
+        "required": true,
+        "type": "number",
+        "doc": ""
+      },
+      {
+        "name": "min",
+        "required": true,
+        "type": "number",
+        "doc": ""
+      },
+      {
+        "name": "max",
+        "required": true,
+        "type": "number",
+        "doc": ""
+      },
+      {
+        "name": "reverse",
+        "required": false,
+        "type": "boolean",
+        "doc": ""
+      },
+      {
+        "name": "onChange",
+        "required": true,
+        "type": "(size: number) => void",
+        "doc": ""
+      },
+      {
+        "name": "onReset",
+        "required": true,
+        "type": "() => void",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "StateLine",
+    "kind": "component",
+    "module": "StateLine.tsx",
+    "status": "stable",
+    "gallery": "state-line",
+    "purpose": "A state as the 2 px progress line of LUN-12.22, standing up at the start of what it describes (LUN-12.32, WS2): `open` is the track's own colour, `done` and `checked` the progress colours. With `children` it is the short line before a word or a count. With `standing` and no children it is the line along an entry's left edge, as high as its parent; `open` draws nothing then. The line itself is hidden from a screen reader: the word, or the caller's accessible name, carries the meaning. Never an underline.",
+    "rules": [
+      "LUN-12.22",
+      "LUN-12.32"
+    ],
+    "props": [
+      {
+        "name": "state",
+        "required": true,
+        "type": "\"open\" | \"done\" | \"checked\"",
+        "doc": ""
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "ReactNode",
+        "doc": ""
+      },
+      {
+        "name": "standing",
+        "required": false,
+        "type": "boolean",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "StatusGroup",
+    "kind": "component",
+    "module": "StatusList.tsx",
+    "status": "stable",
+    "gallery": "status-list",
+    "purpose": "Facts that belong together, under a title. Stands in a StatusList; the list's groups share one column for their names.",
+    "rules": [],
+    "props": [
+      {
+        "name": "title",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "StatusList",
+    "kind": "component",
+    "module": "StatusList.tsx",
+    "status": "stable",
+    "gallery": "status-list",
+    "purpose": "Read-only facts (LUN-11.84), as StatusRows or as StatusGroups of them. One layout: - `rows` (the default): name and value on one line. `grey` says what lies on grey: nothing (the default), the `names`, or `all`; `values` says where a value stands: at the `end` of the row (the default), or in one `column` next to the names. - `stacked`: the name above its value, as a field's name stands above its box. `columns`: the same, two beside each other. Without rows it renders nothing.",
+    "rules": [
+      "LUN-11.84"
+    ],
+    "props": [
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      },
+      {
+        "name": "layout",
+        "required": false,
+        "type": "\"columns\" | \"rows\" | \"stacked\"",
+        "doc": ""
+      },
+      {
+        "name": "grey",
+        "required": false,
+        "type": "\"none\" | \"names\" | \"all\"",
+        "doc": ""
+      },
+      {
+        "name": "values",
+        "required": false,
+        "type": "\"end\" | \"column\"",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "StatusRow",
+    "kind": "component",
+    "module": "StatusList.tsx",
+    "status": "stable",
+    "gallery": "status-list",
+    "purpose": "One value at its object, read only (LUN chapter 11, StatusRow). A value is never left empty: where there is none, pass the product's word for that (\"Not set\").",
+    "rules": [],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "value",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "Stepper",
+    "kind": "component",
+    "module": "Stepper.tsx",
+    "status": "stable",
+    "gallery": "stepper",
+    "purpose": "Steps of one task, joined by one quiet line (LUN-11.64, F1). A finished step is a button and can be revisited; the current step carries `aria-current=\"step\"`; an upcoming step is plain text and cannot be jumped to (LUN-11.27). The segment that leads to a step that has been reached is drawn in the text colour, the others in `--line`; when `current` advances, the segment to the new step fills once (LUN-9.7). Going back changes the segments at once. Horizontally the steps are equally wide and each name stands centred under its marker; vertically the name stands beside it (LUN-11.98). Sizes follow the size setting (LUN-17.3).",
+    "rules": [
+      "LUN-11.27",
+      "LUN-11.64",
+      "LUN-11.98",
+      "LUN-17.3",
+      "LUN-9.7"
+    ],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": "The accessible name of the list."
+      },
+      {
+        "name": "steps",
+        "required": true,
+        "type": "readonly { id: string; label: string; }[]",
+        "doc": ""
+      },
+      {
+        "name": "current",
+        "required": true,
+        "type": "string",
+        "doc": "The id of the current step; every step before it is done."
+      },
+      {
+        "name": "onStep",
+        "required": true,
+        "type": "(id: string) => void",
+        "doc": ""
+      },
+      {
+        "name": "orientation",
+        "required": false,
+        "type": "\"horizontal\" | \"vertical\"",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "Switch",
+    "kind": "component",
+    "module": "Switch.tsx",
+    "status": "stable",
+    "gallery": "switch",
+    "purpose": "On or off, in place (LUN-11.65, S14): a setting that takes effect at once. A checkbox stays for a choice in a list and for what is accepted with a commit. It is the checkbox's row: off is an outlined track, on a filled one, never Volcano: a switch is not a commit. `children` is the visible name; without visible text pass `aria-label`.",
+    "rules": [
+      "LUN-11.65",
+      "LUN-11.80",
+      "LUN-17.30"
+    ],
+    "props": [
+      {
+        "name": "children",
+        "required": false,
+        "type": "ReactNode",
+        "doc": ""
+      },
+      {
+        "name": "description",
+        "required": false,
+        "type": "string",
+        "doc": "A second line under the name; part of the accessible name."
+      },
+      {
+        "name": "isSelected",
+        "required": false,
+        "type": "boolean",
+        "doc": ""
+      },
+      {
+        "name": "defaultSelected",
+        "required": false,
+        "type": "boolean",
+        "doc": ""
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "((on: boolean) => void)",
+        "doc": ""
+      },
+      {
+        "name": "isDisabled",
+        "required": false,
+        "type": "boolean",
+        "doc": ""
+      },
+      {
+        "name": "isPending",
+        "required": false,
+        "type": "boolean",
+        "doc": "The change is on its way (LUN-17.30): the switch stands at the new value, its thumb pulses, and it takes no further press."
+      },
+      {
+        "name": "isInvalid",
+        "required": false,
+        "type": "boolean",
+        "doc": "The error state (LUN-11.80): the row is red and shows no message of its own; the system says what is wrong."
+      },
+      {
+        "name": "signSide",
+        "required": false,
+        "type": "SignSide",
+        "doc": ""
+      },
+      {
+        "name": "aria-label",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "aria-describedby",
+        "required": false,
+        "type": "string",
+        "doc": "The id of the system's message about this switch."
+      }
+    ]
+  },
+  {
+    "name": "TabPanel",
+    "kind": "component",
+    "module": "Tabs.tsx",
+    "status": "stable",
+    "gallery": "tabs",
+    "purpose": "The content of one tab. React Aria renders the panel of the chosen tab only and links it to its tab.",
+    "rules": [],
+    "props": [
+      {
+        "name": "id",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "Tabs",
+    "kind": "component",
+    "module": "Tabs.tsx",
+    "status": "stable",
+    "gallery": "tabs",
+    "purpose": "Views of one object (LUN-11.13): tabs that stand apart, bare at rest, the chosen one inverted. With `onClose` each tab can be closed: by Delete on the tab, or by a cross for the pointer. The pencil of unsaved changes and the cross show on the chosen tab and, on the others, while the pointer or the keyboard is on them; their room is kept, so nothing moves. A row that does not fit scrolls sideways and brings the chosen tab into view. `children` are the `TabPanel`s, one per option, so that each tab's `aria-controls` names a panel that exists.",
+    "rules": [
+      "LUN-11.13"
+    ],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "options",
+        "required": true,
+        "type": "readonly TabOption[]",
+        "doc": ""
+      },
+      {
+        "name": "value",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "onChange",
+        "required": true,
+        "type": "(id: string) => void",
+        "doc": ""
+      },
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      },
+      {
+        "name": "onClose",
+        "required": false,
+        "type": "((id: string) => void)",
+        "doc": "Closing a tab: the product removes the option and, if it was the chosen one, chooses another."
+      },
+      {
+        "name": "closeLabel",
+        "required": false,
+        "type": "string",
+        "doc": "The word for closing, as the cross's tooltip, e.g. \"Close\"."
+      }
+    ]
+  },
+  {
+    "name": "StageBoard",
+    "kind": "component",
+    "module": "templates/StageBoard.tsx",
+    "status": "stable",
+    "gallery": "stage-board",
+    "purpose": "Items moving through columns (a workflow). Cards are `StageTile`s. Moving a card is the product's.",
+    "rules": [],
+    "props": [
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "StageBoardColumn",
+    "kind": "component",
+    "module": "templates/StageBoard.tsx",
+    "status": "stable",
+    "gallery": "stage-board",
+    "purpose": "One column of a board: its title, how many it holds and its cards.",
+    "rules": [],
+    "props": [
+      {
+        "name": "title",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "count",
+        "required": false,
+        "type": "number",
+        "doc": ""
+      },
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "StageCanvas",
+    "kind": "component",
+    "module": "templates/StageCanvas.tsx",
+    "status": "stable",
+    "gallery": "stage-canvas",
+    "purpose": "The content fills the Stage and its tools float on it; `foot` is one line under it (video, a plan).",
+    "rules": [],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      },
+      {
+        "name": "foot",
+        "required": false,
+        "type": "ReactNode",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "StageDetail",
+    "kind": "component",
+    "module": "templates/StageDetail.tsx",
+    "status": "stable",
+    "gallery": "stage-detail",
+    "purpose": "List and detail: pick on the left, the detail on the right. The list keeps `--inspector-width` until the user moves the line between them (LUN-17.16, reachable by keyboard, a double press gives the own width back); the width is remembered under `kind` (LUN-17.18). Where the Stage is too narrow for both, the list stands above the detail (SD1). The list is a labelled section, not a landmark of its own (A37).",
+    "rules": [
+      "LUN-17.16",
+      "LUN-17.18"
+    ],
+    "props": [
+      {
+        "name": "kind",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "list",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      },
+      {
+        "name": "listLabel",
+        "required": true,
+        "type": "string",
+        "doc": "The name of the list's section and of the splitter."
+      },
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "StageFocus",
+    "kind": "component",
+    "module": "templates/StageFocus.tsx",
+    "status": "stable",
+    "gallery": "stage-focus",
+    "purpose": "One message and one next step in the middle, at `--prompt-width` (empty, done, a question).",
+    "rules": [],
+    "props": [
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "StageFrame",
+    "kind": "component",
+    "module": "templates/StageFrame.tsx",
+    "status": "stable",
+    "gallery": "stage-frame",
+    "purpose": "The frame of every Stage: title, an optional line of tertiary text, then the body, which scrolls.",
+    "rules": [],
+    "props": [
+      {
+        "name": "title",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "secondary",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "StageGroup",
+    "kind": "component",
+    "module": "templates/StageGroup.tsx",
+    "status": "beta",
+    "gallery": null,
+    "purpose": "A topic inside a Stage: a heading of level 2, then its content. Topics stand apart by white space (LUN-17.12).",
+    "rules": [
+      "LUN-17.12"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "StageOverview",
+    "kind": "component",
+    "module": "templates/StageOverview.tsx",
+    "status": "stable",
+    "gallery": "stage-overview",
+    "purpose": "A start page: a few figures, then up to two `StageGroup`s side by side, stacked when narrow.",
+    "rules": [],
+    "props": [
+      {
+        "name": "figures",
+        "required": false,
+        "type": "ReactNode",
+        "doc": ""
+      },
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "StagePreview",
+    "kind": "component",
+    "module": "templates/StagePreview.tsx",
+    "status": "stable",
+    "gallery": "stage-preview",
+    "purpose": "A picture of the effect on the left, the options on the right (A42). Acceptance belongs to the shell's Peek (A42).",
+    "rules": [],
+    "props": [
+      {
+        "name": "kind",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "preview",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      },
+      {
+        "name": "previewLabel",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "options",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      },
+      {
+        "name": "optionsLabel",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "ratio",
+        "required": false,
+        "type": "StageRatio",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "StageSection",
+    "kind": "component",
+    "module": "templates/StageSections.tsx",
+    "status": "stable",
+    "gallery": "stage-sections",
+    "purpose": "A topic's title and help beside its controls. Where there is no room, as in a Split's side, the controls move under them.",
+    "rules": [],
+    "props": [
+      {
+        "name": "title",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "help",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "StageSections",
+    "kind": "component",
+    "module": "templates/StageSections.tsx",
+    "status": "stable",
+    "gallery": "stage-sections",
+    "purpose": "Topics of one view, kept apart by white space alone.",
+    "rules": [],
+    "props": [
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "StageSingle",
+    "kind": "component",
+    "module": "templates/StageSingle.tsx",
+    "status": "stable",
+    "gallery": "stage-single",
+    "purpose": "The column: one task at a readable width, in the Stage's column. `aside` is the one picture of LUN-17.15 (S18), one that helps the task at hand and never decoration; it stands beside the column and only where the Stage is wide enough for both, never stacked.",
+    "rules": [
+      "LUN-17.15"
+    ],
+    "props": [
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      },
+      {
+        "name": "aside",
+        "required": false,
+        "type": "ReactNode",
+        "doc": ""
+      },
+      {
+        "name": "asideLabel",
+        "required": false,
+        "type": "string",
+        "doc": "The name of the picture's section; needed with `aside`."
+      }
+    ]
+  },
+  {
+    "name": "StageSplit",
+    "kind": "component",
+    "module": "templates/StageSplit.tsx",
+    "status": "stable",
+    "gallery": "stage-split",
+    "purpose": "Main and side, each scrolling on its own, with a splitter between them. The side is deliberately a labelled section, not an `aside`: a Stage has no complementary landmark (A37). `ratio` is where the splitter starts and returns to; `kind` names the surface whose width the user's drag is remembered for. Below the room for both minimums the side stacks under the main.",
+    "rules": [],
+    "props": [
+      {
+        "name": "kind",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "main",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      },
+      {
+        "name": "side",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      },
+      {
+        "name": "sideLabel",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "ratio",
+        "required": false,
+        "type": "StageRatio",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "StageSteps",
+    "kind": "component",
+    "module": "templates/StageSteps.tsx",
+    "status": "stable",
+    "gallery": "stage-steps",
+    "purpose": "Steps on top, one question in the middle (LUN-12.29, S16). It draws the package's `Stepper` and the current question below it. Back and Next are not props: the product puts them in the Peek, Back as a neutral action and Next as the commit. `onStep` is for a finished step that is visited again.",
+    "rules": [
+      "LUN-12.29"
+    ],
+    "props": [
+      {
+        "name": "steps",
+        "required": true,
+        "type": "readonly { id: string; label: string; }[]",
+        "doc": ""
+      },
+      {
+        "name": "current",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": "The name of the list of steps."
+      },
+      {
+        "name": "onStep",
+        "required": false,
+        "type": "((id: string) => void)",
+        "doc": ""
+      },
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactNode",
+        "doc": "The current question and its answer."
+      }
+    ]
+  },
+  {
+    "name": "StageTable",
+    "kind": "component",
+    "module": "templates/StageTable.tsx",
+    "status": "stable",
+    "gallery": "stage-table",
+    "purpose": "Many items with the same facts (LUN-17.10). What is shown, and adding to it, are Peek actions; `shown` is the one line in the Stage that says what is shown, so the table never looks complete when it is not (LUN-12.30, S17). The first column is the row's name. With `onOpen` a row can be reached by the arrows and opened with Enter. No sorting, selection or column resize here.",
+    "rules": [
+      "LUN-12.30",
+      "LUN-17.10"
+    ],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "shown",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "columns",
+        "required": true,
+        "type": "readonly { id: string; label: string; align?: \"end\" | \"start\"; }[]",
+        "doc": ""
+      },
+      {
+        "name": "rows",
+        "required": true,
+        "type": "readonly { id: string; cells: readonly ReactNode[]; }[]",
+        "doc": ""
+      },
+      {
+        "name": "onOpen",
+        "required": false,
+        "type": "((id: string) => void)",
+        "doc": ""
+      },
+      {
+        "name": "empty",
+        "required": true,
+        "type": "ReactNode",
+        "doc": "What stands when there are no rows (an `EmptyState`)."
+      }
+    ]
+  },
+  {
+    "name": "StageTile",
+    "kind": "component",
+    "module": "templates/StageTiles.tsx",
+    "status": "stable",
+    "gallery": "stage-tiles",
+    "purpose": "One block among equal blocks: white with the card shadow (LUN-5.4). A title, a help text and an icon say what it is; `action` stands at the tile's bottom edge, always in the same place. `span=\"all\"` takes the whole row. A card of a board is a tile too.",
+    "rules": [
+      "LUN-5.4"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "help",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "IconName",
+        "doc": ""
+      },
+      {
+        "name": "action",
+        "required": false,
+        "type": "ReactNode",
+        "doc": ""
+      },
+      {
+        "name": "span",
+        "required": false,
+        "type": "\"all\" | \"1\"",
+        "doc": ""
+      },
+      {
+        "name": "preview",
+        "required": false,
+        "type": "ReactNode",
+        "doc": "what the tile stands for, scaled into a 16:9 well above the title (a screen, a page). It takes no pointer."
+      },
+      {
+        "name": "mark",
+        "required": false,
+        "type": "string",
+        "doc": "a short word after the title, for example \"editable\"."
+      },
+      {
+        "name": "tools",
+        "required": false,
+        "type": "ReactNode",
+        "doc": "small icon buttons in the corner of the preview (edit, share)."
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "ReactNode",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "StageTiles",
+    "kind": "component",
+    "module": "templates/StageTiles.tsx",
+    "status": "stable",
+    "gallery": "stage-tiles",
+    "purpose": "A responsive grid of equal-weight blocks: as many columns as fit `--stage-tile-min`, with no media query.",
+    "rules": [],
+    "props": [
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "TextField",
+    "kind": "component",
+    "module": "TextField.tsx",
+    "status": "stable",
+    "gallery": "text-field",
+    "purpose": "A field a value is typed into. In error (`isInvalid`) its line is red until the system says it is solved; the message that says what is wrong is the system's, linked with `aria-describedby` (LUN-11.81).",
+    "rules": [
+      "LUN-11.3",
+      "LUN-11.81",
+      "LUN-11.82",
+      "LUN-11.86"
+    ],
+    "props": [
+      {
+        "name": "type",
+        "required": false,
+        "type": "\"text\" | \"password\" | \"search\"",
+        "doc": "The type of input to render. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdeftype)."
+      },
+      {
+        "name": "autoComplete",
+        "required": false,
+        "type": "string",
+        "doc": "Describes the type of autocomplete functionality the input should provide if any. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefautocomplete)."
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "description",
+        "required": false,
+        "type": "string",
+        "doc": "A quiet line under the field that says what is wanted. It is no message: an error leaves it as it is."
+      },
+      {
+        "name": "showLabel",
+        "required": false,
+        "type": "boolean",
+        "doc": "The field shows its name: in the empty box, and above it with the first value (LUN-11.3). Without it the placeholder says it."
+      },
+      {
+        "name": "multiline",
+        "required": false,
+        "type": "boolean",
+        "doc": "A text with line breaks (a subtitle): two to six lines with the text, and a grip for another height (LUN-11.82)."
+      },
+      {
+        "name": "labelPlacement",
+        "required": false,
+        "type": "\"above\" | \"inside\"",
+        "doc": "`inside` and `above` look the same since 0.9: the name starts inside and moves above. `inside` shows the name."
+      },
+      {
+        "name": "isPending",
+        "required": false,
+        "type": "boolean",
+        "doc": "The field's value is being saved or checked: the working line runs in its line lane. It can still be typed into."
+      },
+      {
+        "name": "gripLabel",
+        "required": false,
+        "type": "string",
+        "doc": "The name of the grip of a multi-line field for a screen reader, such as \"Height of Notes\". Without it the field's name."
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "IconName",
+        "doc": "An icon in front, where it helps to know the field again (a search, an e-mail). It never replaces the name (LUN-11.86)."
+      },
+      {
+        "name": "unit",
+        "required": false,
+        "type": "string",
+        "doc": "A unit at the end of the box, in the text colour, where typing never moves it."
+      },
+      {
+        "name": "clearLabel",
+        "required": false,
+        "type": "string",
+        "doc": "The word for the cross that clears the field. It shows while the field holds something, and Escape clears too. A search has it."
+      },
+      {
+        "name": "showPasswordLabel",
+        "required": false,
+        "type": "string",
+        "doc": "The word for the eye of a password field, which shows the password until it is pressed again."
+      }
+    ]
+  },
+  {
+    "name": "Timeline",
+    "kind": "component",
+    "module": "Timeline.tsx",
+    "status": "stable",
+    "gallery": "timeline",
+    "purpose": "",
+    "rules": [],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "tracks",
+        "required": true,
+        "type": "readonly TimelineTrack[]",
+        "doc": ""
+      },
+      {
+        "name": "time",
+        "required": true,
+        "type": "number",
+        "doc": ""
+      },
+      {
+        "name": "duration",
+        "required": true,
+        "type": "number",
+        "doc": ""
+      },
+      {
+        "name": "zoom",
+        "required": true,
+        "type": "number",
+        "doc": "Percent; 100 draws 40 px per second."
+      },
+      {
+        "name": "fps",
+        "required": true,
+        "type": "number",
+        "doc": "Frames per second: every time the Timeline gives back stands on a whole frame."
+      },
+      {
+        "name": "activeTrack",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "selected",
+        "required": true,
+        "type": "string | null",
+        "doc": ""
+      },
+      {
+        "name": "follow",
+        "required": true,
+        "type": "boolean",
+        "doc": "While it plays: the view turns a page when the playhead reaches its right edge."
+      },
+      {
+        "name": "snap",
+        "required": false,
+        "type": "number",
+        "doc": ""
+      },
+      {
+        "name": "shortest",
+        "required": false,
+        "type": "number",
+        "doc": ""
+      },
+      {
+        "name": "apart",
+        "required": false,
+        "type": "number",
+        "doc": "The least room between two clips of words; picture and sound may touch."
+      },
+      {
+        "name": "onSeek",
+        "required": true,
+        "type": "(time: number) => void",
+        "doc": ""
+      },
+      {
+        "name": "onSelect",
+        "required": true,
+        "type": "(track: string, clip: string | null) => void",
+        "doc": ""
+      },
+      {
+        "name": "onChange",
+        "required": true,
+        "type": "(track: string, clip: TimelineClip) => void",
+        "doc": ""
+      },
+      {
+        "name": "onAdd",
+        "required": true,
+        "type": "(track: string, at: number) => void",
+        "doc": ""
+      },
+      {
+        "name": "heights",
+        "required": false,
+        "type": "Readonly<Record<string, number>>",
+        "doc": "Heights the person gave tracks, in px by track id; a track without one keeps `--timeline-lane`."
+      },
+      {
+        "name": "onHeight",
+        "required": false,
+        "type": "((track: string, height: number | null) => void)",
+        "doc": "With it, the lower edge of each track's name is a handle, as in editing programs: drag it, or focus it and use the arrows; a double press gives the track its own height back (null). The product keeps the heights."
+      },
+      {
+        "name": "heightLabel",
+        "required": false,
+        "type": "((name: string) => string)",
+        "doc": "The accessible name of a track's height handle."
+      },
+      {
+        "name": "chosen",
+        "required": false,
+        "type": "readonly string[]",
+        "doc": "VW9: clips chosen together on the active track, besides `selected`."
+      },
+      {
+        "name": "onChoose",
+        "required": false,
+        "type": "((clips: string[]) => void)",
+        "doc": "With it, Shift or Cmd/Ctrl and a press on a clip add it to the chosen clips or take it away; a plain press leaves only one."
+      },
+      {
+        "name": "onChangeMany",
+        "required": false,
+        "type": "((track: string, clips: TimelineClip[]) => void)",
+        "doc": "VW9: called once when the hand lets go of a group (chosen clips moved together, or a ripple with Alt that moved the later clips of the track too), with every clip that moved. Without it, `onChange` is called for each."
+      },
+      {
+        "name": "range",
+        "required": false,
+        "type": "{ start: number; end: number; } | null",
+        "doc": "VW10: an In/Out range in seconds, drawn on the ruler and as two lines over the tracks; the product plays and loops it."
+      }
+    ]
+  },
+  {
+    "name": "Toast",
+    "kind": "component",
+    "module": "Toast.tsx",
+    "status": "stable",
+    "gallery": "toast",
+    "purpose": "A momentary message with at most one action. An action an icon says is that icon, named by its tooltip; a word stands only where no icon says it (LUN-11.93). The host decides how long the message stays.",
+    "rules": [
+      "LUN-11.93"
+    ],
+    "props": [
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      },
+      {
+        "name": "actionLabel",
+        "required": false,
+        "type": "string",
+        "doc": "The action's words: shown, or with `actionIcon` its accessible name and tooltip."
+      },
+      {
+        "name": "actionIcon",
+        "required": false,
+        "type": "IconName",
+        "doc": ""
+      },
+      {
+        "name": "onAction",
+        "required": false,
+        "type": "(() => void)",
+        "doc": ""
+      },
+      {
+        "name": "dismissLabel",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "onDismiss",
+        "required": false,
+        "type": "(() => void)",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "useMediaKeys",
+    "kind": "hook",
+    "module": "useMediaKeys.ts",
+    "status": "beta",
+    "gallery": null,
+    "purpose": "The keys of a media Workspace (VW2): Space plays and pauses, Left and Right move the time by 5 s (Shift: one frame), Home and End go to the ends, Up and Down go to the previous and next clip start of the active track, N adds a clip, S splits at the playhead, Delete and Backspace remove the chosen clip. Comma and full stop step one frame; with `onMarkIn` and `onMarkOut`, I and O set In and Out (VW10).",
+    "rules": [],
+    "props": [
+      {
+        "name": "time",
+        "required": true,
+        "type": "number",
+        "doc": ""
+      },
+      {
+        "name": "duration",
+        "required": true,
+        "type": "number",
+        "doc": ""
+      },
+      {
+        "name": "fps",
+        "required": true,
+        "type": "number",
+        "doc": ""
+      },
+      {
+        "name": "playing",
+        "required": true,
+        "type": "boolean",
+        "doc": ""
+      },
+      {
+        "name": "onPlaying",
+        "required": true,
+        "type": "(playing: boolean) => void",
+        "doc": ""
+      },
+      {
+        "name": "onSeek",
+        "required": true,
+        "type": "(time: number) => void",
+        "doc": ""
+      },
+      {
+        "name": "starts",
+        "required": true,
+        "type": "readonly number[]",
+        "doc": "The starts of the clips of the active track, in order."
+      },
+      {
+        "name": "onAdd",
+        "required": true,
+        "type": "() => void",
+        "doc": ""
+      },
+      {
+        "name": "onSplit",
+        "required": true,
+        "type": "() => void",
+        "doc": ""
+      },
+      {
+        "name": "onRemove",
+        "required": true,
+        "type": "() => void",
+        "doc": ""
+      },
+      {
+        "name": "onMarkIn",
+        "required": false,
+        "type": "(() => void)",
+        "doc": "VW10: I and O set In and Out at the playhead."
+      },
+      {
+        "name": "onMarkOut",
+        "required": false,
+        "type": "(() => void)",
+        "doc": ""
+      },
+      {
+        "name": "workspace",
+        "required": false,
+        "type": "boolean",
+        "doc": "The keys belong to the whole Workspace instead of the element the handler is put on."
+      }
+    ]
+  },
+  {
+    "name": "useTableKeys",
+    "kind": "hook",
+    "module": "useTableKeys.ts",
+    "status": "beta",
+    "gallery": null,
+    "purpose": "The keys of a table Workspace (TW5): Up and Down choose a row, Enter goes into the field of the chosen row, Esc comes out of a field back to the row's handle, and Mod+Enter runs `onCommit` (the step that finishes the row). With `onChoose`, Shift and Up or Down choose rows together (TW8). Put the handler on the element that holds the table; keys typed in a field are left to the field, except Esc and Mod+Enter.",
+    "rules": [],
+    "props": [
+      {
+        "name": "rows",
+        "required": true,
+        "type": "readonly { id: string; }[]",
+        "doc": ""
+      },
+      {
+        "name": "selected",
+        "required": true,
+        "type": "string | null",
+        "doc": ""
+      },
+      {
+        "name": "onSelect",
+        "required": true,
+        "type": "(row: string) => void",
+        "doc": ""
+      },
+      {
+        "name": "onCommit",
+        "required": true,
+        "type": "() => void",
+        "doc": ""
+      },
+      {
+        "name": "fieldOf",
+        "required": true,
+        "type": "(row: string) => HTMLElement | null",
+        "doc": "The field of a row in the column being worked in."
+      },
+      {
+        "name": "chosen",
+        "required": false,
+        "type": "readonly string[]",
+        "doc": "TW8: rows chosen together; with `onChoose`, Shift and Up or Down choose the next row as well."
+      },
+      {
+        "name": "onChoose",
+        "required": false,
+        "type": "((rows: string[]) => void)",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "ValueList",
+    "kind": "component",
+    "module": "ValueList.tsx",
+    "status": "stable",
+    "gallery": "value-list",
+    "purpose": "A list of choices where each carries a value (PS1, LUN-11.102): a list shows what is set, one field adds the others. A row is a `Select` with the kind's name inside it and a way to remove it; a new one starts at the kind's first value. The host gives the kinds, their values and every word. `values` holds the kinds that are in the list, by kind, with their value.",
+    "rules": [
+      "LUN-11.102"
+    ],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": "The name of the list for a screen reader."
+      },
+      {
+        "name": "kinds",
+        "required": true,
+        "type": "readonly ValueKind[]",
+        "doc": ""
+      },
+      {
+        "name": "values",
+        "required": true,
+        "type": "Readonly<Record<string, string>>",
+        "doc": ""
+      },
+      {
+        "name": "onChange",
+        "required": true,
+        "type": "(next: Record<string, string>) => void",
+        "doc": ""
+      },
+      {
+        "name": "addLabel",
+        "required": true,
+        "type": "string",
+        "doc": "The name and placeholder of the field that adds one. It goes away when every kind is in."
+      },
+      {
+        "name": "removeLabel",
+        "required": true,
+        "type": "(kind: string) => string",
+        "doc": "The name of the button that removes a kind."
+      }
+    ]
+  },
+  {
+    "name": "freePlace",
+    "kind": "function",
+    "module": "widget-grid.ts",
+    "status": "stable",
+    "gallery": "widget-grid",
+    "purpose": "The first free place for a new item of the given size: row by row, left to right.",
+    "rules": [],
+    "props": []
+  },
+  {
+    "name": "gridRows",
+    "kind": "function",
+    "module": "widget-grid.ts",
+    "status": "stable",
+    "gallery": "widget-grid",
+    "purpose": "How many rows the items take: the grid is as tall as its lowest item.",
+    "rules": [],
+    "props": []
+  },
+  {
+    "name": "overlaps",
+    "kind": "function",
+    "module": "widget-grid.ts",
+    "status": "stable",
+    "gallery": "widget-grid",
+    "purpose": "Two items share at least one cell.",
+    "rules": [],
+    "props": []
+  },
+  {
+    "name": "placeItem",
+    "kind": "function",
+    "module": "widget-grid.ts",
+    "status": "stable",
+    "gallery": "widget-grid",
+    "purpose": "The items with one of them at its new place and size, or `null` when that place would overlap another item: a refused move leaves the item where it was. An unknown id is refused too.",
+    "rules": [],
+    "props": []
+  },
+  {
+    "name": "Widget",
+    "kind": "component",
+    "module": "Widget.tsx",
+    "status": "beta",
+    "gallery": null,
+    "purpose": "A widget (WG1, LUN-11.71): one block of a screen a person builds. A title, the state of its data in words when it is not fresh, and its content. Stale or missing data is set back in `--text-secondary`; the content never pretends a value it does not have.",
+    "rules": [
+      "LUN-11.71"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "state",
+        "required": false,
+        "type": "WidgetFreshness",
+        "doc": ""
+      },
+      {
+        "name": "stateLabel",
+        "required": false,
+        "type": "string",
+        "doc": "The state in words, shown when the data is not fresh (for example \"2 min old\", \"no data\")."
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "ReactNode",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "WIDGET_DRAG_TYPE",
+    "kind": "value",
+    "module": "Widget.tsx",
+    "status": "beta",
+    "gallery": null,
+    "purpose": "The data type a `WidgetPicker` row carries while it is dragged onto a `WidgetGrid`.",
+    "rules": [],
+    "props": []
+  },
+  {
+    "name": "WidgetGrid",
+    "kind": "component",
+    "module": "Widget.tsx",
+    "status": "beta",
+    "gallery": null,
+    "purpose": "The grid of widgets (WG2, LUN-11.72). `items` place each widget in whole cells; `renderItem` draws it. A press chooses an item; a drag on its body moves it and a drag on its lower right corner resizes it, both on the grid. With an item focused the arrows move it and Shift with the arrows resizes it. Items never overlap: a place that would overlap is refused and the item stays. `onLayout` is called once when a move or resize ends, never while the hand moves. `readOnly` shows the same grid without any of this.",
+    "rules": [
+      "LUN-11.72"
+    ],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "items",
+        "required": true,
+        "type": "readonly WidgetGridItem[]",
+        "doc": ""
+      },
+      {
+        "name": "renderItem",
+        "required": true,
+        "type": "(item: WidgetGridItem) => ReactNode",
+        "doc": ""
+      },
+      {
+        "name": "itemLabel",
+        "required": true,
+        "type": "(item: WidgetGridItem) => string",
+        "doc": "The accessible name of an item, for example its widget's title."
+      },
+      {
+        "name": "columns",
+        "required": false,
+        "type": "number",
+        "doc": ""
+      },
+      {
+        "name": "rowHeight",
+        "required": false,
+        "type": "number",
+        "doc": "The height of one row in px. Left out, a row is two controls and the air around them high (LUN-11.72), so it follows the size."
+      },
+      {
+        "name": "minRows",
+        "required": false,
+        "type": "number",
+        "doc": "Rows shown at least, so that there is room to move into."
+      },
+      {
+        "name": "selected",
+        "required": false,
+        "type": "string | null",
+        "doc": ""
+      },
+      {
+        "name": "onSelect",
+        "required": false,
+        "type": "((id: string | null) => void)",
+        "doc": ""
+      },
+      {
+        "name": "onLayout",
+        "required": false,
+        "type": "((next: WidgetGridItem[]) => void)",
+        "doc": ""
+      },
+      {
+        "name": "readOnly",
+        "required": false,
+        "type": "boolean",
+        "doc": ""
+      },
+      {
+        "name": "ratio",
+        "required": false,
+        "type": "readonly [number, number]",
+        "doc": "the screen's proportion, width to height. The grid is that shape; its rows follow from the columns."
+      },
+      {
+        "name": "dots",
+        "required": false,
+        "type": "boolean",
+        "doc": "light dots at the corners of the cells, nowhere else."
+      },
+      {
+        "name": "onDropItem",
+        "required": false,
+        "type": "((kind: string, cell: { x: number; y: number; }) => void)",
+        "doc": "something dragged in from a `WidgetPicker` is let go over a cell. The product places it."
+      }
+    ]
+  },
+  {
+    "name": "WidgetList",
+    "kind": "component",
+    "module": "Widget.tsx",
+    "status": "beta",
+    "gallery": null,
+    "purpose": "Rows of a time and a text, newest first, for events; `empty` is said when there are none.",
+    "rules": [],
+    "props": [
+      {
+        "name": "rows",
+        "required": true,
+        "type": "readonly { id: string; time: string; text: string; }[]",
+        "doc": ""
+      },
+      {
+        "name": "empty",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "WidgetPicker",
+    "kind": "component",
+    "module": "Widget.tsx",
+    "status": "beta",
+    "gallery": null,
+    "purpose": "the widgets a person can add, as a list with a small preview each (as packages are listed). A row is dragged onto a `WidgetGrid` (it carries `WIDGET_DRAG_TYPE`), or chosen with a press or Enter, which places it at the first free cell.",
+    "rules": [],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "items",
+        "required": true,
+        "type": "readonly { id: string; label: string; help?: string; preview?: ReactNode; }[]",
+        "doc": ""
+      },
+      {
+        "name": "onPick",
+        "required": true,
+        "type": "(id: string) => void",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "WidgetPlot",
+    "kind": "component",
+    "module": "Widget.tsx",
+    "status": "beta",
+    "gallery": null,
+    "purpose": "A line of values, still and never animated (LUN-9). `points` are drawn left to right over the widget's width; `min` and `max` fix the scale, otherwise the values set it. `label` names the line for a screen reader.",
+    "rules": [],
+    "props": [
+      {
+        "name": "points",
+        "required": true,
+        "type": "readonly number[]",
+        "doc": ""
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "min",
+        "required": false,
+        "type": "number",
+        "doc": ""
+      },
+      {
+        "name": "max",
+        "required": false,
+        "type": "number",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "WidgetState",
+    "kind": "component",
+    "module": "Widget.tsx",
+    "status": "beta",
+    "gallery": null,
+    "purpose": "A state as a word with a dot; `tone` picks the signal colour of the dot, the word carries the meaning (never colour alone).",
+    "rules": [],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "tone",
+        "required": false,
+        "type": "\"danger\" | \"success\" | \"warning\" | \"neutral\"",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "WidgetText",
+    "kind": "component",
+    "module": "Widget.tsx",
+    "status": "beta",
+    "gallery": null,
+    "purpose": "A text, kept to the widget's width.",
+    "rules": [],
+    "props": [
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "WidgetValue",
+    "kind": "component",
+    "module": "Widget.tsx",
+    "status": "beta",
+    "gallery": null,
+    "purpose": "One number with its unit, tabular, in the widget's own size.",
+    "rules": [],
+    "props": [
+      {
+        "name": "value",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "unit",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "WidgetBars",
+    "kind": "component",
+    "module": "WidgetData.tsx",
+    "status": "stable",
+    "gallery": "widget-data",
+    "purpose": "Bars (WV2): a ranking in the order given, the longest inverted, each with its number at the end.",
+    "rules": [],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "rows",
+        "required": true,
+        "type": "readonly { name: string; value: number; }[]",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "WidgetClock",
+    "kind": "component",
+    "module": "WidgetData.tsx",
+    "status": "stable",
+    "gallery": "widget-data",
+    "purpose": "A day on a clock (WV9): 24 ticks round, each as long as the value of its hour. The hour the pointer or the arrows are on is inverted and said in the centre; `caption` says it in the product's words.",
+    "rules": [],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "hours",
+        "required": true,
+        "type": "readonly number[]",
+        "doc": "24 values, from 00:00."
+      },
+      {
+        "name": "hour",
+        "required": false,
+        "type": "number",
+        "doc": "The hour that is chosen first, for example the current one."
+      },
+      {
+        "name": "caption",
+        "required": true,
+        "type": "(hour: number) => string",
+        "doc": ""
+      },
+      {
+        "name": "format",
+        "required": false,
+        "type": "((value: number) => string)",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "WidgetColumns",
+    "kind": "component",
+    "module": "WidgetData.tsx",
+    "status": "stable",
+    "gallery": "widget-data",
+    "purpose": "Columns over time (WV3): the one the pointer or the arrows are on is inverted and its value is said above the chart, with the product's words from `caption`.",
+    "rules": [],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "columns",
+        "required": true,
+        "type": "readonly { name: string; value: number; }[]",
+        "doc": ""
+      },
+      {
+        "name": "caption",
+        "required": true,
+        "type": "(column: { name: string; value: number; }) => string",
+        "doc": ""
+      },
+      {
+        "name": "format",
+        "required": false,
+        "type": "((value: number) => string)",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "WidgetDistribution",
+    "kind": "component",
+    "module": "WidgetData.tsx",
+    "status": "stable",
+    "gallery": "widget-data",
+    "purpose": "A distribution (WV8): columns of a histogram on a line, the one at `middle` inverted; `value` and `caption` say what it means.",
+    "rules": [],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "bins",
+        "required": true,
+        "type": "readonly number[]",
+        "doc": ""
+      },
+      {
+        "name": "middle",
+        "required": false,
+        "type": "number",
+        "doc": "The index of the column that holds the middle, for example the median."
+      },
+      {
+        "name": "value",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "caption",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "WidgetGauge",
+    "kind": "component",
+    "module": "WidgetData.tsx",
+    "status": "stable",
+    "gallery": "widget-data",
+    "purpose": "A gauge (WV5): a thin arc, the value as a heavier stroke over it from 0 to 100, a tick at the limit. The state is said in words with the signal dot of `WidgetState` (LUN-4.9); the colour is the state's and never the value's alone.",
+    "rules": [
+      "LUN-4.9"
+    ],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "value",
+        "required": true,
+        "type": "number",
+        "doc": "0 to 100."
+      },
+      {
+        "name": "limit",
+        "required": false,
+        "type": "number",
+        "doc": "0 to 100: a tick where the value turns from good to attention."
+      },
+      {
+        "name": "caption",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "status",
+        "required": false,
+        "type": "{ label: string; tone?: \"danger\" | \"success\" | \"warning\" | \"neutral\"; }",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "WidgetHeat",
+    "kind": "component",
+    "module": "WidgetData.tsx",
+    "status": "stable",
+    "gallery": "widget-data",
+    "purpose": "A heat grid (WV7): rows of cells in five steps, 0 to 4, that differ by their pattern as well as their ink (LUN-4.6): empty, a fine hatch, a dense hatch, solid grey, solid ink. `levels` names the five steps, in words, for the cells' text; `scale` names the ends of the legend.",
+    "rules": [
+      "LUN-4.6"
+    ],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "rows",
+        "required": true,
+        "type": "readonly { name: string; cells: readonly number[]; }[]",
+        "doc": ""
+      },
+      {
+        "name": "levels",
+        "required": true,
+        "type": "readonly [string, string, string, string, string]",
+        "doc": "Five names, from least to most."
+      },
+      {
+        "name": "cellLabel",
+        "required": true,
+        "type": "(row: string, index: number, level: string) => string",
+        "doc": ""
+      },
+      {
+        "name": "scale",
+        "required": true,
+        "type": "{ less: string; more: string; }",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "WidgetScatter",
+    "kind": "component",
+    "module": "WidgetData.tsx",
+    "status": "stable",
+    "gallery": "widget-data",
+    "purpose": "A scatter (WV11): hollow points on two lines; the point nearest the pointer, or the next one along the x axis with the arrows, is inverted and its numbers are said above the chart: `value` its y, `caption` the rest.",
+    "rules": [],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "points",
+        "required": true,
+        "type": "readonly { x: number; y: number; }[]",
+        "doc": ""
+      },
+      {
+        "name": "caption",
+        "required": true,
+        "type": "(point: { x: number; y: number; }) => string",
+        "doc": ""
+      },
+      {
+        "name": "format",
+        "required": false,
+        "type": "((value: number) => string)",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "WidgetShare",
+    "kind": "component",
+    "module": "WidgetData.tsx",
+    "status": "stable",
+    "gallery": "widget-data",
+    "purpose": "The share of parts of a whole (WV1): a ring of hollow segments and the parts as rows. The chosen part is inverted in the ring and in its row. `caption` says what the centre counts, for example \"of 102 devices\".",
+    "rules": [],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "parts",
+        "required": true,
+        "type": "readonly { name: string; value: number; }[]",
+        "doc": ""
+      },
+      {
+        "name": "caption",
+        "required": true,
+        "type": "(total: number) => string",
+        "doc": ""
+      },
+      {
+        "name": "locale",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "WidgetStack",
+    "kind": "component",
+    "module": "WidgetData.tsx",
+    "status": "stable",
+    "gallery": "widget-data",
+    "purpose": "Stacked bars (WV10): the same parts in the same order in every line, as hollow boxes; the part chosen in the key above is inverted in all lines at once and each line says its share of it.",
+    "rules": [],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "parts",
+        "required": true,
+        "type": "readonly string[]",
+        "doc": "The names of the parts, in order."
+      },
+      {
+        "name": "lines",
+        "required": true,
+        "type": "readonly { name: string; values: readonly number[]; }[]",
+        "doc": ""
+      },
+      {
+        "name": "locale",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "WidgetTrend",
+    "kind": "component",
+    "module": "WidgetData.tsx",
+    "status": "stable",
+    "gallery": "widget-data",
+    "purpose": "A trend (WV4): the line, a faint area under it, the last value as a dot and the top as a number. `caption` says how the last value stands to the one before it.",
+    "rules": [],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "points",
+        "required": true,
+        "type": "readonly number[]",
+        "doc": ""
+      },
+      {
+        "name": "caption",
+        "required": true,
+        "type": "(last: number, change: number) => string",
+        "doc": ""
+      },
+      {
+        "name": "format",
+        "required": false,
+        "type": "((value: number) => string)",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "WidgetWaffle",
+    "kind": "component",
+    "module": "WidgetData.tsx",
+    "status": "stable",
+    "gallery": "widget-data",
+    "purpose": "A waffle (WV6): one hundred squares, as many filled as `value` (0 to 100), with `caption` under it.",
+    "rules": [],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "value",
+        "required": true,
+        "type": "number",
+        "doc": ""
+      },
+      {
+        "name": "caption",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      }
+    ]
+  },
+  {
+    "name": "WorkspacePath",
+    "kind": "component",
+    "module": "WorkspacePath.tsx",
+    "status": "stable",
+    "gallery": "workspace-path",
+    "purpose": "A Workspace has no title: it is the work itself, and a Stage is what has a title (LUN-12.19). What is open is said once, small, at the top left: the way to it in the text colour, the last part at the strong weight (LUN-12.31, WS1, WP2). It is the Workspace's one `h1`. `aside` stands on the same line at the right: one line that says what is shown (LUN-12.30), never a toolbar.",
+    "rules": [
+      "LUN-12.19",
+      "LUN-12.30",
+      "LUN-12.31"
+    ],
+    "props": [
+      {
+        "name": "parts",
+        "required": true,
+        "type": "readonly string[]",
+        "doc": ""
+      },
+      {
+        "name": "aside",
+        "required": false,
+        "type": "ReactNode",
+        "doc": ""
+      },
+      {
+        "name": "float",
+        "required": false,
+        "type": "boolean",
+        "doc": "Over a canvas, the line lies on the work instead of taking room above it."
+      }
+    ]
+  },
+  {
+    "name": "WorkspaceSplit",
+    "kind": "component",
+    "module": "WorkspaceSplit.tsx",
+    "status": "stable",
+    "gallery": "workspace-split",
+    "purpose": "Two panes with a splitter between them (A49). `row` puts them side by side, `column` one above the other. Without a `second` the first pane has the whole room and nothing is reserved. Each pane keeps its token minimum (`--split-min-inline`, `--split-min-block`, or the pane's own `min-width` or `min-height`); a row without room for both stacks, and the splitter goes. The size the user chose is the second pane's, remembered per `kind`.",
+    "rules": [],
+    "props": [
+      {
+        "name": "kind",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": "The splitter's name for assistive technology."
+      },
+      {
+        "name": "first",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      },
+      {
+        "name": "second",
+        "required": false,
+        "type": "ReactNode",
+        "doc": ""
+      },
+      {
+        "name": "orientation",
+        "required": false,
+        "type": "\"row\" | \"column\"",
+        "doc": ""
+      },
+      {
+        "name": "ratio",
+        "required": false,
+        "type": "StageRatio",
+        "doc": ""
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "firstClass",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "secondClass",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "secondLabel",
+        "required": false,
+        "type": "string",
+        "doc": "Makes the second pane a labelled section."
+      }
+    ]
+  }
+]

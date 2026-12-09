@@ -1,0 +1,77 @@
+@import './tokens.css';
+@import './controls.css';
+@import './templates/templates.css';
+@import './shell/shell.css';
+@import './data-table.css';
+@import './player.css';
+@import './timeline.css';
+@import './graph.css';
+@import './widget.css';
+@import './widget-data.css';
+@import './parts.css';
+@import './review.css';
+
+@font-face {
+  font-family: 'DINish';
+  src: url('./assets/fonts/DINish-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DINish';
+  src: url('./assets/fonts/DINish-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DINish';
+  src: url('./assets/fonts/DINish-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  background: var(--surface-page);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  font-size: var(--text-app-body-size);
+  line-height: var(--text-body-leading);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: var(--text-app-title-size);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--text-title-tracking);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline-color: var(--focus-ring);
+}
+/* LUN-11.5: after a click or tap no ring, also where the browser would draw one (a text field, focus moved by a script). */
+html[data-focus-modality='pointer'] :focus-visible {
+  outline: none;
+}

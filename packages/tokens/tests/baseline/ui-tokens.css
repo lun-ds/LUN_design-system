@@ -1,0 +1,326 @@
+/* LUN snapshot 2026-10-30; semantic roles only. See TOKENS.md and adaptations A24/A25. */
+:root {
+  --surface-page: #FFFFFF;
+  --surface-block: #F9FBFE;
+  --surface-selected: #EFF2F8;
+  --surface-raised: #FFFFFF;
+  --text-primary: #0A0D13;
+  --text-secondary: #4F5661;
+  --text-tertiary: #656C78;
+  --text-danger: #9B2423;
+  --line: #D3D8DF;
+  --line-control: #656C78;
+  --action: #F2832D;
+  --action-ink: #0A0D13;
+  --control-on: #0A0D13;
+  --control-on-ink: #FFFFFF;
+  --focus-ring: #AE5500;
+  --category-media: #21514D;
+  --category-media-subtle: #B9DDD9;
+  --progress-open: #D3D8DF;
+  --progress-translated: #517790;
+  --progress-reviewed: #637957;
+  --category-work: #2B4C61;
+  --category-work-subtle: #BED9EB;
+  --category-workshop: #534625;
+  --category-workshop-subtle: #DED4B9;
+  --category-field: #3B4E31;
+  --category-field-subtle: #CADAC1;
+  --category-system: #723400;
+  --category-system-subtle: #F9C9AB;
+  --dot-media: #7AB1AC;
+  --dot-work: #83AAC5;
+  --dot-workshop: #B3A37B;
+  --dot-field: #95AD89;
+  --dot-system: #F2832D;
+  --globe-land-strong: #1C1F26;
+  --signal-danger: #9B2423;
+  --signal-warning: #F9A900;
+  --signal-info: #005387;
+  --signal-success: #237F52;
+  --signal-danger-ink: #FFFFFF; /* K5a */
+  --signal-warning-ink: #0A0D13; /* K5a */
+  --signal-info-ink: #FFFFFF; /* K5a */
+  --signal-success-ink: #FFFFFF; /* K5a */
+  /* T1, T2 (2026-11-16): DINish, then system fonts per script. */
+  --font-family: 'DINish', system-ui, -apple-system, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', 'Microsoft YaHei UI', 'Malgun Gothic', 'Noto Sans', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', monospace;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-strong: 600;
+  --text-app-title-size: 18px;
+  --text-stage-title-size: 24px;
+  --gap-section: 28px;
+  --text-app-body-size: 12px;
+  --text-label-size: 11px;
+  --text-title-tracking: -0.02em;
+  --text-body-leading: 1.6;
+  --text-measure: 70ch;
+  --radius-surface: 7px; /* RL1, RL3 */
+  --radius-inner: 3px;
+  --radius-none: 0px;
+  --pad-settings: 24px;
+  --gap-group: 12px;
+  --target-floor: 24px;
+  --line-width: 1px;
+  --progress-height: 2px;
+  --graph-edge-width: 1px; /* G5 */
+  --graph-grid: 10px; /* G1 */
+  --graph-row: 30px; /* G1 */
+  --graph-head: 40px; /* G1 */
+  --graph-node-width: 200px; /* G1 */
+  --graph-radius: 8px; /* G1 */
+  --graph-name-size: 12px; /* G1 */
+  --graph-label-size: 11px; /* G1 */
+  --graph-port-size: 10px; /* G3 */
+  --graph-hop: 6px; /* G6 */
+  --focus-width: 2px;
+  --focus-offset: 2px;
+  --control-inset: 8px;
+  --control-height: 32px;
+  --control-line-height: 16px;
+  --control-gap: 8px;
+  --control-between: 4px;
+  --button-max-width: 240px;
+  --line-air: 2px;
+  --text-control-size: 12px;
+  --text-section-size: 14px;
+  --text-prompt-size: 20px;
+  --text-hero-size: clamp(2rem, 10cqw, 7.5rem);
+  --text-section-leading: 1.2;
+  --text-control-leading: 1.4; /* T1 */
+  --text-tight-leading: 1.1; /* T1 */
+  --text-section-tracking: -0.01em;
+  --space-1: 4px;
+  --space-4: 16px;
+  --space-7: 48px;
+  --gap-dialog: 12px;
+  --disabled-opacity: 0.4;
+  --surface-scrim: rgba(10, 13, 19, .55);
+  --layer-dialog: 100;
+  --layer-rail: 20;
+  --layer-popover: calc(var(--layer-dialog) + 1);
+  --visually-hidden-size: 1px;
+  --ease-std: cubic-bezier(.2, 0, 0, 1);
+  --dur-state: 120ms;
+  --dur-reveal: 220ms;
+  --dur-panel: 300ms;
+  --dur-dwell: 300ms; /* S1 */
+  --dur-leave: 300ms;
+  --dur-reduced: 0ms;
+  --shadow-card: 0 1px 2px rgba(10, 13, 19, .05), 0 1px 8px rgba(10, 13, 19, .06);
+  --shadow-field-inset: inset 0 1px 5px rgba(10, 13, 19, .08);
+  --shadow-raised-hover: 0 4px 14px rgba(10, 13, 19, .10);
+  --shell-unit: 80px;
+  --shell-edge: 12px; /* RL1, RL3 */
+  --shell-gap: 8px; /* RL1, RL3 */
+  --rail-width: 40px; /* RL1, RL3 */
+  --rail-pad: 4px; /* RL1, RL3 */
+  --inspector-width: 260px;
+  --anchor-width: 260px;
+  --anchor-open-width: 416px;
+  --branch-width: 260px;
+  --anchor-height: 40px;
+  --anchor-closed-display: flex;
+  --rail-search-display: none;
+  --prompt-width: 480px;
+  --prompt-height: 360px;
+  --level-size: 24px;
+  --ghost-width: 1280px;
+  --ghost-height: 720px;
+}
+
+/* Derived tokens: declared again at every size scope, so a nested [data-density] (the ShellGhost) recomputes them from its own size.
+   They sit before the size blocks so that XS's own --workspace-anchor-bottom, which comes after, wins at equal specificity. */
+[data-theme='dark'] {
+  --surface-page: #05070A;
+  --surface-block: #0E121A;
+  --surface-selected: #282D36;
+  --surface-raised: #0E121A;
+  --line: #363C46;
+  --text-primary: #F2F5FB;
+  --text-secondary: #C2C9D5;
+  --text-tertiary: #A7AFBC;
+  --text-danger: #F2706D;
+  --action: #F2832D;
+  --action-ink: #0A0D13;
+  --control-on: #F2F5FB;
+  --control-on-ink: #05070A;
+  --focus-ring: #F2832D;
+}
+
+:root, [data-density] {
+  --peek-width: var(--rail-width);
+  --workspace-inset: calc(var(--shell-edge) + var(--rail-width) + var(--shell-gap));
+  --workspace-inspected-inset: calc(var(--workspace-inset) + var(--inspector-width));
+  --workspace-anchor-bottom: calc(var(--shell-edge) * 2 + var(--anchor-height));
+  --workspace-safe-start: calc(var(--workspace-inset) - var(--shell-gap) + var(--pad-settings)); /* ER1 */
+  --workspace-safe-end: var(--workspace-safe-start); /* ER1 */
+  --workspace-safe-top: var(--shell-edge); /* ER1 */
+  --workspace-safe-bottom: var(--workspace-anchor-bottom); /* ER1 */
+  --stage-column-min: calc(var(--inspector-width) * 2);
+  --stage-tile-min: var(--inspector-width);
+  /* 08: the Inspector's width and its limits, which the shell frame sets on `.shell` */
+  --inspector-size: var(--inspector-width);
+  --inspector-min: calc(var(--inspector-width) * 0.75);
+  --inspector-max: calc(var(--inspector-width) * 2);
+  --inspector-now: clamp(var(--inspector-min), var(--inspector-size), var(--inspector-max));
+  /* 07: A49 replaces --split-share with a splitter and its minimums */
+  --timeline-names: calc(var(--shell-unit) * 2); /* VW2 */
+  --timeline-lane: calc(var(--control-height) + var(--space-1) * 2); /* VW2; TL1: a clip a control high with its air */
+  --timeline-per-second: 40px; /* VW2 */
+  --table-column-min: calc(var(--shell-unit) * 3); /* TW */
+  --splitter-size: var(--gap-section);
+  --split-min-inline: calc(var(--inspector-width) * 0.75);
+  --split-stack: var(--stage-column-min);
+  --split-min-block: calc(var(--target-floor) * 4);
+  --button-inset: var(--control-inset);
+  --button-height: var(--control-height);
+  --button-line: var(--control-line-height);
+  --button-gap: var(--control-gap);
+  --button-between: var(--control-between);
+  --control-pad: calc((var(--control-height) - var(--control-line-height)) / 2);
+  --label-line: calc(var(--space-1) * 4);
+  --label-gap: var(--space-1);
+  --line-lane: calc(var(--line-air) * 2 + var(--progress-height));
+  --grip-size: calc(var(--space-1) * 6);
+}
+
+/* Sizes (A35): :root above is S, the default; the app sets data-density on <html>. */
+[data-density='s'] {
+  --shell-edge: 12px; /* RL1, RL3 */
+  --shell-gap: 8px; /* RL3 */
+  --rail-width: 40px; /* RL1, RL3 */
+  --rail-pad: 4px; /* RL1, RL3 */
+  --inspector-width: 260px;
+  --anchor-width: 260px;
+  --anchor-open-width: 416px;
+  --branch-width: 260px;
+  --radius-surface: 7px; /* RL1, RL3 */
+  --anchor-height: 40px;
+  --control-height: 32px;
+  --control-line-height: 16px;
+  --control-gap: 8px;
+  --control-between: 4px;
+  --line-air: 2px;
+  --control-inset: 8px;
+  --pad-settings: 24px;
+  --gap-group: 12px;
+  --text-app-title-size: 18px;
+  --text-stage-title-size: 24px;
+  --gap-section: 28px;
+  --text-app-body-size: 12px;
+  --text-label-size: 11px;
+  --text-control-size: 12px;
+  --text-section-size: 14px;
+  --text-prompt-size: 20px;
+  --prompt-width: 480px;
+  --prompt-height: 360px;
+  --level-size: 24px;
+  --anchor-closed-display: flex;
+  --rail-search-display: none;
+}
+[data-density='xs'] {
+  --shell-edge: 8px;
+  --shell-gap: 4px; /* RL3 */
+  --rail-width: 32px; /* RL1, RL3 */
+  --rail-pad: 4px;
+  --inspector-width: 240px;
+  --anchor-width: 240px;
+  --anchor-open-width: 384px;
+  --branch-width: 240px;
+  --radius-surface: 7px;
+  /* 57, AN1: the bar is a field with the card's air. */
+  --anchor-height: 32px;
+  --control-height: 24px;
+  --control-line-height: 16px;
+  --control-gap: 4px;
+  --control-between: 4px;
+  --line-air: 1px;
+  --control-inset: 8px;
+  --pad-settings: 20px;
+  --gap-group: 8px;
+  --text-app-title-size: 16px;
+  --text-stage-title-size: 20px;
+  --gap-section: 20px;
+  --text-app-body-size: 11px;
+  --text-label-size: 11px;
+  --text-control-size: 11px;
+  --text-section-size: 13px;
+  --text-prompt-size: 18px;
+  --prompt-width: 400px;
+  --prompt-height: 320px;
+  --level-size: 24px;
+  --anchor-closed-display: none;
+  --rail-search-display: contents;
+  --workspace-anchor-bottom: var(--shell-edge);
+  /* 55, SS5: a splitter is never under 24 px to hit */
+  --splitter-size: 24px;
+}
+[data-density='m'] {
+  --shell-edge: 16px; /* RL1, RL3 */
+  --shell-gap: 8px; /* RL3 */
+  --rail-width: 52px;
+  --rail-pad: 8px;
+  --inspector-width: 320px;
+  --anchor-width: 320px;
+  --anchor-open-width: 512px;
+  --branch-width: 320px;
+  --radius-surface: 11px;
+  --anchor-height: 52px;
+  --control-height: 36px;
+  --control-line-height: 20px;
+  --control-gap: 8px;
+  --control-between: 8px;
+  --line-air: 2px;
+  --control-inset: 12px;
+  --pad-settings: 32px;
+  --gap-group: 16px;
+  --text-app-title-size: 20px;
+  --text-stage-title-size: 28px;
+  --gap-section: 36px;
+  --text-app-body-size: 13px;
+  --text-label-size: 12px;
+  --text-control-size: 13px;
+  --text-section-size: 16px;
+  --text-prompt-size: 24px;
+  --prompt-width: 560px;
+  --prompt-height: 400px;
+  --level-size: 26px;
+  --anchor-closed-display: flex;
+  --rail-search-display: none;
+}
+[data-density='l'] {
+  --shell-edge: 20px;
+  --shell-gap: 8px; /* RL3 */
+  --rail-width: 56px; /* RL1, RL3 */
+  --rail-pad: 8px; /* RL1, RL3 */
+  --inspector-width: 400px;
+  --anchor-width: 400px;
+  --anchor-open-width: 640px;
+  --branch-width: 400px;
+  --radius-surface: 11px; /* RL1, RL3 */
+  /* 57, AN1: the bar is a field with the card's air. */
+  --anchor-height: 56px;
+  --control-height: 40px;
+  --control-line-height: 24px;
+  --control-gap: 8px;
+  --control-between: 8px;
+  --line-air: 2px;
+  --control-inset: 16px;
+  --pad-settings: 40px;
+  --gap-group: 20px;
+  --text-app-title-size: 24px;
+  --text-stage-title-size: 32px;
+  --gap-section: 44px;
+  --text-app-body-size: 14px;
+  --text-label-size: 13px;
+  --text-control-size: 15px;
+  --text-section-size: 20px;
+  --text-prompt-size: 28px;
+  --prompt-width: 640px;
+  --prompt-height: 440px;
+  --level-size: 28px;
+  --anchor-closed-display: flex;
+  --rail-search-display: none;
+}

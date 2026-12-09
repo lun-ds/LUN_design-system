@@ -1,0 +1,166 @@
+/* Rebuilt on the package's templates: only the picker and the sample pictures are left here.
+   Every measure is a token; nothing here is part of the package. */
+.stages {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-page);
+}
+.stages-bar {
+  flex: none;
+  display: flex;
+  gap: var(--gap-group);
+  padding: var(--control-gap) var(--gap-group);
+  background: var(--surface-block);
+  color: var(--text-secondary);
+  font-size: var(--text-label-size);
+}
+.stages-bar label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.stages-bar select {
+  font: inherit;
+  color: var(--text-primary);
+}
+.stages-shell {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+.stages .shell {
+  height: 100%;
+}
+
+/* Sample content: text, a person, a picture. */
+.sl-heading {
+  margin: 0;
+  font-size: var(--text-section-size);
+  font-weight: var(--weight-strong);
+}
+.sl-help,
+.sl-note,
+.sl-list-note {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-app-body-size);
+}
+.sl-row-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--control-between);
+}
+.sl-line {
+  margin: 0 0 calc(var(--gap-group) - var(--control-between));
+  min-height: var(--control-height);
+  display: flex;
+  align-items: center;
+}
+.sl-quote {
+  margin: 0;
+  font-size: var(--text-section-size);
+}
+.sl-name {
+  margin: 0;
+  font-size: var(--text-app-title-size);
+  line-height: calc(var(--control-line-height) + var(--space-1));
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--text-title-tracking);
+}
+.sl-title {
+  margin: 0;
+  font-size: var(--text-app-title-size);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--text-title-tracking);
+}
+.sl-picture,
+.sl-canvas-tools {
+  position: relative;
+}
+.sl-picture {
+  display: grid;
+  place-items: end center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: var(--pad-settings);
+  border-radius: var(--radius-inner);
+  background: var(--surface-selected);
+}
+.sl-picture .sl-note {
+  place-self: center;
+}
+.sl-subtitle {
+  margin: 0;
+  padding: var(--control-between) var(--gap-group);
+  border-radius: var(--radius-inner);
+  background: var(--control-on);
+  color: var(--control-on-ink);
+}
+.sl-canvas-tools {
+  position: absolute;
+  top: var(--gap-group);
+  right: var(--gap-group);
+  display: flex;
+  flex-direction: column;
+  gap: var(--control-between);
+  padding: var(--rail-pad);
+  border-radius: var(--radius-surface);
+  background: var(--surface-page);
+  box-shadow: var(--shadow-raised-hover);
+}
+.sl-visual {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-section);
+}
+.sl-portrait {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--control-between);
+  text-align: center;
+}
+.sl-initials {
+  width: var(--shell-unit);
+  height: var(--shell-unit);
+  display: grid;
+  place-items: center;
+  margin-bottom: var(--control-between);
+  border-radius: var(--radius-inner);
+  background: var(--control-on);
+  color: var(--control-on-ink);
+  font-size: var(--text-stage-title-size);
+  font-weight: var(--weight-strong);
+}
+.sl-initials[data-size='small'] {
+  flex: none;
+  width: var(--control-height);
+  height: var(--control-height);
+  margin: 0;
+  background: var(--surface-selected);
+  color: var(--text-primary);
+  font-size: var(--text-label-size);
+}
+.stage-detail-list .sl-row-text {
+  gap: 0;
+}
+[data-variant='solid'] > .sl-initials {
+  background: var(--control-on-ink);
+}
+.sl-initials[data-size='large'] {
+  width: calc(var(--shell-unit) * 1.5);
+  height: calc(var(--shell-unit) * 1.5);
+  margin: 0;
+}
+.sl-profile-head {
+  display: flex;
+  align-items: end;
+  gap: var(--gap-section);
+}
+[data-variant='solid'] .sl-list-note {
+  color: inherit;
+}

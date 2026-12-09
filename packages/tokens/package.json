@@ -1,0 +1,39 @@
+{
+  "name": "@lun-ds/tokens",
+  "version": "0.10.0",
+  "description": "LUN design tokens for every medium as CSS custom properties, with the bundled font.",
+  "license": "Apache-2.0 AND OFL-1.1",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lun-ds/LUN_design-system.git",
+    "directory": "packages/tokens"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "NOTICE"
+  ],
+  "exports": {
+    "./styles.css": "./dist/styles.css",
+    "./colors.css": "./dist/colors.css",
+    "./typography.css": "./dist/typography.css",
+    "./spacing.css": "./dist/spacing.css",
+    "./density.css": "./dist/density.css",
+    "./fonts.css": "./dist/fonts.css",
+    "./fonts/*": "./dist/fonts/*",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "author": "Fabian Schmidt",
+  "homepage": "https://github.com/lun-ds/LUN_design-system#readme"
+}

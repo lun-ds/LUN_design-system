@@ -1,0 +1,40 @@
+/* Form: two radii, four equal corners, no pills. Padding (20) > outer radius (8),
+   so edge-touching children resolve to 0. */
+:root{
+  --radius-surface:8px;  /* anything that IS a surface */
+  --radius-inner:3px;    /* small free-standing elements: buttons, tracks, dots */
+  --radius-none:0px;     /* anything touching its surface edge */
+
+  /* Space: 4px base. Blocks separate by space, not lines. */
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;
+  --space-6:32px;--space-7:48px;--space-8:72px;--space-9:120px;
+  --target-touch:44px; /* the hit target on touch and devices, was --target-min; --pad-block and --gap are --space-5 and --space-3 */
+
+  /* Web spacing: three measures, nothing in between. */
+  --web-edge:clamp(20px,5vw,72px);            /* @kind spacing */ /* page margin, left, right and top */
+  --web-section:clamp(72px,12vw,200px);        /* @kind spacing */ /* vertical space between and inside sections */
+  --web-stack:clamp(20px,3vw,36px);            /* @kind spacing */ /* gap between headline, text and action */
+  --slide-margin:120px; /* @kind spacing */ /* presentation grid: 1920 x 1080, margin on all sides */
+  --slide-gutter:24px; /* @kind spacing */ /* 12 columns of 118 px with 24 px gutters */
+  --web-gutter:clamp(10px,2vw,24px);           /* @kind spacing */ /* web grid gutter */
+  --web-columns:12;                            /* @kind other */ /* web grid columns: 12 from 1024 px, 8 from 600 px, 4 below */
+  --web-anchor-zone:120px;                     /* bottom of a screen that stays free for the search anchor */
+
+  /* Motion: one curve, three durations. No overshoot, no loops. */
+  --ease-std:cubic-bezier(.2,0,0,1); /* @kind other */
+  --ease-in:cubic-bezier(0,0,0,1); /* @kind other */
+  --ease-out:cubic-bezier(.3,0,1,1); /* @kind other */
+  --dur-state:120ms; /* @kind other */
+  --dur-reveal:220ms; /* @kind other */
+  --dur-panel:300ms; /* @kind other */
+  --dur-dwell:300ms; /* @kind other */ /* S1 */
+  --dur-leave:300ms; /* @kind other */
+
+  /* The only two shadows — never both on one element, never with a border. */
+  --shadow-field-inset:inset 0 1px 5px rgba(10,13,19,.08); /* @kind shadow */ /* W5a */
+  --shadow-raised-hover:0 4px 14px rgba(10,13,19,.10); /* @kind shadow */
+  --shadow-card:0 1px 2px rgba(10,13,19,.05), 0 1px 8px rgba(10,13,19,.06); /* @kind shadow */ /* W5 */
+}
+
+@media (max-width:1023px){:root{--web-columns:8; /* @kind other */}}
+@media (max-width:599px){:root{--web-columns:4; /* @kind other */}}

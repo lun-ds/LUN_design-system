@@ -1,0 +1,175 @@
+/* Player (VW1, LUN-12.34): the picture in its own aspect ratio (16:9 by default) and one transport line. */
+.ui-player {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+  min-width: 0;
+}
+/* The picture keeps its aspect ratio and takes what the height and the width both allow. */
+.ui-player-frame {
+  flex: 1;
+  min-height: 0;
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+.ui-player-picture {
+  position: relative;
+  width: min(100cqw, 100cqh * var(--player-aspect, 16 / 9));
+  aspect-ratio: var(--player-aspect, 16 / 9);
+  border-radius: var(--radius-surface);
+  background: var(--control-on);
+  color: var(--control-on-ink);
+  overflow: hidden;
+  cursor: pointer;
+  container-type: inline-size;
+}
+/* The caption stands where a viewer will read it: centred, in the lower tenth, sized with the picture. */
+.ui-player-caption {
+  position: absolute;
+  inset: auto 10% 8%;
+  margin: 0;
+  text-align: center;
+  font-size: clamp(var(--text-app-body-size), 3.2cqw, var(--text-stage-title-size));
+  font-weight: var(--weight-medium);
+  line-height: var(--text-control-leading);
+  text-wrap: balance;
+}
+.ui-player-transport {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--control-gap);
+}
+.ui-player-time {
+  font-size: var(--text-app-body-size);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* The position: a track in the height of a progress line with room around it for the hand. */
+.ui-player-position {
+  flex: 1;
+  height: var(--control-height);
+  position: relative;
+  cursor: pointer;
+  outline: none;
+  touch-action: none;
+}
+.ui-player-position::before,
+.ui-player-position i {
+  content: '';
+  position: absolute;
+  inset: calc(50% - var(--progress-height) / 2) 0 auto 0;
+  height: var(--progress-height);
+  background: var(--progress-open);
+}
+.ui-player-position i {
+  right: auto;
+  background: var(--text-primary);
+}
+/* The head is a square, as every point in LUN. */
+.ui-player-position i::after {
+  content: '';
+  position: absolute;
+  right: calc(var(--space-1) * -1);
+  top: calc((var(--progress-height) - var(--space-1) * 2) / 2);
+  width: calc(var(--space-1) * 2);
+  height: calc(var(--space-1) * 2);
+  background: var(--text-primary);
+}
+.ui-player-position:focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: calc(var(--focus-width) * -1);
+}
+.ui-player-on.ui-button {
+  background: var(--control-on);
+}
+.ui-player-on .ui-icon {
+  color: var(--control-on-ink);
+}
+
+/* PI1 to PI6: the transport inside the picture, a card on its lower edge. It is inverted, `--control-between` from the edges, and
+   fades in `--dur-panel`; hidden it keeps its place and stays focusable, focus brings it back (PI4). */
+.ui-player-bar {
+  --surface-ink: var(--control-on-ink);
+  position: absolute;
+  inset: auto var(--control-between) var(--control-between);
+  display: flex;
+  align-items: center;
+  gap: var(--control-gap);
+  padding: var(--control-between);
+  border-radius: max(var(--radius-none), calc(var(--radius-surface) - var(--control-between)));
+  background: var(--control-on);
+  color: var(--surface-ink);
+  font-size: var(--text-app-body-size);
+  cursor: default;
+  transition: opacity var(--dur-panel) var(--ease-std);
+}
+.ui-player-bar[data-shown='false'] {
+  opacity: 0;
+}
+.ui-player-bar:has(:focus-visible) {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-player-bar {
+    transition: none;
+  }
+}
+.ui-player-bar .ui-button {
+  color: var(--surface-ink);
+  border-radius: max(var(--radius-none), calc(var(--radius-surface) - var(--control-between) * 2));
+}
+.ui-player-bar .ui-button:is([data-hovered], [data-pressed]) {
+  color: var(--text-primary);
+}
+.ui-player-bar .ui-icon {
+  color: var(--surface-ink);
+}
+.ui-player-bar .ui-button:is([data-hovered], [data-pressed]) .ui-icon {
+  color: var(--text-primary);
+}
+.ui-player-bar .ui-player-position::before {
+  background: color-mix(in srgb, var(--surface-ink) 30%, transparent);
+}
+.ui-player-bar .ui-player-position i,
+.ui-player-bar .ui-player-position i::after {
+  background: var(--surface-ink);
+}
+.ui-player-bar .ui-player-on.ui-button {
+  background: var(--surface-ink);
+}
+.ui-player-bar .ui-player-on .ui-icon {
+  color: var(--control-on);
+}
+/* PI3: the caption stands above the bar and does not jump when the bar goes. */
+.ui-player[data-controls='inside'] .ui-player-caption {
+  bottom: calc(var(--control-height) + var(--control-between) * 4);
+}
+/* PI6: a narrow picture puts the line above the buttons, so no control goes. */
+@container (max-width: 30rem) {
+  .ui-player-bar {
+    flex-wrap: wrap;
+  }
+  .ui-player-bar .ui-player-position {
+    order: -1;
+    flex: 1 0 100%;
+  }
+  .ui-player-bar .ui-player-length {
+    margin-inline-end: auto;
+  }
+  .ui-player[data-controls='inside'] .ui-player-caption {
+    bottom: calc(var(--control-height) * 2 + var(--control-between) * 4);
+  }
+}
+@media (forced-colors: active) {
+  .ui-player-bar {
+    border: var(--line-width) solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+  .ui-player-bar .ui-button,
+  .ui-player-bar .ui-icon {
+    color: CanvasText;
+  }
+}

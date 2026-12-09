@@ -1,0 +1,200 @@
+/* Gallery chrome: tokens only, light, no border and no shadow. Not part of any package. */
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-section);
+  padding: var(--gap-group);
+}
+.gallery h1 {
+  margin: 0;
+}
+/* The gallery's own headings only: a package heading carries its class and keeps its own look. */
+.gallery h2:not([class]) {
+  margin: 0;
+  font-size: var(--text-label-size);
+  font-weight: var(--weight-medium);
+  color: var(--text-secondary);
+}
+.gallery-size {
+  color: var(--text-secondary);
+  font-weight: var(--weight-regular);
+}
+.gallery-note {
+  margin: 0;
+  color: var(--text-secondary);
+}
+.gallery a {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+.gallery-index {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--control-between);
+}
+.gallery-index li {
+  display: flex;
+  gap: var(--gap-group);
+  align-items: baseline;
+}
+.gallery-index strong {
+  min-width: var(--inspector-width);
+}
+.gallery-views {
+  display: flex;
+  gap: var(--gap-group);
+  color: var(--text-secondary);
+}
+.gallery-views a[aria-current='page'] {
+  font-weight: var(--weight-medium);
+}
+.gallery-state {
+  display: flex;
+  flex-direction: column;
+  gap: var(--control-between);
+}
+.gallery-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--gap-section);
+}
+.gallery-specimen {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--control-gap);
+  min-width: 0;
+}
+.gallery-specimen[data-wide] {
+  flex: 1 1 100%;
+  block-size: 45vh;
+}
+.gallery-specimen figcaption {
+  font-size: var(--text-label-size);
+  color: var(--text-secondary);
+}
+.gallery-specimen[data-wide] > :last-child {
+  flex: 1;
+  min-height: 0;
+}
+.gallery-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-group);
+}
+.gallery-entry {
+  display: flex;
+  gap: var(--control-gap);
+  min-height: var(--control-height);
+  line-height: var(--control-height);
+}
+.gallery-line {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--control-between);
+}
+.gallery-splitter {
+  display: flex;
+  inline-size: var(--stage-column-min);
+}
+.gallery-splitter[data-orientation='horizontal'] {
+  flex-direction: column;
+  block-size: var(--stage-column-min);
+}
+.gallery-splitter-pane {
+  flex: none;
+  overflow: hidden;
+  padding: var(--gap-group);
+  border-radius: var(--radius-surface);
+  background: var(--surface-block);
+}
+.gallery-splitter > .ui-splitter {
+  flex: none;
+  inline-size: var(--splitter-size);
+}
+.gallery-splitter[data-orientation='horizontal'] > .ui-splitter {
+  inline-size: auto;
+  block-size: var(--gap-group);
+}
+.gallery-specimen[data-tall] {
+  block-size: calc(var(--shell-unit) * 7);
+}
+.gallery-specimen iframe {
+  inline-size: 100%;
+  border: 0;
+  background: var(--surface-page);
+}
+.gallery-box {
+  position: relative;
+}
+.shell-demo-title {
+  margin: 0;
+  padding: var(--gap-group) var(--gap-group) 0;
+}
+
+/* A live Stepper and the control that advances it. */
+.gallery-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gap-group);
+}
+.gallery-flow > nav {
+  align-self: stretch;
+}
+/* PL3: the Player fills the demo's height, so its picture shows. */
+.player-demo > .ui-player {
+  flex: 1;
+  min-height: 0;
+}
+.player-demo-picture {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.gallery-overview section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+}
+.gallery-overview h2 {
+  margin: var(--gap-group) 0 0;
+  font-size: var(--text-section-size);
+}
+.gallery-title {
+  min-width: var(--inspector-width);
+}
+.gallery-status {
+  min-width: var(--control-height);
+  color: var(--text-secondary);
+}
+
+/* the widget page. */
+.widget-demo {
+  display: grid;
+  gap: var(--control-between);
+  width: 100%;
+}
+.widget-demo-state {
+  margin: 0;
+  font-size: var(--text-label-size);
+  color: var(--text-secondary);
+}
+
+.screen-edit-demo {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  gap: var(--gap-group);
+  width: 100%;
+}
+/* A room too narrow for three words, to show what a segmented control does then. */
+.gallery-narrow {
+  width: calc(var(--space-1) * 40);
+}

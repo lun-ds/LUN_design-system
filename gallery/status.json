@@ -1,0 +1,332 @@
+{
+  "pages": {
+    "action-list": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "alert": {
+      "keyboard": "pass",
+      "axe": "pass",
+      "screenshot": "pass"
+    },
+    "anchor-bar": {
+      "screenshot": "pass",
+      "axe": "pass",
+      "keyboard": "pass"
+    },
+    "button": {
+      "keyboard": "pass",
+      "axe": "pass",
+      "screenshot": "pass"
+    },
+    "category-dot": {
+      "keyboard": "pass",
+      "axe": "pass",
+      "screenshot": "pass"
+    },
+    "checkbox": {
+      "keyboard": "pass",
+      "axe": "pass",
+      "screenshot": "pass"
+    },
+    "choice-list": {
+      "keyboard": "pass",
+      "axe": "known",
+      "screenshot": "pass"
+    },
+    "data-table": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "dialog-host": {
+      "screenshot": "pass",
+      "axe": "pass",
+      "keyboard": "pass"
+    },
+    "empty-state": {
+      "keyboard": "pass",
+      "axe": "pass",
+      "screenshot": "pass"
+    },
+    "facts": {
+      "keyboard": "pass",
+      "axe": "pass",
+      "screenshot": "pass"
+    },
+    "feedback": {
+      "keyboard": "pass",
+      "axe": "pass",
+      "screenshot": "pass"
+    },
+    "graph-canvas": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "graph-list": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "icon": {
+      "keyboard": "pass",
+      "axe": "pass",
+      "screenshot": "pass"
+    },
+    "inspector-frame": {
+      "screenshot": "pass",
+      "axe": "pass",
+      "keyboard": "pass"
+    },
+    "job-queue": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "number-field": {
+      "screenshot": "pass",
+      "axe": "pass",
+      "keyboard": "pass"
+    },
+    "orientation-cube": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "overlays": {
+      "keyboard": "pass",
+      "axe": "pass",
+      "screenshot": "pass"
+    },
+    "page-stack": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "peek-frame": {
+      "screenshot": "pass",
+      "axe": "pass",
+      "keyboard": "pass"
+    },
+    "pending": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "person-row": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "player": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "progress-ring": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "radio-group": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "rail-frame": {
+      "screenshot": "pass",
+      "axe": "pass",
+      "keyboard": "pass"
+    },
+    "review": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "row-group": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "search-field": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "segment-text": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "segmented-control": {
+      "axe": "pass",
+      "keyboard": "pass",
+      "screenshot": "pass"
+    },
+    "select": {
+      "keyboard": "pass",
+      "axe": "pass",
+      "screenshot": "pass"
+    },
+    "shell-frame": {
+      "screenshot": "pass",
+      "axe": "pass",
+      "keyboard": "pass"
+    },
+    "shortcut-field": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "smarthome": {
+      "axe": "known",
+      "screenshot": "pass"
+    },
+    "splitter": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "stage-board": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "stage-canvas": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "stage-detail": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "stage-focus": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "stage-frame": {
+      "keyboard": "pass",
+      "axe": "pass",
+      "screenshot": "pass"
+    },
+    "stage-overview": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "stage-preview": {
+      "keyboard": "pass",
+      "axe": "pass",
+      "screenshot": "pass"
+    },
+    "stage-sections": {
+      "keyboard": "pass",
+      "axe": "pass",
+      "screenshot": "pass"
+    },
+    "stage-single": {
+      "keyboard": "pass",
+      "axe": "pass",
+      "screenshot": "pass"
+    },
+    "stage-split": {
+      "keyboard": "pass",
+      "axe": "pass",
+      "screenshot": "pass"
+    },
+    "stage-steps": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "stage-table": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "stage-tiles": {
+      "keyboard": "pass",
+      "axe": "pass",
+      "screenshot": "pass"
+    },
+    "state-line": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "status-list": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "stepper": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "switch": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "tabs": {
+      "keyboard": "pass",
+      "axe": "pass",
+      "screenshot": "pass"
+    },
+    "tag": {
+      "keyboard": "pass",
+      "axe": "pass",
+      "screenshot": "pass"
+    },
+    "text-field": {
+      "keyboard": "pass",
+      "axe": "pass",
+      "screenshot": "pass"
+    },
+    "timeline": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "toast": {
+      "keyboard": "pass",
+      "axe": "pass",
+      "screenshot": "pass"
+    },
+    "value-list": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "web": {
+      "axe": "pass",
+      "screenshot": "pass"
+    },
+    "widget-data": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "widget-grid": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "workspace-path": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "workspace-split": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    }
+  }
+}

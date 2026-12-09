@@ -1,0 +1,86 @@
+/* the graph view to try. Nothing here is part of the package. */
+.graph-lab {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-page);
+  /* The card radius the owner decided (S6). */
+  --radius-surface: calc(var(--rail-pad) + var(--radius-inner));
+}
+.graph-bar {
+  flex: none;
+  display: flex;
+  gap: var(--gap-group);
+  padding: var(--control-gap) var(--gap-group);
+  background: var(--surface-block);
+  color: var(--text-secondary);
+  font-size: var(--text-label-size);
+}
+.graph-bar label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.graph-bar select {
+  font: inherit;
+  color: var(--text-primary);
+  max-width: 100%;
+}
+.graph-shell {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+.graph-lab .shell {
+  height: 100%;
+}
+.graph-lab .shell-workspace {
+  overflow: hidden;
+}
+
+/* The Inspector's parts for a node. */
+.g-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+}
+.g-about {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-app-body-size);
+}
+.g-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap-group);
+  margin: 0;
+}
+.g-facts dt {
+  color: var(--text-secondary);
+  font-size: var(--text-label-size);
+}
+.g-facts dd {
+  margin: 0;
+  font-size: var(--text-section-size);
+  font-weight: var(--weight-medium);
+}
+.g-ports {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+}
+.g-ports li {
+  display: grid;
+  grid-template-columns: var(--gap-group) 1fr;
+  column-gap: var(--control-gap);
+  align-items: center;
+  font-size: var(--text-app-body-size);
+}
+.g-ports .ui-graph-kind {
+  grid-column: 2;
+  white-space: normal;
+}

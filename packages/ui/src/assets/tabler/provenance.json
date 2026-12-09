@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/tabler/tabler-icons",
+  "package": "@tabler/icons",
+  "version": "3.52.0",
+  "source": "tabler-nodes-outline.json",
+  "style": "outline",
+  "license": "MIT",
+  "count": 5491,
+  "sha256": {
+    "LICENSE": "b740a1d46122672da62833e97f7e7c8a13fa85cbc7445b584b297cc00dde93db",
+    "tabler-nodes-outline.json": "11bad5d4263113e3a758eb3eaaaf88687c11b422ed0f5e4f81546f0cd7e4a07f",
+    "outline.json": "42862b392907a71e6f9359da12b2dccaf5b80c444d039e37fef2bb8398bbd4a1"
+  }
+}

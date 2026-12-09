@@ -1,0 +1,1731 @@
+/* One text line, as high as the icon. The block inset is what the height leaves to it, 4 or 8 px, so one line is the height and every
+   further line adds one text line (LUN-17.26). */
+.ui-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--control-gap);
+  min-height: var(--control-height);
+  padding: calc((var(--control-height) - var(--control-line-height)) / 2) var(--control-inset);
+  border: none;
+  border-radius: var(--radius-inner);
+  background: var(--surface-block);
+  color: var(--text-primary);
+  font-size: var(--text-app-body-size);
+  font-weight: var(--weight-medium);
+  line-height: var(--control-line-height);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: box-shadow var(--dur-state) var(--ease-std);
+}
+/* A button with a text grows with it up to its maximum, then wraps, or cuts it where it is told to (LUN-17.27). */
+.ui-button:has(> .ui-button-label) {
+  max-width: min(var(--button-max-width), 100%);
+  text-align: start;
+  white-space: normal;
+}
+.ui-button-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ui-button[data-truncate] > .ui-button-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ui-button[data-hovered]:not([data-variant='text']) {
+  box-shadow: var(--shadow-raised-hover);
+}
+.ui-button[data-variant='primary'] {
+  background: var(--action);
+  color: var(--action-ink);
+}
+.ui-button[data-variant='solid'] {
+  background: var(--control-on);
+  color: var(--control-on-ink);
+}
+.ui-button[data-variant='danger'] {
+  background: var(--signal-danger);
+  color: var(--signal-danger-ink);
+}
+.ui-button[data-variant='text'] {
+  background: transparent;
+  padding-inline: var(--space-1);
+}
+/* W4: nothing is disabled; an action that cannot run is not rendered. isDisabled still works (no focus, no press) but has no look of its own. */
+.ui-button[data-disabled],
+.ui-field[data-disabled] {
+  cursor: default;
+}
+/* A text button is bare at rest and answers as every pressable thing does: the pointer gives it a surface, a press takes that surface
+   in (LUN-11.91). One that is switched on keeps its inverted surface. */
+.ui-button[data-variant='text'][data-hovered]:not([aria-pressed='true']) {
+  background: var(--surface-selected);
+}
+.ui-button[data-pressed] {
+  box-shadow: var(--shadow-field-inset);
+}
+.ui-button[data-variant='ghost'][data-pressed],
+.ui-button[data-variant='text'][data-pressed]:not([aria-pressed='true']) {
+  background: var(--surface-selected);
+}
+/* W4: a running action stays visible as pending: in the line lane at its foot a piece runs back and forth in a track (LUN-17.28). */
+.ui-button[data-pending] {
+  cursor: progress;
+}
+.ui-button[data-pending]:not([data-variant='text']) {
+  box-shadow: var(--shadow-field-inset);
+}
+.ui-button[data-pending]::before,
+.ui-button[data-pending]::after {
+  content: '';
+  position: absolute;
+  bottom: var(--line-air);
+  left: var(--space-1);
+  height: var(--progress-height);
+  background: currentColor;
+  pointer-events: none;
+}
+.ui-button[data-pending]::before {
+  right: var(--space-1);
+  opacity: 0.25;
+}
+.ui-button[data-pending]::after {
+  width: calc((100% - var(--space-1) * 2) * 0.4);
+  animation: ui-pending calc(var(--dur-panel) * 4) var(--ease-std) infinite alternate;
+}
+@keyframes ui-pending {
+  to {
+    left: calc(var(--space-1) + (100% - var(--space-1) * 2) * 0.6);
+  }
+}
+/* What floats over content LUN does not control is white with the shadow of a floating layer (LUN-11.78). The shadow is there at rest,
+   so hover tints, and a press takes the shadow in: never two (LUN-5.4). While it runs it still floats. */
+.ui-button[data-variant='floating'] {
+  background-color: var(--surface-page);
+  box-shadow: var(--shadow-raised-hover);
+}
+.ui-button[data-variant='floating'][data-hovered] {
+  background-color: var(--surface-selected);
+  box-shadow: var(--shadow-raised-hover);
+}
+.ui-button[data-variant='floating'][data-pressed] {
+  background-color: var(--surface-selected);
+  box-shadow: var(--shadow-field-inset);
+}
+.ui-button[data-variant='floating'][data-pending] {
+  box-shadow: var(--shadow-raised-hover);
+}
+.ui-button[data-focus-visible] {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+/* A square: the height of a button on all four sides. */
+.ui-icon-button {
+  width: var(--control-height);
+  height: var(--control-height);
+  min-height: 0;
+  padding: 0;
+  border-radius: var(--radius-inner);
+}
+/* An icon is as high as a control's text line (LUN-11.89); the shell's slots keep the Rail's size (shell.css). */
+.ui-icon {
+  display: inline-block;
+  width: var(--control-line-height);
+  height: var(--control-line-height);
+  flex: none;
+  color: var(--text-primary);
+  background-color: currentColor;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+.ui-button .ui-icon {
+  width: var(--control-line-height);
+  height: var(--control-line-height);
+}
+.ui-icon[data-tone='danger'] {
+  background-color: var(--signal-danger);
+}
+.ui-button[data-variant='solid'] .ui-icon,
+.ui-menu-item[data-selected] .ui-icon {
+  color: var(--control-on-ink);
+}
+.ui-button[data-variant='danger'] .ui-icon {
+  color: var(--signal-danger-ink);
+}
+/* Forced colours: the shape takes the text colour the system forces (a mask over a forced background would vanish). */
+@media (forced-colors: active) {
+  .ui-icon {
+    forced-color-adjust: none;
+    background-color: CanvasText !important;
+  }
+}
+/* Fields (LUN-11.3, 11.81, 11.82): the name, the box a value is written or chosen in, and a hint under it, on the one px system. A
+   shown name stands in the empty box and moves above it with the first value, into a place that is kept. */
+.ui-field,
+.ui-select {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: var(--text-app-body-size);
+}
+:is(.ui-field, .ui-select)[data-labelled] {
+  /* The name does not widen the box, so a field that would shrink to its content keeps room to read it. */
+  min-width: calc(var(--control-height) * 4);
+  padding-top: calc(var(--label-line) + var(--label-gap));
+}
+:is(.ui-field, .ui-select)[data-labelled] > .ui-label {
+  position: absolute;
+  top: 0;
+  right: var(--control-inset);
+  left: var(--control-inset);
+  overflow: hidden;
+  line-height: var(--label-line);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  transition:
+    top var(--dur-reveal) var(--ease-std),
+    font-size var(--dur-reveal) var(--ease-std);
+}
+/* In the empty box the name stands where the value will. */
+:is(.ui-field, .ui-select)[data-labelled]:not([data-up]) > .ui-label {
+  z-index: 1;
+  top: calc(var(--label-line) + var(--label-gap) + var(--control-pad));
+  color: var(--text-secondary);
+  font-size: var(--text-app-body-size);
+  font-weight: var(--weight-regular);
+  line-height: var(--control-line-height);
+}
+.ui-select[data-labelled]:not([data-up]) > .ui-label {
+  right: calc(var(--control-inset) + var(--control-line-height) + var(--control-gap));
+}
+.ui-field-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--control-gap);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--control-height);
+  margin: 0;
+  padding: var(--control-pad) var(--control-inset);
+  border: none;
+  border-radius: var(--radius-inner);
+  background: var(--surface-page);
+  box-shadow: var(--shadow-field-inset);
+  color: var(--text-primary);
+  font: inherit;
+  line-height: var(--control-line-height);
+  text-align: start;
+  outline: none;
+}
+.ui-input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: var(--control-line-height);
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: var(--control-line-height);
+  outline: none;
+}
+.ui-input::placeholder {
+  color: var(--text-tertiary);
+}
+.ui-input:disabled {
+  cursor: not-allowed;
+}
+.ui-field-box[data-multiline] {
+  align-items: flex-start;
+}
+.ui-input-multiline {
+  resize: none;
+}
+.ui-input-multiline,
+.ui-options {
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.ui-input-multiline::-webkit-scrollbar,
+.ui-options::-webkit-scrollbar {
+  display: none;
+}
+/* The line lane of a field (LUN-17.28): focus is a line there, for pointer and keyboard, in place of a ring (S24). While the field
+   works the working line takes the lane; an error is the line in signal red. A text field then shows focus by its caret; a select,
+   which has none, keeps the ring for the keyboard. */
+:is(.ui-field, .ui-select) > .ui-field-box::before,
+:is(.ui-field, .ui-select) > .ui-field-box::after {
+  content: '';
+  position: absolute;
+  right: var(--space-1);
+  bottom: var(--line-air);
+  left: var(--space-1);
+  height: var(--progress-height);
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+}
+:is(.ui-field, .ui-select):focus-within > .ui-field-box::after,
+.ui-field > .ui-field-box:has(> [data-focus-visible])::after,
+.ui-select > .ui-field-box[data-focus-visible]::after {
+  opacity: 1;
+}
+:is(.ui-field, .ui-select)[data-pending] > .ui-field-box::before {
+  opacity: 0.25;
+}
+:is(.ui-field, .ui-select)[data-pending] > .ui-field-box::after {
+  right: auto;
+  width: calc((100% - var(--space-1) * 2) * 0.4);
+  opacity: 1;
+  animation: ui-pending calc(var(--dur-panel) * 4) var(--ease-std) infinite alternate;
+}
+:is(.ui-field, .ui-select)[data-invalid] > .ui-field-box::after {
+  background: var(--text-danger);
+  opacity: 1;
+}
+.ui-select:is([data-invalid], [data-pending]) > .ui-field-box[data-focus-visible] {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+/* The hint: a small line under the box, on the text edge; it wraps in whole lines. */
+:is(.ui-field, .ui-select) > .ui-description {
+  display: block;
+  margin: 0;
+  padding: var(--label-gap) var(--control-inset) 0;
+  color: var(--text-secondary);
+  line-height: var(--label-line);
+}
+/* The additions to a field (LUN-11.86): an icon in front, at the end a unit and at most one button. The unit is in the text colour where
+   typing never moves it; a button is a square as high as the field, flush with its end, bare at rest (LUN-11.85). */
+.ui-field-box > .ui-icon,
+.ui-field-end .ui-icon {
+  flex: none;
+  width: var(--control-line-height);
+  height: var(--control-line-height);
+}
+.ui-field-unit {
+  flex: none;
+}
+.ui-field-end {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  margin-block: calc(var(--control-pad) * -1);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+}
+.ui-field-end:last-child {
+  margin-inline-end: calc(var(--control-inset) * -1);
+}
+.ui-field-end + .ui-field-end {
+  margin-inline-start: calc(var(--control-gap) * -1);
+}
+.ui-field-end[data-hovered] {
+  background: var(--surface-selected);
+}
+.ui-field-end[data-pressed] {
+  background: var(--surface-selected);
+  box-shadow: var(--shadow-field-inset);
+}
+.ui-field-end[data-focus-visible] {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: calc(var(--focus-offset) * -1);
+}
+/* A search's own cross is the field's. */
+.ui-input[type='search']::-webkit-search-cancel-button {
+  display: none;
+}
+/* In the empty box the name stands where the value will: after the icon, and short of what stands at the end. */
+.ui-field[data-labelled][data-ends]:not([data-up]) > .ui-label {
+  right: calc(var(--control-height) * 2);
+}
+.ui-field[data-labelled][data-icon]:not([data-up]) > .ui-label {
+  left: calc(var(--control-inset) + var(--control-line-height) + var(--control-gap));
+}
+/* What can be dragged says so under the pointer. A name is dragged only above its box: in the box a press writes. */
+.ui-field [data-scrub] {
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+}
+.ui-field[data-up] > .ui-label[data-scrub] {
+  right: auto;
+  pointer-events: auto;
+}
+/* A unit to choose: the one button at the end, its text and an arrow; its list grows out of it and covers it (LUN-11.7). */
+.ui-unit {
+  display: contents;
+}
+.ui-unit-trigger {
+  display: flex;
+  align-items: center;
+  width: auto;
+  min-width: var(--control-height);
+  gap: var(--space-1);
+  margin-inline-end: calc(var(--control-inset) * -1);
+  padding-inline: var(--control-pad);
+  font: inherit;
+}
+.ui-unit-popover .ui-unit-head {
+  justify-content: space-between;
+  padding-inline: var(--control-pad);
+}
+.ui-unit-popover .ui-option {
+  padding-inline: calc(var(--control-pad) - var(--space-1));
+}
+/* The slim scrollbar of a field or a list (LUN-11.82): LUN-11.76 upright, in the line lane at the end edge. It is hit over the side
+   padding, so it covers no text; there its thumb grows to 4 px. */
+.ui-scroll-bar {
+  position: absolute;
+  top: var(--space-1);
+  right: 0;
+  bottom: var(--space-1);
+  width: var(--control-inset);
+  cursor: default;
+  touch-action: none;
+}
+.ui-field-box > .ui-scroll-bar {
+  bottom: var(--grip-size);
+}
+.ui-scroll-bar::before,
+.ui-scroll-bar > span {
+  position: absolute;
+  right: var(--line-air);
+  width: var(--progress-height);
+}
+.ui-scroll-bar::before {
+  content: '';
+  top: 0;
+  bottom: 0;
+  background: var(--line);
+}
+.ui-scroll-bar > span {
+  --ui-thumb: max(min(calc(var(--space-1) * 4), 50%), calc(var(--ui-share) * 100%));
+  top: calc((100% - var(--ui-thumb)) * var(--ui-at));
+  height: var(--ui-thumb);
+  background: var(--line-control);
+  transition: width var(--dur-state) var(--ease-std);
+}
+.ui-scroll-bar:hover > span,
+.ui-scroll-bar[data-dragging] > span {
+  width: var(--space-1);
+}
+/* The grip of a multi-line field: 24 px to hit, its sign in the corner above the line lane. */
+.ui-grip {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  width: var(--grip-size);
+  height: var(--grip-size);
+  padding: var(--line-lane);
+  border-radius: var(--radius-inner);
+  color: var(--text-secondary);
+  cursor: ns-resize;
+  touch-action: none;
+}
+.ui-grip:focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+}
+.ui-grip svg {
+  width: calc(var(--space-1) * 2);
+  height: calc(var(--space-1) * 2);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--line-width);
+}
+.ui-label {
+  font-size: var(--text-label-size);
+  font-weight: var(--weight-strong);
+  color: var(--text-primary);
+}
+.ui-description {
+  font-size: var(--text-label-size);
+  line-height: var(--text-control-leading);
+  color: var(--text-tertiary);
+}
+/* A wait that is named (LUN-11.89): a row's measures, in the text colour; grey is for footnotes. */
+.ui-pending {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-height);
+  margin: 0;
+  font-size: var(--text-app-body-size);
+  line-height: var(--control-line-height);
+  color: var(--text-primary);
+}
+.ui-heading {
+  margin: 0;
+  font-size: var(--text-section-size);
+  font-weight: var(--weight-strong);
+  line-height: var(--text-section-leading);
+  letter-spacing: var(--text-section-tracking);
+}
+.ui-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--control-between);
+}
+.ui-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--layer-dialog);
+  display: grid;
+  place-items: center;
+  padding: var(--shell-edge);
+  background: var(--surface-scrim);
+}
+.ui-modal {
+  width: min(var(--inspector-width), 100%);
+  max-height: calc(100dvh - var(--shell-edge) * 2);
+  overflow: auto;
+}
+/* A dialog's air and the distance between its blocks are the group's gap; every line of it stands on the text line (LUN-11.96). */
+.ui-dialog {
+  display: grid;
+  gap: var(--gap-group);
+  padding: var(--gap-group);
+  border-radius: var(--radius-surface);
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  line-height: var(--control-line-height);
+  outline: none;
+}
+.ui-dialog .ui-heading {
+  line-height: var(--control-line-height);
+}
+.ui-dialog-body {
+  min-width: 0;
+}
+.ui-popover {
+  z-index: var(--layer-popover);
+  max-width: calc(100vw - var(--shell-edge) * 2);
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  border-radius: var(--radius-surface);
+  box-shadow: var(--shadow-raised-hover);
+}
+/* A menu is a list of rows, as an open choice is: at least as wide as what opened it, the pointer or the keyboard a surface, a press
+   that surface taken in, black what is chosen (LUN-11.95). */
+.ui-popover:has(> .ui-menu) {
+  min-width: var(--trigger-width, 0);
+  border-radius: var(--radius-inner);
+}
+.ui-menu {
+  display: grid;
+  padding: var(--space-1);
+  font-size: var(--text-app-body-size);
+  line-height: var(--control-line-height);
+  outline: none;
+}
+.ui-menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--control-gap);
+  box-sizing: border-box;
+  min-height: var(--control-height);
+  padding: var(--control-pad) calc(var(--control-inset) - var(--space-1));
+  border-radius: var(--radius-inner);
+  outline: none;
+  cursor: pointer;
+}
+.ui-menu-item:is([data-hovered], [data-focused]) {
+  background: var(--surface-selected);
+}
+.ui-menu-item[data-pressed] {
+  box-shadow: var(--shadow-field-inset);
+}
+.ui-menu-item[data-selected] {
+  background: var(--control-on);
+  color: var(--control-on-ink);
+}
+.ui-menu-item[data-focus-visible] {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: calc(var(--focus-offset) * -1);
+}
+.ui-menu-item[data-disabled] {
+  color: var(--text-tertiary);
+  cursor: not-allowed;
+}
+/* One label line with 4 px above and under it, at every size (LUN-11.97). */
+.ui-tooltip {
+  z-index: var(--layer-popover);
+  box-sizing: border-box;
+  max-width: calc(100vw - var(--shell-edge) * 2);
+  padding: var(--space-1) calc(var(--space-1) * 2);
+  border-radius: var(--radius-inner);
+  background: var(--control-on);
+  color: var(--control-on-ink);
+  font-size: var(--text-label-size);
+  line-height: var(--label-line);
+}
+.ui-visually-hidden {
+  position: absolute;
+  width: var(--visually-hidden-size);
+  height: var(--visually-hidden-size);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-button {
+    transition-duration: var(--dur-reduced);
+  }
+  .ui-button[data-pending]::after {
+    animation: none;
+  }
+}
+/* An Alert is a card around its words and buttons (LUN-11.24, 11.94): the card's air all round, title and cross on one row, title, text
+   and action on one edge. Only a state takes its signal colour; a note that is no alarm stands on the block surface. */
+.ui-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--control-between);
+  padding: var(--control-between);
+  border-radius: var(--radius-inner);
+  background: var(--surface-block);
+  color: var(--text-primary);
+  line-height: var(--control-line-height);
+}
+.ui-alert[data-variant='success'] {
+  --surface-ink: var(--signal-success-ink);
+  background: var(--signal-success);
+}
+.ui-alert[data-variant='danger'] {
+  --surface-ink: var(--signal-danger-ink);
+  background: var(--signal-danger);
+}
+.ui-alert[data-variant='warning'] {
+  --surface-ink: var(--signal-warning-ink);
+  background: var(--signal-warning);
+}
+.ui-alert-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: var(--text-app-body-size);
+}
+.ui-alert-title,
+.ui-alert-text {
+  padding: var(--control-pad) var(--control-inset);
+}
+.ui-alert-title {
+  font-weight: var(--weight-strong);
+}
+.ui-alert-text {
+  padding-top: 0;
+}
+.ui-alert-action.ui-button {
+  align-self: flex-start;
+  padding-inline: var(--control-inset);
+}
+/* A Toast is a card around its words and buttons, as the Anchor is around its field (LUN-11.92). */
+.ui-toast {
+  --surface-ink: var(--control-on-ink);
+  display: flex;
+  align-items: center;
+  gap: var(--control-between);
+  padding: var(--control-between);
+  border-radius: var(--radius-surface);
+  background: var(--control-on);
+  font-size: var(--text-app-body-size);
+  line-height: var(--control-line-height);
+}
+.ui-toast-text {
+  flex: 1;
+  min-width: 0;
+  padding: var(--control-pad) var(--control-inset);
+}
+.ui-toast .ui-button {
+  border-radius: max(var(--radius-none), calc(var(--radius-surface) - var(--control-between)));
+}
+.ui-toast .ui-button:not(.ui-icon-button) {
+  padding-inline: var(--control-inset);
+}
+/* On a signal surface and on a Toast, words, buttons and ring take that surface's ink; a button under the pointer or pressed takes the
+   system's surface and the text colour with it, as everywhere (LUN-11.91). */
+:is(.ui-alert, .ui-toast):not([data-variant='info']),
+:is(.ui-alert, .ui-toast):not([data-variant='info']) .ui-button {
+  color: var(--surface-ink);
+}
+:is(.ui-alert, .ui-toast):not([data-variant='info']) .ui-button[data-focus-visible] {
+  outline-color: var(--surface-ink);
+}
+:is(.ui-alert[data-variant='success'], .ui-alert[data-variant='danger'], .ui-toast) .ui-icon {
+  color: var(--surface-ink);
+}
+:is(.ui-alert, .ui-toast):not([data-variant='info'])
+  .ui-button[data-variant='text']:is([data-hovered], [data-pressed]) {
+  color: var(--text-primary);
+}
+:is(.ui-alert, .ui-toast) .ui-button:is([data-hovered], [data-pressed]) .ui-icon {
+  color: var(--text-primary);
+}
+/* Nothing here yet (LUN-11.99): the title and its words together, the one step below them. */
+.ui-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-7) var(--gap-group);
+  text-align: center;
+}
+.ui-empty-title {
+  margin: 0;
+  font-size: var(--text-app-title-size);
+  font-weight: var(--weight-strong);
+  line-height: calc(var(--control-line-height) + var(--space-1));
+  letter-spacing: var(--text-title-tracking);
+}
+.ui-empty-text {
+  margin: 0;
+  max-width: 34ch;
+  line-height: var(--control-line-height);
+  color: var(--text-primary);
+}
+.ui-empty .ui-button {
+  margin-block-start: calc(var(--gap-group) - var(--space-1));
+}
+.ui-dot {
+  width: calc(var(--space-1) * 2);
+  height: calc(var(--space-1) * 2);
+  flex: none;
+  display: inline-block;
+  border-radius: var(--radius-inner);
+  background: var(--dot-system);
+}
+.ui-dot[data-category='media'] {
+  background: var(--dot-media);
+}
+.ui-dot[data-category='work'] {
+  background: var(--dot-work);
+}
+.ui-dot[data-category='workshop'] {
+  background: var(--dot-workshop);
+}
+.ui-dot[data-category='field'] {
+  background: var(--dot-field);
+}
+/* Facts (LUN-11.84), on the one px system. With one line each, all share one grid: rows with a control's measures that touch, and one
+   column for the names of every group, as wide as the longest name; the values keep two fifths. What lies on grey is one surface per group and
+   moves no text. A name is told from its value by weight, never by grey. */
+.ui-status-list {
+  display: grid;
+  /* Not fit-content(): in a list as narrow as its content it cut a name inside a word. */
+  grid-template-columns: minmax(min-content, max-content) minmax(40%, 1fr);
+  row-gap: 0;
+  margin: 0;
+  font-size: var(--text-app-body-size);
+  line-height: var(--control-line-height);
+}
+.ui-status-list[data-grouped] {
+  row-gap: var(--gap-group);
+}
+.ui-status-list :is(.ui-status-group, .ui-status-facts, .ui-status-row) {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  column-gap: var(--control-gap);
+}
+.ui-status-facts {
+  margin: 0;
+}
+.ui-status-title {
+  grid-column: 1 / -1;
+  padding: 0 var(--control-inset) var(--label-gap);
+  line-height: var(--control-line-height);
+}
+.ui-status-row :is(dt, dd) {
+  min-width: 0;
+  margin: 0;
+  padding: var(--control-pad) var(--control-inset);
+  overflow-wrap: anywhere;
+}
+.ui-status-row dt {
+  /* Between words: "anywhere" would let the name column shrink to a letter. */
+  overflow-wrap: break-word;
+  font-weight: var(--weight-strong);
+}
+.ui-status-row dd {
+  text-align: end;
+}
+.ui-status-list[data-values='column'] dd {
+  text-align: start;
+}
+.ui-status-list[data-grey='all']:not([data-grouped]),
+.ui-status-list[data-grey='all'] .ui-status-facts {
+  border-radius: var(--radius-inner);
+  background: var(--surface-block);
+}
+.ui-status-list[data-grey='names'] dt {
+  background: var(--surface-block);
+}
+.ui-status-list[data-grey='names'] .ui-status-row:first-child dt {
+  border-start-start-radius: var(--radius-inner);
+  border-start-end-radius: var(--radius-inner);
+}
+.ui-status-list[data-grey='names'] .ui-status-row:last-child dt {
+  border-end-start-radius: var(--radius-inner);
+  border-end-end-radius: var(--radius-inner);
+}
+/* The name above: a field without its box. The value stands in a place as high as a control, on the line of a field's value beside
+   it. A name stands nearer to its own value than to the one before it: facts a block distance apart, the same under a title, and
+   groups twice as far. Two beside each other make columns, the Inspector's form. */
+.ui-status-list:is([data-layout='stacked'], [data-layout='columns']) {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  column-gap: var(--control-gap);
+  row-gap: var(--gap-group);
+}
+.ui-status-list[data-layout='columns'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ui-status-list:is([data-layout='stacked'], [data-layout='columns'])[data-grouped] {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: calc(var(--gap-group) * 2);
+}
+.ui-status-list:is([data-layout='stacked'], [data-layout='columns'])
+  :is(.ui-status-group, .ui-status-facts) {
+  grid-column: auto;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--gap-group);
+}
+.ui-status-list[data-layout='columns'] .ui-status-facts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+.ui-status-list[data-layout='columns'] .ui-status-title {
+  grid-column: 1 / -1;
+}
+.ui-status-list:is([data-layout='stacked'], [data-layout='columns']) .ui-status-title {
+  padding-bottom: 0;
+}
+.ui-status-list:is([data-layout='stacked'], [data-layout='columns']) .ui-status-row {
+  display: flex;
+  flex-direction: column;
+  grid-column: auto;
+  gap: var(--label-gap);
+  min-width: 0;
+  padding-inline: var(--control-inset);
+}
+.ui-status-list:is([data-layout='stacked'], [data-layout='columns']) :is(dt, dd) {
+  padding: 0;
+  text-align: start;
+}
+.ui-status-list:is([data-layout='stacked'], [data-layout='columns']) dt {
+  font-size: var(--text-label-size);
+  line-height: var(--label-line);
+}
+.ui-status-list:is([data-layout='stacked'], [data-layout='columns']) dd {
+  box-sizing: border-box;
+  min-height: var(--control-height);
+  padding-block: var(--control-pad);
+}
+/* Two beside each other keep a large value, as Stages do; in the Inspector it reads like the field beside it (T4). */
+.ui-status-list[data-layout='columns'] dd {
+  font-size: var(--text-section-size);
+}
+.shell-inspector-frame .ui-status-list[data-layout='columns'] dd {
+  font-size: var(--text-app-body-size);
+}
+.ui-action-keys {
+  display: contents;
+}
+/* Rows that each start one action (LUN-11.63): the choices' measures, bare at rest, an arrow or an icon at the end of each. */
+.ui-action-list {
+  display: flex;
+  flex-direction: column;
+  outline: none;
+}
+.ui-action {
+  display: flex;
+  align-items: center;
+  gap: var(--control-gap);
+  box-sizing: border-box;
+  min-height: var(--control-height);
+  padding: var(--control-pad) var(--control-inset);
+  border-radius: var(--radius-inner);
+  font-size: var(--text-app-body-size);
+  line-height: var(--control-line-height);
+  cursor: pointer;
+  outline: none;
+}
+.ui-action .ui-icon {
+  flex: none;
+  width: var(--control-line-height);
+  height: var(--control-line-height);
+}
+.ui-action-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ui-action-description {
+  font-size: var(--text-label-size);
+  color: var(--text-tertiary);
+}
+.ui-action[data-hovered] {
+  background: var(--surface-selected);
+}
+.ui-action[data-pressed] {
+  background: var(--surface-selected);
+  box-shadow: var(--shadow-field-inset);
+}
+.ui-action[data-focus-visible] {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: calc(var(--focus-offset) * -1);
+}
+/* The segmented control (LUN-11.30): segments that touch, a control high, all as wide as the widest; the chosen one inverts. At rest
+   the row stands on nothing (LUN-11.85), or floats as a floating button does; never on a track. */
+.ui-segmented {
+  width: fit-content;
+  min-width: 0;
+  max-width: 100%;
+}
+.ui-segmented[data-fill] {
+  width: 100%;
+}
+/* The copy that is measured: it holds the control's width open and is never seen. */
+.ui-segmented-measure {
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+.ui-segmented-words,
+.ui-segments {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  width: max-content;
+}
+.ui-segments {
+  max-width: 100%;
+  border-radius: var(--radius-inner);
+}
+.ui-segmented[data-fill] .ui-segments {
+  width: 100%;
+}
+.ui-segments[data-variant='floating'] {
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-raised-hover);
+}
+.ui-segment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--control-gap);
+  box-sizing: border-box;
+  min-width: var(--control-height);
+  min-height: var(--control-height);
+  padding: var(--control-pad) var(--control-inset);
+  border-radius: var(--radius-inner);
+  font-size: var(--text-app-body-size);
+  font-weight: var(--weight-medium);
+  line-height: var(--control-line-height);
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+}
+/* An icon alone stands in a square, as in an icon button. */
+.ui-segment[data-icon-only] {
+  padding-inline: var(--control-pad);
+}
+/* Only where no segment can stand as an icon: the words are cut, never wrapped. */
+.ui-segment-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ui-segment .ui-icon {
+  flex: none;
+  width: var(--control-line-height);
+  height: var(--control-line-height);
+}
+.ui-segment[data-hovered]:not([data-selected]) {
+  background: var(--surface-selected);
+}
+.ui-segment[data-pressed]:not([data-selected]) {
+  background: var(--surface-selected);
+  box-shadow: var(--shadow-field-inset);
+}
+.ui-segment[data-selected] {
+  background: var(--control-on);
+  color: var(--control-on-ink);
+}
+.ui-segment[data-selected] .ui-icon {
+  color: var(--control-on-ink);
+}
+.ui-segment[data-focus-visible] {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: calc(var(--focus-offset) * -1);
+}
+@media (forced-colors: active) {
+  .ui-segment[data-selected] {
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+/* Tabs stand apart, bare at rest (LUN-11.13, LUN-11.85): the chosen one inverts, the pointer gives a tab its tint. The row keeps room
+   for a focus ring, since a row that scrolls clips what stands outside it, and takes it back with a negative margin. */
+.ui-tabs-row {
+  --tabs-room: calc(var(--focus-offset) + var(--focus-width));
+  max-width: calc(100% + var(--tabs-room) * 2);
+  margin: calc(var(--tabs-room) * -1);
+  padding: var(--tabs-room);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.ui-tabs {
+  display: flex;
+  width: max-content;
+  gap: var(--gap-group);
+}
+.ui-tab {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--control-between);
+  min-height: var(--control-height);
+  padding: 0 var(--control-inset);
+  border-radius: var(--radius-inner);
+  font-size: var(--text-app-body-size);
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+}
+.ui-tab[data-closable] {
+  padding-inline-end: var(--control-pad);
+}
+.ui-tab[data-hovered] {
+  background: var(--surface-selected);
+}
+.ui-tab[data-pressed]:not([data-selected]) {
+  background: var(--surface-selected);
+  box-shadow: var(--shadow-field-inset);
+}
+.ui-tab[data-selected] {
+  background: var(--control-on);
+  color: var(--control-on-ink);
+  font-weight: var(--weight-medium);
+}
+.ui-tab[data-focus-visible] {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+/* The pencil of unsaved changes and the cross: as high as the text line, shown on the chosen tab and where the pointer or the
+   keyboard is; their room is kept. The cross has no stop of its own and is only pressed once it shows. */
+.ui-tab-sign {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-line-height);
+  height: var(--control-line-height);
+  opacity: 0;
+}
+.ui-tab-sign .ui-icon {
+  width: 100%;
+  height: 100%;
+}
+.ui-tab-close {
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+  pointer-events: none;
+}
+.ui-tab:is([data-selected], [data-hovered], [data-focus-visible]) .ui-tab-sign {
+  opacity: 1;
+}
+.ui-tab:is([data-selected], [data-hovered], [data-focus-visible]) .ui-tab-close {
+  pointer-events: auto;
+}
+.ui-tab-close[data-hovered] {
+  background: color-mix(in srgb, currentColor 16%, transparent);
+}
+.ui-tab[data-selected] .ui-tab-sign .ui-icon {
+  color: var(--control-on-ink);
+}
+@media (forced-colors: active) {
+  .ui-tab[data-selected] {
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+.ui-tab-panel {
+  outline: none;
+}
+.ui-tab-panel[data-focus-visible] {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+/* A select is pressed, so it answers the pointer with the tint of a floating button; no edge comes with it (LUN-5.4). */
+.ui-select-trigger {
+  cursor: pointer;
+}
+.ui-select-trigger[data-hovered] {
+  background: var(--surface-selected);
+}
+.ui-select .ui-icon,
+.ui-select-popover .ui-icon {
+  flex: none;
+  width: var(--control-line-height);
+  height: var(--control-line-height);
+}
+.ui-select-slot {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+.ui-select-value {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: var(--control-line-height);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-select-measure {
+  position: absolute;
+  visibility: hidden;
+}
+.ui-select-empty {
+  color: var(--text-secondary);
+}
+/* The open select (LUN-11.7): the box and its options are one surface that lies exactly on the field and grows from it. */
+.ui-select-popover {
+  z-index: var(--layer-popover);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  /* As wide as its field; a field narrower than its options, as in a bar, grows to them, up to a button's width. */
+  width: max-content;
+  min-width: var(--trigger-width);
+  max-width: max(var(--trigger-width), var(--button-max-width));
+  border-radius: var(--radius-inner);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-raised-hover);
+  color: var(--text-primary);
+  font-size: var(--text-app-body-size);
+  outline: none;
+}
+.ui-select-popover[data-placement='top'] {
+  flex-direction: column-reverse;
+}
+.ui-select-head {
+  flex: none;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+}
+.ui-select-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+/* At most five rows, then the slim scrollbar (LUN-11.83). */
+.ui-options {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: calc(var(--control-height) * var(--ui-rows, 5) + var(--space-1));
+  padding: 0 var(--space-1) var(--space-1);
+  outline: none;
+}
+.ui-select-popover[data-placement='top'] .ui-options {
+  padding: var(--space-1) var(--space-1) 0;
+}
+.ui-option {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--control-gap);
+  box-sizing: border-box;
+  min-height: var(--control-height);
+  padding: var(--control-pad) calc(var(--control-inset) - var(--space-1));
+  border-radius: var(--radius-inner);
+  line-height: var(--control-line-height);
+  cursor: pointer;
+  outline: none;
+}
+.ui-option > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ui-option:is([data-hovered], [data-focused]) {
+  background: var(--surface-selected);
+}
+.ui-option[data-selected]:not([data-several]) {
+  background: var(--control-on);
+  color: var(--control-on-ink);
+}
+.ui-option[data-focus-visible] {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: calc(var(--focus-offset) * -1);
+}
+.ui-option[data-selected] .ui-icon {
+  color: var(--control-on-ink);
+}
+/* Several: the checkbox's sign (LUN-17.29) at the end of each row. */
+.ui-option-box {
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--control-line-height);
+  height: var(--control-line-height);
+  border: var(--line-width) solid var(--line-control);
+  border-radius: var(--radius-inner);
+}
+.ui-option[data-selected] .ui-option-box {
+  border-color: var(--control-on);
+  background: var(--control-on);
+}
+.ui-option-box .ui-icon,
+.ui-select-popover .ui-option-box .ui-icon {
+  width: calc(var(--control-line-height) - var(--space-1));
+  height: calc(var(--control-line-height) - var(--space-1));
+}
+/* Splitter: the handle fills its cell, draws a line only when it is hovered, focused or dragged. */
+.ui-splitter {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  border-radius: var(--radius-inner);
+}
+.ui-splitter[data-orientation='vertical'] {
+  cursor: col-resize;
+}
+.ui-splitter[data-orientation='horizontal'] {
+  cursor: row-resize;
+}
+.ui-splitter::after {
+  content: '';
+  background: transparent;
+}
+.ui-splitter[data-orientation='vertical']::after {
+  width: calc(var(--line-width) * 2);
+  height: 100%;
+}
+.ui-splitter[data-orientation='horizontal']::after {
+  height: calc(var(--line-width) * 2);
+  width: 100%;
+}
+.ui-splitter:hover::after,
+.ui-splitter[data-dragging]::after {
+  background: var(--line-control);
+}
+.ui-splitter:focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+}
+
+/* The line that joins the steps of a flow (F1, LUN-11.64, LUN-12.23): the graph's edge width, still; the fill is one transition. */
+.flow-line {
+  --flow-start: scaleX(0);
+  position: relative;
+  display: block;
+  flex: none;
+  background: var(--line);
+}
+.flow-line-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--text-primary);
+  transform: var(--flow-start);
+  transform-origin: top left;
+}
+/* Only the change to filled animates, so a segment that is filled when it first appears, or that goes back, is at once. */
+.flow-line[data-filled] .flow-line-fill {
+  transform: scale(1);
+  transition: transform var(--dur-panel) var(--ease-std);
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-line[data-filled] .flow-line-fill {
+    transition: none;
+  }
+}
+[data-surface='eink'] .flow-line[data-filled] .flow-line-fill {
+  transition: none;
+}
+/* Steps (LUN-11.98): the marker is the text line with 4 px around it. */
+.ui-stepper {
+  --step-marker: calc(var(--control-line-height) + var(--space-1) * 2);
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-app-body-size);
+}
+/* Horizontally each name stands centred under its marker: equal columns, the line from marker to marker. */
+.ui-stepper[data-orientation='horizontal'] {
+  align-items: flex-start;
+}
+.ui-stepper[data-orientation='horizontal'] > .ui-step {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  justify-content: center;
+  min-width: 0;
+}
+.ui-stepper[data-orientation='horizontal'] .flow-line {
+  position: absolute;
+  top: calc(var(--space-1) + (var(--step-marker) - var(--graph-edge-width)) / 2);
+  inset-inline: calc(var(--step-marker) / 2 + var(--control-gap) - 50%)
+    calc(var(--step-marker) / 2 + var(--control-gap) + 50%);
+  height: var(--graph-edge-width);
+}
+.ui-stepper[data-orientation='vertical'] {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.ui-stepper[data-orientation='vertical'] > .ui-step {
+  display: flex;
+  flex-direction: column;
+}
+.ui-stepper[data-orientation='vertical'] .flow-line {
+  --flow-start: scaleY(0);
+  width: var(--graph-edge-width);
+  height: var(--gap-group);
+  margin-inline-start: calc((var(--step-marker) - var(--graph-edge-width)) / 2);
+}
+/* A step has 4 px of air at both ends, taken back outside: the surface of a finished one is a button's and nothing moves. */
+.ui-step-body.ui-step-body {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--control-gap);
+  min-height: var(--control-height);
+  margin-inline: calc(var(--space-1) * -1);
+  padding: 0 var(--space-1);
+  line-height: var(--control-line-height);
+  color: var(--text-primary);
+  font-weight: var(--weight-regular);
+}
+.ui-stepper[data-orientation='horizontal'] > .ui-step > .ui-step-body {
+  flex: 0 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: var(--label-gap);
+  min-width: 0;
+  height: auto;
+  margin: 0;
+  padding: var(--space-1);
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+.ui-step[data-state='current'] .ui-step-body {
+  font-weight: var(--weight-medium);
+}
+.ui-step-marker {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--step-marker);
+  height: var(--step-marker);
+  border-radius: var(--radius-inner);
+  background: var(--surface-block);
+  color: var(--text-secondary);
+}
+.ui-step[data-state='current'] .ui-step-marker {
+  background: var(--control-on);
+  color: var(--control-on-ink);
+}
+.ui-step[data-state='done'] .ui-step-marker {
+  background: var(--surface-selected);
+  color: var(--text-primary);
+}
+
+/* The choices: checkbox, radio and switch (LUN-17.29). Each is a row with the button's measures: as high as a button, one text line,
+   its sign as high as that line, so 4 or 8 px stay above and below. At rest a row stands on nothing (LUN-11.85): a surface says what
+   happens to it or holds for it. It takes every state as a whole; no atom has a margin (LUN-11.79). */
+.ui-checkbox,
+.ui-radio,
+.ui-switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--control-gap);
+  min-height: var(--control-height);
+  padding: calc((var(--control-height) - var(--control-line-height)) / 2) var(--control-inset);
+  border-radius: var(--radius-inner);
+  background: transparent;
+  font-size: var(--text-app-body-size);
+  line-height: var(--control-line-height);
+  cursor: pointer;
+  outline: none;
+}
+.ui-checkbox-label,
+.ui-radio-text,
+.ui-switch-label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ui-choice-description {
+  color: var(--text-secondary);
+  font-size: var(--text-label-size);
+}
+/* A switch without a visible name is only as wide as its sign. */
+.ui-switch:not(:has(.ui-switch-label)) {
+  width: fit-content;
+}
+.ui-radio-group {
+  display: flex;
+  flex-direction: column;
+  outline: none;
+}
+/* Containers bring the distance: the rows of a block stand on each other, the blocks of a form a group gap apart. */
+.ui-rows {
+  display: flex;
+  flex-direction: column;
+}
+.ui-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+}
+:is(.ui-rows, .ui-radio-group) > :is(.ui-checkbox, .ui-radio, .ui-switch):not(:first-child) {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+:is(.ui-rows, .ui-radio-group) > :is(.ui-checkbox, .ui-radio, .ui-switch):not(:last-child) {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+.ui-checkbox[data-hovered],
+.ui-radio[data-hovered],
+.ui-switch[data-hovered] {
+  background: var(--surface-selected);
+}
+.ui-checkbox[data-pressed],
+.ui-switch[data-pressed] {
+  box-shadow: var(--shadow-field-inset);
+}
+.ui-radio[data-pressed]:not([data-selected]) {
+  background: var(--surface-selected);
+  box-shadow: var(--shadow-field-inset);
+}
+.ui-radio[data-selected] {
+  background: var(--control-on);
+  color: var(--control-on-ink);
+}
+.ui-radio[data-selected] .ui-choice-description {
+  color: inherit;
+}
+/* The ring stands outside a row by itself, as on a button, and inside a row of a block, where its neighbours lie against it. */
+.ui-checkbox[data-focus-visible],
+.ui-radio[data-focus-visible],
+.ui-switch[data-focus-visible] {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+:is(.ui-rows, .ui-radio-group)
+  > :is(.ui-checkbox, .ui-radio, .ui-switch)[data-focus-visible]:not(:only-child) {
+  outline-offset: calc(var(--focus-offset) * -1);
+}
+.ui-checkbox-box {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--control-line-height);
+  height: var(--control-line-height);
+  border: var(--line-width) solid var(--line-control);
+  border-radius: var(--radius-inner);
+}
+.ui-checkbox-box .ui-icon {
+  width: calc(var(--control-line-height) - var(--space-1));
+  height: calc(var(--control-line-height) - var(--space-1));
+}
+.ui-checkbox[data-selected] .ui-checkbox-box,
+.ui-checkbox[data-indeterminate] .ui-checkbox-box {
+  border-color: var(--control-on);
+  background: var(--control-on);
+}
+.ui-checkbox[data-selected] .ui-icon,
+.ui-checkbox[data-indeterminate] .ui-icon {
+  color: var(--control-on-ink);
+}
+/* The radio's sign, chosen or not: a circle smaller than a checkbox's box, in a place as high as the line. Empty it is outlined;
+   chosen it is filled with the row's ink. It tells a group without a choice from text. */
+.ui-radio-slot {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--control-line-height);
+  height: var(--control-line-height);
+}
+.ui-radio-slot::before {
+  content: '';
+  box-sizing: border-box;
+  width: calc(var(--control-line-height) - var(--space-1) * 2);
+  height: calc(var(--control-line-height) - var(--space-1) * 2);
+  border: var(--line-width) solid var(--line-control);
+  /* Half its own height or more is a circle. */
+  border-radius: var(--control-line-height);
+}
+.ui-radio[data-selected] .ui-radio-slot::before {
+  border-color: currentColor;
+  background: currentColor;
+}
+.ui-radio-group[data-invalid] .ui-radio-slot::before {
+  border-color: currentColor;
+}
+@media (forced-colors: active) {
+  .ui-radio[data-selected] .ui-radio-slot::before {
+    background: CanvasText;
+  }
+}
+/* The switch (LUN-11.65): its track one text line high, the thumb 4 px inside it. Off is outlined as an empty checkbox is, on is
+   filled, never Volcano. */
+.ui-switch-track {
+  display: flex;
+  flex: none;
+  width: calc(var(--control-line-height) * 2);
+  height: var(--control-line-height);
+  padding: var(--space-1);
+  border-radius: var(--radius-inner);
+  box-shadow: inset 0 0 0 var(--line-width) var(--line-control);
+  transition: background-color var(--dur-state) var(--ease-std);
+}
+.ui-switch-thumb {
+  position: relative;
+  width: calc(var(--control-line-height) - var(--space-1) * 2);
+  height: 100%;
+  background: var(--text-primary);
+  transition:
+    transform var(--dur-state) var(--ease-std),
+    background-color var(--dur-state) var(--ease-std);
+}
+.ui-switch[data-selected] .ui-switch-track {
+  background: var(--control-on);
+  box-shadow: none;
+}
+.ui-switch[data-selected] .ui-switch-thumb {
+  transform: translateX(var(--control-line-height));
+  background: var(--control-on-ink);
+}
+/* The sign after the text, or before it. */
+.ui-switch-label {
+  order: 1;
+}
+.ui-switch-track {
+  order: 2;
+}
+.ui-switch[data-sign-side='start'] .ui-switch-track {
+  order: 0;
+}
+.ui-checkbox[data-sign-side='start'] .ui-checkbox-box,
+.ui-radio-group[data-sign-side='start'] .ui-radio-slot {
+  order: -1;
+}
+/* The sign column (LUN-17.29): aligning is the container's work. Where it holds a switch, every sign that stands before its text takes
+   a column as wide as the switch, so that all texts begin on one edge. */
+:is(.ui-rows, .ui-stack):has(.ui-switch) .ui-checkbox[data-sign-side='start'] .ui-checkbox-box,
+:is(.ui-rows, .ui-stack):has(.ui-switch) .ui-radio-group[data-sign-side='start'] .ui-radio-slot {
+  margin-inline-end: var(--control-line-height);
+}
+/* Working (LUN-17.30): a switch has no room for the working line, so its thumb carries the running. It stands at the value asked for;
+   a grey lies over it and fades to 30 %, never to nothing: full and still means done. */
+.ui-switch-thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--line-control);
+  opacity: 0;
+  pointer-events: none;
+}
+.ui-switch[data-pending] {
+  cursor: progress;
+}
+.ui-switch[data-pending] .ui-switch-thumb::after {
+  opacity: 1;
+  animation: ui-thumb-pulse calc(var(--dur-panel) * 4) var(--ease-std) infinite alternate;
+}
+@keyframes ui-thumb-pulse {
+  to {
+    opacity: 0.3;
+  }
+}
+.ui-switch[data-done] .ui-switch-thumb::after {
+  animation: ui-thumb-done var(--dur-state) var(--ease-std);
+}
+@keyframes ui-thumb-done {
+  from {
+    opacity: 0.3;
+  }
+}
+/* Error (LUN-11.80): the row's own box turns red, as a danger button is: a state, nothing added and nothing moved. */
+.ui-checkbox[data-invalid],
+.ui-radio-group[data-invalid] .ui-radio,
+.ui-switch[data-error] {
+  background: var(--signal-danger);
+  color: var(--signal-danger-ink);
+}
+.ui-checkbox[data-invalid][data-hovered],
+.ui-radio-group[data-invalid] .ui-radio[data-hovered],
+.ui-switch[data-error][data-hovered] {
+  box-shadow: var(--shadow-raised-hover);
+}
+.ui-checkbox[data-invalid][data-pressed],
+.ui-radio-group[data-invalid] .ui-radio[data-pressed],
+.ui-switch[data-error][data-pressed] {
+  box-shadow: var(--shadow-field-inset);
+}
+:is(.ui-checkbox[data-invalid], .ui-radio-group[data-invalid], .ui-switch[data-error])
+  .ui-choice-description {
+  color: inherit;
+}
+.ui-checkbox[data-invalid] .ui-checkbox-box {
+  border-color: var(--signal-danger-ink);
+  background: transparent;
+}
+.ui-checkbox[data-invalid]:is([data-selected], [data-indeterminate]) .ui-checkbox-box {
+  background: var(--signal-danger-ink);
+}
+.ui-checkbox[data-invalid] .ui-checkbox-box .ui-icon {
+  color: var(--action-ink);
+}
+.ui-switch[data-error] .ui-switch-track {
+  background: transparent;
+  box-shadow: inset 0 0 0 var(--line-width) var(--signal-danger-ink);
+}
+.ui-switch[data-error] .ui-switch-thumb {
+  background: var(--signal-danger-ink);
+}
+.ui-switch[data-error][data-selected] .ui-switch-track {
+  background: var(--signal-danger-ink);
+}
+.ui-switch[data-error][data-selected] .ui-switch-thumb {
+  background: var(--signal-danger);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-switch-track,
+  .ui-switch-thumb {
+    transition: none;
+  }
+  .ui-switch .ui-switch-thumb::after,
+  :is(.ui-field, .ui-select)[data-pending] > .ui-field-box::after {
+    animation: none;
+  }
+  :is(.ui-field, .ui-select) > .ui-label,
+  .ui-scroll-bar > span {
+    transition: none;
+  }
+}
+
+/* The path of what is open (LUN-12.31): one small line at the top of a Workspace, a control high, no title. */
+.ui-workspace-path {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--gap-group);
+  min-height: var(--control-height);
+  font-size: var(--text-label-size);
+  line-height: var(--label-line);
+  color: var(--text-primary);
+}
+.ui-workspace-path[data-float] {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.ui-workspace-path h1 {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  font: inherit;
+  min-width: 0;
+}
+.ui-workspace-path h1 span + span::before {
+  content: '/';
+  padding-inline: var(--control-gap);
+  color: var(--text-tertiary);
+}
+.ui-workspace-path [aria-current] {
+  font-weight: var(--weight-strong);
+}
+.ui-workspace-path p {
+  margin: 0 0 0 auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--gap-group);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+/*
+ * A state named in words carries its colour as the same 2 px line it has on the work (LUN-12.22), standing at the word's start.
+ * Never an underline: an underlined word reads as a link.
+ */
+.ui-state-line:not([data-standing]) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--control-gap);
+  line-height: var(--control-line-height);
+}
+.ui-state-line:not([data-standing])::before {
+  content: '';
+  flex: none;
+  width: var(--progress-height);
+  height: var(--control-line-height);
+  border-radius: var(--progress-height);
+  background: var(--progress-open);
+}
+.ui-state-line[data-mark='done']::before {
+  background: var(--progress-translated);
+}
+.ui-state-line[data-mark='checked']::before {
+  background: var(--progress-reviewed);
+}
+/* Standing along an entry's left edge, the height of its text: a progress line standing up. Open has none, so a column reads as one line
+   that grows as the work is done. */
+.ui-state-line[data-standing] {
+  align-self: stretch;
+  justify-self: start;
+  width: var(--progress-height);
+  margin-block: var(--space-1);
+  border-radius: var(--progress-height);
+}
+.ui-state-line[data-standing][data-mark='done'] {
+  background: var(--progress-translated);
+}
+.ui-state-line[data-standing][data-mark='checked'] {
+  background: var(--progress-reviewed);
+}

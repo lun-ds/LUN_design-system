@@ -1,0 +1,34 @@
+/* One family, three roles (display, body, label), sizes per medium.
+   Hierarchy from size and space — never a third weight, never color.
+   Labels: lowercase, no tracking, only when they have their own job. */
+:root{
+  /* T1, T2 (2026-11-16): DINish, then system fonts per script. */
+  --font-family:'DINish',system-ui,-apple-system,'Segoe UI','Hiragino Sans','Yu Gothic UI','Microsoft YaHei UI','Malgun Gothic','Noto Sans',sans-serif;
+  --font-mono:ui-monospace,'SF Mono',monospace;
+  --weight-regular:400;
+  --weight-medium:500;
+
+  /* Device (arm's length: OS, SmartHome, E-Ink) */
+  --text-display-size:34px;
+  --text-display-tracking:-0.03em;
+  --text-display-leading:1.05;
+  --text-body-size:15px;
+  --text-body-leading:1.6;
+  --text-label-size:13px;
+  --text-measure:70ch;
+
+  /* Web (desk distance): expressive scale, contrast through size. */
+  --text-web-hero-size:clamp(44px,min(10.5vw,15vh),168px);
+  --text-web-hero-tracking:-0.04em;
+  --text-web-hero-leading:.95;
+  --text-web-section-size:clamp(40px,7vw,112px);
+  --text-web-section-tracking:-0.035em;
+  --text-web-section-leading:1;
+  --text-web-lede-size:clamp(18px,1.6vw,24px);
+  --text-web-body-size:18px;
+  --text-web-body-leading:1.6;
+
+  /* Desktop software (between device and web) */
+  --text-app-title-size:24px;
+  --text-app-body-size:14px;
+}

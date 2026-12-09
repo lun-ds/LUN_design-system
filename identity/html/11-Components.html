@@ -1,0 +1,216 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LUN · 11 Components</title>
+<link rel="stylesheet" href="./tokens.css"><link rel="stylesheet" href="./identity.css"><link rel="stylesheet" href="./deck.css">
+<style>.live{zoom:2;display:flex;flex-direction:column;gap:10px;font-family:var(--font-family)}.spec{display:flex;flex-direction:column;gap:28px}
+
+.wp{width:240px;height:480px;padding:8px;border-radius:40px;background:#0A0D13;box-sizing:border-box;flex:none}.wd{padding:8px;border-radius:16px;background:#0A0D13;box-sizing:border-box}
+.wp>div,.wd>div{position:relative;width:100%;height:100%;background:#FFFFFF;overflow:hidden;display:flex;flex-direction:column;gap:10px;box-sizing:border-box}.wp>div{border-radius:32px;padding:40px 16px 16px}.wd>div{border-radius:10px;padding:24px}
+.wb{height:12px;border-radius:3px;background:#D3D8DF;flex:none}.wk{background:#EFF2F8;border-radius:8px;flex:none}.wi{background:#EFF2F8;border-radius:3px;box-shadow:inset 0 2px 6px rgba(10,13,19,.12);height:36px;flex:none}
+.wbt{height:32px;padding:0 12px;border-radius:3px;flex:none;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:500;box-sizing:border-box}.wv{background:#F2832D;color:#0A0D13}.wsd{background:#0A0D13;color:#FFFFFF}.wtx{color:#0A0D13}.wdg{background:#9B2423;color:#FFFFFF}
+.wsc{position:absolute;inset:0;background:rgba(10,13,19,.55)}.wsc2{position:absolute;inset:0;background:rgba(10,13,19,.35)}
+.wcap{display:flex;flex-direction:column;gap:6px;font-size:24px;line-height:1.4}.wcap b{font-weight:500}
+.nc-node:focus{outline:none}.nc-node:focus-visible{outline:3px solid var(--focus-ring);outline-offset:4px}</style>
+</head><body>
+<main class="deck">
+<section class="op" data-label="Opener" data-screen-label="01 Opener"><h1>Components</h1><p>Few parts, each with one job. Shown at twice device size.</p><nav data-ch="11"></nav></section>
+<section data-label="Kinds" data-screen-label="02 Kinds"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
+<div class="spec" style="gap:20px"><h2>Four kinds of element</h2><p class="lede">Every control is recognised by how it sits on the surface.</p></div>
+<div style="flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start;"><div style="display:flex;flex-direction:column;gap:28px"><div id="k-act" style="zoom:2;font-family:var(--font-family);height:100px;display:flex;align-items:center"></div><div><b style="font-size:32px;font-weight:500">Acts</b><p class="mute" style="font-size:20px;line-height:1.4;margin-top:10px">Sits forward. On hover it lifts with the one raised shadow. Buttons, links, menu items.</p></div></div>
+<div style="display:flex;flex-direction:column;gap:28px"><div id="k-input" style="zoom:2;font-family:var(--font-family);height:100px;display:flex;align-items:center"></div><div><b style="font-size:32px;font-weight:500">Takes input</b><p class="mute" style="font-size:20px;line-height:1.4;margin-top:10px">Sits back. The surface is pressed in with the inset shadow, like something to fill. Fields, search, slider.</p></div></div>
+<div style="display:flex;flex-direction:column;gap:28px"><div id="k-choose" style="zoom:2;font-family:var(--font-family);height:100px;display:flex;align-items:center"></div><div><b style="font-size:32px;font-weight:500">Chooses</b><p class="mute" style="font-size:20px;line-height:1.4;margin-top:10px">Stays flat. The chosen option inverts to Neutral 950, so state never depends on colour. Toggle, checkbox, rows, tabs.</p></div></div></div>
+</section>
+<section data-label="Families" data-screen-label="03 Families"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
+<h2>Every element, traced to a rule</h2>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:64px">
+<div style="display:grid;grid-template-columns:260px 1fr 1fr;column-gap:24px;align-items:baseline"><b style="font-size:32px;font-weight:500">Act</b><span style="font-size:22px;line-height:1.35">Button, IconButton, link</span><span class="mute" style="font-size:22px;line-height:1.35">Forward, raised shadow on hover. Volcano only for the one primary action.</span></div>
+<div style="display:grid;grid-template-columns:260px 1fr 1fr;column-gap:24px;align-items:baseline"><b style="font-size:32px;font-weight:500">Input</b><span style="font-size:22px;line-height:1.35">TextField, Textarea, Select, Search, Slider</span><span class="mute" style="font-size:22px;line-height:1.35">Recessed, inset shadow, no border. The focus ring shows for keyboard use only.</span></div>
+<div style="display:grid;grid-template-columns:260px 1fr 1fr;column-gap:24px;align-items:baseline"><b style="font-size:32px;font-weight:500">Choose</b><span style="font-size:22px;line-height:1.35">Toggle, Checkbox, RadioGroup, Segmented, Tabs, Tag</span><span class="mute" style="font-size:22px;line-height:1.35">Flat. The chosen one inverts neutral. Never a tint, never a tick alone.</span></div>
+</div>
+</section>
+<section data-label="Families 2" data-screen-label="04 Families 2"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
+<h2>Every element, traced to a rule, part two</h2>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:64px">
+<div style="display:grid;grid-template-columns:260px 1fr 1fr;column-gap:24px;align-items:baseline"><b style="font-size:32px;font-weight:500">Contain</b><span style="font-size:22px;line-height:1.35">Widget, UserCard, ProjectCard, Panel, Dialog</span><span class="mute" style="font-size:22px;line-height:1.35">One block: 8 px corners, 20 px padding, 10 px between blocks. No line, no shadow.</span></div>
+<div style="display:grid;grid-template-columns:260px 1fr 1fr;column-gap:24px;align-items:baseline"><b style="font-size:32px;font-weight:500">Navigate</b><span style="font-size:22px;line-height:1.35">Header, Toolbar, FileTabs, Footer, Search anchor</span><span class="mute" style="font-size:22px;line-height:1.35">The current place is medium weight. Position never changes; layers open from the same edge.</span></div>
+<div style="display:grid;grid-template-columns:260px 1fr 1fr;column-gap:24px;align-items:baseline"><b style="font-size:32px;font-weight:500">Inform</b><span style="font-size:22px;line-height:1.35">Toast, Loading, StatusRow, Disclosure</span><span class="mute" style="font-size:22px;line-height:1.35">Quiet and in words. Signal colour only for system-reported states.</span></div>
+</div>
+</section>
+<section data-label="Actions" data-screen-label="05 Actions"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
+<div class="cols2" style="flex:1"><div class="spec"><h2>Button and toggle</h2><p class="lede">Primary is the one Volcano action of a view. Everything else is solid, ghost or text, and over a picture, floating: white with a shadow. A toggle shows its state by inverting.</p></div>
+<figure class="shot"><img src="img/button.png" alt=""><img src="img/switch.png" alt=""><figcaption>@lun-ds/ui, size M</figcaption></figure></div>
+</section>
+<section data-label="Button hierarchy" data-screen-label="07 Button hierarchy"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
+<div class="cols2" style="flex:1"><div class="spec"><h2>Loud, firm, quiet</h2><p class="lede">One button may draw attention. Every other button commits, offers an alternative or leaves. Which quiet one it is, its ground decides: text where a surface carries it, ghost to be seen on a surface, floating over content.</p></div>
+<figure class="shot"><img src="img/button.png" alt=""><figcaption>@lun-ds/ui, size M</figcaption></figure></div>
+</section>
+<section data-label="One loud button" data-screen-label="08 One loud button"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
+<div class="g12" style="flex:1;align-items:end">
+<div style="grid-column:1/8;display:flex;gap:48px;align-self:center">
+<div style="display:flex;flex-direction:column;gap:24px"><div class="wp"><div><div class="wb" style="width:40%"></div><div class="wk" style="height:96px"></div><div class="wk" style="height:96px"></div><div class="wk" style="height:64px"></div><div style="flex:1"></div><div class="wbt wv">activate evening</div></div></div><div class="wcap"><b>Scene</b><span>It is started: Volcano.</span></div></div>
+<div style="display:flex;flex-direction:column;gap:24px"><div class="wp"><div><div class="wb" style="width:40%"></div><div class="wi"></div><div class="wi"></div><div class="wi"></div><div style="flex:1"></div><div style="display:flex;gap:10px;justify-content:flex-end"><div class="wbt wtx">cancel</div><div class="wbt wsd">save</div></div></div></div><div class="wcap"><b>Settings</b><span>It is saved: solid.</span></div></div>
+</div>
+<div style="grid-column:9/13;display:flex;flex-direction:column;gap:24px"><h2>One loud button per view</h2><p class="lede">Saving is never the reason a view exists. So it never takes Volcano. In software the commit is the one Volcano icon in the Peek.</p></div>
+</div>
+</section>
+<section data-label="Controls" data-screen-label="09 Controls" id="controls"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
+<div class="cols2" style="flex:1"><div class="spec"><h2>Controls</h2><p class="lede">Flat track with a 3 px thumb. Segments for two to five choices in a line, as wide as their content; icons alone where the words do not fit. Fields sit recessed. Try the switch: the whole slide follows it.</p></div>
+<figure class="shot"><img src="img/switch.png" alt=""><img src="img/segmented-control.png" alt=""><figcaption>@lun-ds/ui, size M</figcaption></figure></div>
+</section>
+<section data-label="Anchor" data-screen-label="10 Anchor"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
+<div class="cols2" style="flex:1"><div class="spec"><h2>The search anchor</h2><p class="lede">One search field per product, always in the same place above every layer. Its trailing label names the current level; its position never changes.</p><p class="lede" style="font-size:22px">It reserves the bottom of the screen. Nothing else sits in that zone except elements of the same hierarchy, such as the field's own suggestions.</p></div>
+<figure class="shot"><img src="img/anchor-bar.png" alt=""><figcaption>@lun-ds/ui, size M</figcaption></figure></div>
+</section>
+<section data-label="Blocks" data-screen-label="11 Blocks"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
+<div class="cols2" style="flex:1"><div class="spec"><h2>Blocks and rows</h2><p class="lede">Every widget shares one block. Apps are named, not pictured. Reference prototype of the device kit.</p></div>
+<figure class="shot"><img src="img/ref/11-blocks.png" alt=""><figcaption>Reference prototype, not shipped</figcaption></figure></div>
+</section>
+<section data-label="App icons" data-screen-label="12 App icons"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
+<div class="cols2" style="flex:1"><div class="spec"><h2>App icons</h2><p class="lede">Apps are named, not drawn. A third-party icon may keep its colour inside its tile; the tile has the inner corner and no shadow. Reference prototype.</p></div>
+<figure class="shot"><img src="img/ref/11-icons.png" alt=""><figcaption>Reference prototype, not shipped</figcaption></figure></div>
+</section>
+<section data-label="Fields" data-screen-label="13 Fields"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
+<div class="cols2" style="flex:1"><div class="spec"><h2>Fields</h2><p class="lede">The name stands in the empty box and moves above it with the first value, into a place that is kept. Under a field stands at most a quiet hint. Focus, working and error are a line at its foot; in error it is red until the system says it is solved, and the system says in words what is wrong.</p></div>
+<figure class="shot"><img src="img/text-field.png" alt=""><figcaption>@lun-ds/ui, size M</figcaption></figure></div>
+</section>
+<section data-label="Choices" data-screen-label="14 Choices"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
+<div class="cols2" style="flex:1"><div class="spec"><h2>Choices</h2><p class="lede">A dropdown from four options grows out of its field, five rows at most; where several can be chosen each has a checkbox. A checkbox is an independent yes or no, rows are an exclusive choice with explanation. Selected always inverts neutral. At rest a row stands on nothing; every radio row has a circle, filled when chosen. In error the whole row is red, and the system says why.</p></div>
+<figure class="shot"><img src="img/checkbox.png" alt=""><img src="img/radio-group.png" alt=""><figcaption>@lun-ds/ui, size M</figcaption></figure></div>
+</section>
+<section data-label="People" data-screen-label="15 People"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
+<div class="cols2" style="flex:1"><div class="spec"><h2>People</h2><p class="lede">The detail opens where the name stands: the chosen row inverts neutral and its card unfolds directly beneath it, in 300 ms. One primary action per card.</p></div>
+<figure class="shot"><img src="img/person-row.png" alt=""><figcaption>@lun-ds/ui, size M</figcaption></figure></div>
+</section>
+<section data-label="Portfolio" data-screen-label="16 Portfolio"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
+<div class="cols2" style="flex:1"><div class="spec"><h2>Project card</h2><p class="lede">The picture above, the words below: category, name, description and the sign of the click. Nothing lies over the picture. The whole card is one link, and its surface turns under the pointer.</p></div>
+<figure class="shot"><img src="img/web-cards.png" alt=""><figcaption>@lun-ds/web</figcaption></figure></div>
+</section>
+<section data-label="Navigation" data-screen-label="17 Navigation" id="sec-misc"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
+<div class="cols2" style="flex:1"><div class="spec"><h2>Tabs and dialog</h2><p class="lede">Switch the section, delete a project. Tabs stand apart and bare; where they can be closed, the cross and the pencil of unsaved changes show on the chosen tab and under the pointer. The dialog stays inside the window it belongs to.</p></div>
+<figure class="shot"><img src="img/tabs.png" alt=""><img src="img/dialog.png" alt=""><figcaption>@lun-ds/ui, size M</figcaption></figure></div>
+</section>
+<section data-label="Modal forms" data-screen-label="18 Modal forms"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
+<h2 style="max-width:none">Ask only what cannot be undone.</h2>
+<div class="foot" style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
+<div style="display:flex;flex-direction:column;gap:24px"><div class="wp" style="width:220px;height:440px"><div><div class="wb" style="width:40%"></div><div class="wk" style="height:96px"></div><div class="wk" style="height:96px"></div><div class="wk" style="height:64px"></div><div style="position:absolute;left:10px;right:10px;top:36px;height:44px;border-radius:8px;background:#0A0D13;color:#FFFFFF;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:16px"><span>Deleted</span><b style="font-weight:500">undo</b></div></div></div><div class="wcap"><b>Undo</b><span>Reversible. Do it, then offer undo.</span></div></div>
+<div style="display:flex;flex-direction:column;gap:24px"><div class="wp" style="width:220px;height:440px"><div><div class="wb" style="width:40%"></div><div class="wk" style="height:96px"></div><div class="wk" style="height:96px"></div><div class="wk" style="height:64px"></div><div class="wsc2"></div><div style="position:absolute;top:0;right:0;bottom:0;width:74%;background:#FFFFFF;border-radius:8px 0 0 8px;padding:40px 14px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px"><div class="wb" style="width:60%"></div><div class="wi"></div><div class="wi"></div><div style="flex:1"></div><div class="wbt wsd" style="align-self:flex-end">done</div></div></div></div><div class="wcap"><b>Sheet</b><span>Needs input. Pulled from the right edge.</span></div></div>
+<div style="display:flex;flex-direction:column;gap:24px"><div class="wp" style="width:220px;height:440px"><div><div class="wb" style="width:40%"></div><div class="wk" style="height:96px"></div><div class="wk" style="height:96px"></div><div class="wk" style="height:64px"></div><div class="wsc"></div><div style="position:absolute;left:12px;right:12px;top:150px;background:#FFFFFF;border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:10px"><div class="wb" style="width:70%;background:#0A0D13"></div><div class="wb" style="width:90%"></div><div style="display:flex;gap:6px;justify-content:flex-end;margin-top:6px"><div class="wbt wtx" style="height:28px;font-size:14px">cancel</div><div class="wbt wdg" style="height:28px;font-size:14px">delete</div></div></div></div></div><div class="wcap"><b>Dialog</b><span>Irreversible. One question.</span></div></div>
+<div style="display:flex;flex-direction:column;gap:24px"><div class="wp" style="width:220px;height:440px"><div><div style="display:flex;gap:6px"><i style="width:24px;height:6px;background:#0A0D13;border-radius:2px"></i><i style="width:24px;height:6px;background:#D3D8DF;border-radius:2px"></i><i style="width:24px;height:6px;background:#D3D8DF;border-radius:2px"></i></div><div class="wb" style="width:60%;margin-top:14px;background:#0A0D13"></div><div class="wi"></div><div class="wi"></div><div style="flex:1"></div><div style="display:flex;justify-content:space-between"><div class="wbt wtx">back</div><div class="wbt wsd">next</div></div></div></div><div class="wcap"><b>Takeover</b><span>Several steps. One task, full screen.</span></div></div>
+</div>
+</section>
+<section data-label="Dialog anatomy" data-screen-label="19 Dialog anatomy"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
+<div class="g12" style="flex:1;align-items:center">
+<div style="grid-column:1/8"><div class="wd" style="height:600px"><div style="padding:24px 32px"><div style="display:flex;gap:24px"><div class="wb" style="width:120px"></div><div class="wb" style="width:80px"></div></div><div style="display:grid;grid-template-columns:200px 1fr;gap:10px;flex:1"><div class="wk"></div><div class="wk"></div></div>
+<div class="wsc"></div><div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:440px;background:#FFFFFF;border-radius:8px;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px"><b style="font-size:26px;font-weight:500">Delete project?</b><span style="font-size:20px;line-height:1.45">Nordhaus and its 24 images are removed for everyone.</span><div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px"><div class="wbt wtx" style="height:36px;font-size:18px">cancel</div><div class="wbt wdg" style="height:36px;font-size:18px">delete</div></div></div></div></div></div>
+<div style="grid-column:9/13;display:flex;flex-direction:column;gap:32px">
+<h2>A dialog asks one question</h2>
+<div class="pt"><b>The title asks</b><span>The confirm answers in the same word.</span></div>
+<div class="pt"><b>Red only when it destroys</b><span>Otherwise the confirm is solid.</span></div>
+<div class="pt"><b>Focus starts on cancel</b><span>Escape and the scrim close it.</span></div>
+</div></div>
+</section>
+<section data-label="Sheets" data-screen-label="20 Sheets"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
+<div class="g12" style="flex:1;align-items:end">
+<div style="grid-column:1/5;display:flex;flex-direction:column;gap:24px"><h2>A sheet is a pull from the right</h2><p class="lede">On touch and small surfaces the right edge holds functions. At peek the work stays visible. Pulled further, the sheet goes full. Desktop software puts input in the Inspector instead.</p></div>
+<div style="grid-column:6/13;display:flex;gap:48px;align-items:flex-end">
+<div style="flex:1;display:flex;flex-direction:column;gap:24px"><div class="wd" style="height:440px"><div style="flex-direction:row;padding:24px"><div style="flex:1;display:flex;flex-direction:column;gap:10px"><div class="wb" style="width:30%"></div><div class="wk" style="flex:1"></div></div>
+<div class="wsc2"></div><div style="position:absolute;top:0;right:0;bottom:0;width:300px;background:#FFFFFF;border-radius:8px 0 0 8px;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px"><b style="font-size:20px;font-weight:500">Edit scene</b><div class="wi"></div><div class="wi"></div><div class="wi"></div><div style="flex:1"></div><div style="display:flex;gap:10px;justify-content:flex-end"><div class="wbt wtx">cancel</div><div class="wbt wsd">save</div></div></div></div></div><div class="wcap"><b>Tablet</b><span>Peek, max 440 px.</span></div></div>
+<div style="display:flex;flex-direction:column;gap:24px"><div class="wp" style="width:220px;height:440px"><div><div class="wb" style="width:40%"></div><div class="wk" style="height:96px"></div><div class="wk" style="height:96px"></div><div class="wk" style="height:64px"></div><div class="wsc2"></div><div style="position:absolute;top:0;right:0;bottom:0;width:74%;background:#FFFFFF;border-radius:8px 0 0 8px;padding:40px 14px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px"><b style="font-size:16px;font-weight:500">Edit scene</b><div class="wi"></div><div class="wi"></div><div style="flex:1"></div><div class="wbt wsd" style="align-self:flex-end">save</div></div></div></div><div class="wcap"><b>Phone</b><span>Peek, 74 %.</span></div></div>
+</div></div>
+</section>
+<section data-label="Switch, label inside, plain rows" data-screen-label="20b Switch and labels"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
+<h2 style="max-width:none">On or off, in place. A name that moves.</h2>
+<div class="foot" style="display:grid;grid-template-columns:repeat(2,1fr);gap:48px 24px">
+<div class="pt"><b>A switch for what takes effect at once</b><span>A switch is a function that is on or off, a checkbox a choice. Both are one row; off is outlined, on is filled, never Volcano. While a switch works, its thumb pulses.</span></div>
+<div class="pt"><b>The name moves</b><span>In the empty box, above it once there is a value, there black at 600. Still a label, never a placeholder. A multi-line field grows to six lines; its grip sets up to sixteen.</span></div>
+<div class="pt"><b>A field may carry more</b><span>An icon in front, a unit at the end, a cross while it holds something, an eye for a password. A number steps with the arrows or is dragged, and its unit may be chosen. A search field has its icon and its cross built in.</span></div>
+<div class="pt"><b>Facts have one layout</b><span>Name and value on one line, or the name above. Grey behind nothing, the names or both. The name at 600, the value at 400, never an empty place.</span></div>
+<div class="pt"><b>What can be pressed stands on nothing</b><span>Choices and action rows are bare until the pointer is on them; no line divides them. Every action row ends with an arrow or an icon.</span></div>
+</div>
+</section>
+
+<section data-label="Modal rules" data-screen-label="21 Modal rules" style="background:#0A0D13;color:#FFFFFF">
+<div class="hd"><span>LUN</span><span class="hn"><i>11</i><b style="color:#FFFFFF">Components</b></span></div>
+<h2>Modal rules</h2>
+<div class="foot" style="display:grid;grid-template-columns:repeat(3,1fr);gap:64px 24px">
+<div class="pt"><b>Never unasked</b><span>No modal on load, none for news. A Stage and an Inspector have no X.</span></div>
+<div class="pt"><b>One layer</b><span>Never a modal over a modal.</span></div>
+<div class="pt"><b>One question</b><span>A second question is a second step.</span></div>
+<div class="pt"><b>Undo before asking</b><span>If it can be undone, do not ask.</span></div>
+<div class="pt"><b>Commit at the bottom</b><span>Right aligned, cancel to its left. In software the commit of a Stage sits in the Peek.</span></div>
+<div class="pt"><b>Panel and E-Ink</b><span>The dialog replaces the screen. No scrim, no motion.</span></div>
+</div>
+</section>
+<section data-label="Wayfinding" data-screen-label="22 Wayfinding"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
+<div class="cols2" style="flex:1"><div class="spec"><h2>Breadcrumb and steps</h2><p class="lede">The breadcrumb says where the page is. The stepper says where the task is; in desktop software a horizontal one has each name under its number. Go through the checkout.</p></div>
+<figure class="shot"><img src="img/workspace-path.png" alt=""><img src="img/stepper.png" alt=""><figcaption>@lun-ds/ui, size M</figcaption></figure></div>
+</section>
+<section data-label="Data" data-screen-label="23 Data"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
+<div class="cols2" style="flex:1"><div class="spec"><h2>Table</h2><p class="lede">Rows are bars on the block surface, separated by space, never by lines. The chosen row inverts. A sortable header shows its direction as an arrow.</p></div>
+<figure class="shot"><img src="img/data-table.png" alt=""><figcaption>@lun-ds/ui, size M</figcaption></figure></div>
+</section>
+<section data-label="Messages" data-screen-label="24 Messages"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
+<div class="cols2" style="flex:1"><div class="spec"><h2>An alert sits where it applies</h2><p class="lede">The warning appears in the room, next to the window it concerns. Its action does the one thing the system can actually do. It stays until it is dealt with. In desktop software only a state takes a signal colour, a note stands on the block surface; a toast says its action with an icon where one says it, and a menu inverts only what is chosen.</p></div>
+<figure class="shot"><img src="img/alert.png" alt=""><figcaption>@lun-ds/ui, size M</figcaption></figure></div>
+</section>
+<section data-label="One graph" data-screen-label="33b One graph"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
+<h2 style="max-width:none">One graph for every product.</h2>
+<div class="foot" style="display:grid;grid-template-columns:repeat(2,1fr);gap:48px 24px">
+<div class="pt"><b>One node, parts left out</b><span>A head, rows of ports, progress. Item, compact, node, slot and note use as much as they need.</span></div>
+<div class="pt"><b>Three looks</b><span>Recessed brings values in, flat works on them, raised acts or shows.</span></div>
+<div class="pt"><b>A port's type is a shape and a word</b><span>Square, split square, bar, two bars, diamond, triangle. Never a colour. Filled with a wire, open without; an open input may hold a field.</span></div>
+<div class="pt"><b>One thin wire</b><span>Curved, still, one width. Upstream of the selection it is dark. A list is a double line, a tree dashed, a reference dotted. Orthogonal is the option.</span></div>
+<div class="pt"><b>Crossings hop; relays lead</b><span>The later wire lifts in a small arc; wires that share a port never do. A double press on a wire sets a relay.</span></div>
+<div class="pt"><b>Far away, a name; always, a list</b><span>Below 55 % a node is its name and its ports. The same graph is a list. A container shows a second edge, not a folder.</span></div>
+</div>
+</section>
+
+<section data-label="Notifications" data-screen-label="25 Notifications" id="sec-toast"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
+<div class="cols2" style="flex:1"><div class="spec"><h2>Notifications come from the edge</h2><p class="lede">On the desktop they appear bottom left, at the edge of the screen. On the phone they come from the top, the edge for what happened. Success is momentary and leaves after four seconds. Info stays until it is handled.</p></div>
+<figure class="shot"><img src="img/toast.png" alt=""><figcaption>@lun-ds/ui, size M</figcaption></figure></div>
+</section>
+<section data-label="Progress" data-screen-label="26 Progress"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
+<div class="cols2" style="flex:1"><div class="spec"><h2>Progress and empty state</h2><p class="lede">Progress is a flat bar with the value in words. An empty state says what is missing and offers one next step; in desktop software its words are in the text colour.</p></div>
+<figure class="shot"><img src="img/progress-ring.png" alt=""><img src="img/empty-state.png" alt=""><figcaption>@lun-ds/ui, size M</figcaption></figure></div>
+</section>
+<section data-label="Date and files" data-screen-label="27 Date and files"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
+<div class="cols2" style="flex:1"><div class="spec"><h2>Date and file fields</h2><p class="lede">A date opens a calendar in place, a file shows its name and its size. Reference prototypes: neither is in a package yet.</p></div>
+<figure class="shot"><img src="img/ref/11-dfile.png" alt=""><figcaption>Reference prototype, not shipped</figcaption></figure></div>
+</section>
+<section data-label="Site header" data-screen-label="28 Site header"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
+<div class="cols2" style="flex:1"><div class="spec"><h2>Site header</h2><p class="lede">The brand and one menu button on every width. The navigation is a layer over the whole screen: the links large, the page you are on marked by a dot, the one action at the foot.</p></div>
+<figure class="shot"><img src="img/web-site.png" alt=""><figcaption>@lun-ds/web</figcaption></figure></div>
+</section>
+<section data-label="Header behaviour" data-screen-label="29 Header behaviour"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
+<div class="cols2" style="flex:1"><div class="spec"><h2>Header behaviour</h2><p class="lede">While the page scrolls the header hides on the way down and returns at the first move up. It can also get lower, leave only its menu button, or stay still.</p></div>
+<figure class="shot"><img src="img/web-header-float.png" alt=""><figcaption>@lun-ds/web</figcaption></figure></div>
+</section>
+<section data-label="Footer" data-screen-label="30 Footer"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
+<div class="cols2" style="flex:1"><div class="spec"><h2>Footer</h2><p class="lede">The brand as large type on the inverted ground, links in columns without headings, legal links last. With a search anchor on the page the footer keeps the anchor zone free at the bottom.</p></div>
+<figure class="shot"><img src="img/web-footer.png" alt=""><figcaption>@lun-ds/web</figcaption></figure></div>
+</section>
+<section data-label="Work window" data-screen-label="31 Work window" id="sec-work"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
+<div class="cols2" style="flex:1"><div class="spec"><h2>Work window bars</h2><p class="lede">The path, the open documents and the actions of a work window. Reference prototype; in the packages these are the workspace path and tabs that can be closed.</p></div>
+<figure class="shot"><img src="img/ref/11-workwin.png" alt=""><figcaption>Reference prototype, not shipped</figcaption></figure></div>
+</section>
+<section data-label="Panel" data-screen-label="32 Panel"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
+<div class="cols2" style="flex:1"><div class="spec"><h2>Panels and the plan</h2><p class="lede">An edge panel opens the next layer: peek at 74 % keeps the screen behind readable, full takes its own page. The plan canvas is a free camera over the architectural drawing. Reference prototype of a wall panel.</p></div>
+<figure class="shot"><img src="img/ref/smarthome.png" alt=""><figcaption>Reference prototype, not shipped</figcaption></figure></div>
+</section>
+<section data-label="Nodes" data-screen-label="33 Nodes"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
+<div class="cols2"><h2 style="font-size:50px">The full depth of a rule</h2><p class="lede" style="align-self:end">At rest it is one sentence. Here it is built.</p></div>
+<figure class="shot"><img src="img/graph-canvas.png" alt=""><figcaption>@lun-ds/ui, size M</figcaption></figure>
+</section>
+<section data-label="Overflow" data-screen-label="34 Overflow"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
+<div class="cols2" style="flex:1"><div class="spec"><h2>A row that does not fit</h2><p class="lede">The next item stays cut off at the edge. One slim line below says how much more there is; its thumb is as long as what you see. Drag it, swipe, or move with the keys. No arrows first.</p></div>
+<div style="display:flex;flex-direction:column;justify-content:center;gap:16px;overflow:hidden;font-family:var(--font-family)" role="img" aria-label="A row of three file tiles, the third cut off, with a slim scrollbar one group gap below"><div style="display:flex;gap:16px;overflow:hidden;padding:1px"><div style="flex:0 0 38%;height:150px;border-radius:12px;background:var(--n000);box-shadow:0 0 0 1px #D3D8DF;padding:20px;box-sizing:border-box;font-size:22px">Arrival notes</div><div style="flex:0 0 38%;height:150px;border-radius:12px;background:var(--n000);box-shadow:0 0 0 1px #D3D8DF;padding:20px;box-sizing:border-box;font-size:22px">Dockside interview</div><div style="flex:0 0 38%;height:150px;border-radius:12px;background:var(--n000);box-shadow:0 0 0 1px #D3D8DF;padding:20px;box-sizing:border-box;font-size:22px">Field notes</div></div><div style="height:2px;background:#D3D8DF;position:relative"><i style="position:absolute;left:0;top:-1px;width:38%;height:4px;border-radius:2px;background:#999FA9"></i></div></div></div>
+</section>
+<section data-label="Rows that carry a value" data-screen-label="35 Rows that carry a value"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
+<h2 style="max-width:none">A person, a value, a shortcut.</h2>
+<div class="foot" style="display:grid;grid-template-columns:repeat(3,1fr);gap:48px 24px">
+<div class="pt"><b>A person is one row</b><span>Initials as high as a control, or a picture; the name above the role. The current person is inverted and says so with aria-current.</span></div>
+<div class="pt"><b>A value list is Select rows</b><span>Each row carries a kind and its value, with a trash button; one Select adds the others and goes away when every kind is in.</span></div>
+<div class="pt"><b>A shortcut is recorded</b><span>A ghost button that turns solid while it waits. A combination another command holds is never taken silently: the field names the command and keeps the value.</span></div>
+</div>
+</section>
+</main>
+<script src="./deck.js"></script>
+</body></html>

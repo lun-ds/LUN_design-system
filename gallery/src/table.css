@@ -1,0 +1,90 @@
+/* the table Workspace to try. Nothing here is part of the package. */
+.table-lab {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-page);
+}
+.table-bar {
+  flex: none;
+  display: flex;
+  gap: var(--gap-group);
+  padding: var(--control-gap) var(--gap-group);
+  background: var(--surface-block);
+  color: var(--text-secondary);
+  font-size: var(--text-label-size);
+}
+.table-bar label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.table-bar select {
+  font: inherit;
+  color: var(--text-primary);
+  max-width: 100%;
+}
+.table-shell {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+.table-lab .shell {
+  height: 100%;
+}
+.table-lab .shell-workspace {
+  overflow: hidden;
+}
+
+/* The Workspace: the path of what is open (no title), then the table, which scrolls on its own. */
+.tw {
+  height: 100%;
+  overflow: auto;
+  scrollbar-width: none;
+  outline: none;
+}
+.tw::-webkit-scrollbar {
+  display: none;
+}
+.tw > .ws-path {
+  margin-bottom: var(--gap-group);
+}
+.tw-empty {
+  display: flex;
+  align-items: center;
+  gap: var(--control-gap);
+  margin: var(--gap-section) 0 0 calc(var(--control-height) + var(--control-gap));
+  color: var(--text-secondary);
+  font-size: var(--text-app-body-size);
+}
+
+/* The Inspector's part for a row. */
+.tb-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+}
+.tb-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap-group);
+  margin: 0;
+}
+.tb-facts [data-wide] {
+  grid-column: 1 / -1;
+}
+.tb-facts dt {
+  color: var(--text-secondary);
+  font-size: var(--text-label-size);
+}
+.tb-facts dd {
+  margin: 0;
+  font-size: var(--text-section-size);
+  font-weight: var(--weight-medium);
+}
+.tb-about {
+  margin: 0;
+  color: var(--signal-danger);
+  font-size: var(--text-app-body-size);
+}

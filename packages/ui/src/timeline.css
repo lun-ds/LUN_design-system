@@ -1,0 +1,300 @@
+/* the Timeline (VW2, VW3, VW5), ported from the video lab (`gallery/src/video.css`). */
+.ui-timeline {
+  /* A clip is a control high with `--space-1` of air above and below (TL1); a sound clip is a between higher, a picture clip two. */
+  --timeline-sound: calc(var(--timeline-lane) + var(--control-between));
+  --timeline-picture: calc(var(--timeline-lane) + var(--control-between) * 2);
+  position: relative;
+  overflow: auto;
+  min-width: 0;
+  /* No scrollbar: the ruler shows where the view stands (as S3 for the Inspector). */
+  scrollbar-width: none;
+  user-select: none;
+}
+.ui-timeline::-webkit-scrollbar {
+  display: none;
+}
+.ui-timeline-grid {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--control-between);
+}
+.ui-timeline-ruler,
+.ui-timeline-track {
+  display: flex;
+}
+.ui-timeline-ruler {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  height: var(--control-height);
+  background: var(--surface-page);
+}
+.ui-timeline-corner,
+.ui-timeline-label {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  flex: none;
+  width: var(--timeline-names);
+  box-sizing: border-box;
+  background: var(--surface-page);
+}
+.ui-timeline-corner {
+  display: flex;
+  align-items: center;
+  color: var(--text-tertiary);
+  font-size: var(--text-label-size);
+  font-variant-numeric: tabular-nums;
+}
+.ui-timeline-ruler-lane {
+  flex: 1;
+  position: relative;
+  border-bottom: var(--line-width) solid var(--line);
+  cursor: col-resize;
+  touch-action: none;
+}
+.ui-timeline-mark {
+  position: absolute;
+  bottom: 0;
+  padding: 0 0 var(--space-1) var(--space-1);
+  border-left: var(--line-width) solid var(--line);
+  color: var(--text-primary);
+  font-size: var(--text-label-size);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+/* The playhead: a square on the ruler and one thin line over every track. */
+.ui-timeline-head {
+  position: absolute;
+  bottom: 0;
+  width: calc(var(--space-1) * 2 + var(--line-width));
+  height: calc(var(--space-1) * 2 + var(--line-width));
+  margin-left: calc(var(--space-1) * -1);
+  background: var(--text-primary);
+  pointer-events: none;
+}
+.ui-timeline-playhead {
+  position: absolute;
+  top: var(--control-height);
+  bottom: 0;
+  z-index: 1;
+  width: var(--line-width);
+  background: var(--text-primary);
+  pointer-events: none;
+}
+/* The name is as high as its track, so that nothing of a lane shows to its left when the view is scrolled. */
+.ui-timeline-label {
+  display: flex;
+  align-self: stretch;
+}
+.ui-timeline-name {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: inherit;
+  padding: 0 var(--gap-group) 0 var(--control-inset);
+  border: 0;
+  border-radius: var(--radius-inner);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--text-app-body-size);
+  font-weight: var(--weight-strong);
+  text-align: start;
+  cursor: pointer;
+}
+.ui-timeline-name small {
+  color: var(--text-tertiary);
+  font-size: var(--text-label-size);
+  font-weight: var(--weight-regular);
+}
+/* The name of a track is a button: bare at rest, the selected surface under the pointer, taken in when pressed (LUN-11.85). */
+.ui-timeline-name:hover {
+  background: var(--surface-selected);
+}
+.ui-timeline-name:active {
+  background: var(--surface-selected);
+  box-shadow: var(--shadow-field-inset);
+}
+.ui-timeline-name:focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: calc(var(--focus-width) * -1);
+}
+.ui-timeline-lanes {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--line-width);
+}
+.ui-timeline-lane {
+  position: relative;
+  height: var(--timeline-lane);
+  background: var(--surface-block);
+}
+/*
+ * Colour, sparingly: each kind of track has one of LUN's category colours. It marks the track as a line at its name, and
+ * tints the clips of the one track being worked on. Resting tracks stay grey; the chosen clip is inverted as everywhere.
+ */
+.ui-timeline-track[data-kind='video'] {
+  --timeline-ink: var(--category-media);
+  --timeline-tint: var(--category-media-subtle);
+  --timeline-dot: var(--dot-media);
+}
+.ui-timeline-track[data-kind='audio'] {
+  --timeline-ink: var(--category-work);
+  --timeline-tint: var(--category-work-subtle);
+  --timeline-dot: var(--dot-work);
+}
+.ui-timeline-track[data-kind='text'] {
+  --timeline-ink: var(--category-field);
+  --timeline-tint: var(--category-field-subtle);
+  --timeline-dot: var(--dot-field);
+}
+/* The kind of a track is a 2 px line in its colour along the left edge of its name, as high as the track (as WS2). */
+.ui-timeline-kind {
+  position: absolute;
+  left: 0;
+  inset-block: var(--space-1);
+  width: var(--progress-height);
+  border-radius: var(--progress-height);
+  background: var(--timeline-dot);
+}
+/* A picture track is higher: a shot is read by its frames. A sound track too: its wave needs the room. */
+.ui-timeline-track[data-kind='audio'] .ui-timeline-lane {
+  height: var(--timeline-sound);
+}
+.ui-timeline-track[data-kind='video'] .ui-timeline-lane {
+  height: var(--timeline-picture);
+}
+.ui-timeline-clip {
+  position: absolute;
+  inset-block: var(--space-1);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--control-inset);
+  border-radius: var(--radius-inner);
+  background: var(--surface-selected);
+  color: var(--text-primary);
+  font-size: var(--text-label-size);
+  cursor: grab;
+  touch-action: none;
+  overflow: hidden;
+}
+.ui-timeline-clip span {
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-timeline-track[data-active] .ui-timeline-clip {
+  background: var(--timeline-tint);
+  color: var(--timeline-ink);
+}
+.ui-timeline-clip[data-now] {
+  font-weight: var(--weight-medium);
+}
+.ui-timeline-clip[data-selected],
+.ui-timeline-track[data-active] .ui-timeline-clip[data-selected] {
+  background: var(--control-on);
+  color: var(--control-on-ink);
+}
+/* A shot shows where its frames lie: one faint line per frame width, the name at the top left. */
+.ui-timeline-track[data-kind='video'] .ui-timeline-clip {
+  align-items: flex-start;
+  padding-top: var(--space-1);
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0 calc(var(--timeline-picture) * 16 / 9 - var(--line-width)),
+    color-mix(in srgb, currentColor 25%, transparent) 0 calc(var(--timeline-picture) * 16 / 9)
+  );
+}
+/* Clips that touch (a cut) stay two clips to the eye: a line of the page between them. */
+.ui-timeline-track:not([data-kind='text']) .ui-timeline-clip {
+  border-right: var(--line-width) solid var(--surface-page);
+}
+/* Sound shows its wave under its name. */
+.ui-timeline-wave {
+  position: absolute;
+  /* Below the name, so that both can be read. */
+  inset: calc(var(--text-label-size) + var(--space-1) * 2) 0 0;
+  width: 100%;
+  height: calc(100% - var(--text-label-size) - var(--space-1) * 2);
+}
+.ui-timeline-wave path {
+  stroke: currentColor;
+  stroke-width: 1;
+  opacity: 0.55;
+  vector-effect: non-scaling-stroke;
+}
+.ui-timeline-track[data-kind='audio'] .ui-timeline-clip {
+  align-items: flex-start;
+  padding-top: var(--space-1);
+}
+/* The edges take the hand two spaces wide; the line shows only where they can be drawn. */
+.ui-timeline-clip::before,
+.ui-timeline-clip::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  width: calc(var(--space-1) * 2);
+  cursor: ew-resize;
+}
+.ui-timeline-clip::before {
+  left: 0;
+}
+.ui-timeline-clip::after {
+  right: 0;
+}
+.ui-timeline-clip:hover::before,
+.ui-timeline-clip[data-selected]::before {
+  box-shadow: inset var(--progress-height) 0 0 currentColor;
+}
+.ui-timeline-clip:hover::after,
+.ui-timeline-clip[data-selected]::after {
+  box-shadow: inset calc(var(--progress-height) * -1) 0 0 currentColor;
+}
+.ui-timeline-clip:hover::before,
+.ui-timeline-clip:hover::after,
+.ui-timeline-clip[data-selected]::before,
+.ui-timeline-clip[data-selected]::after {
+  border-radius: var(--radius-inner);
+  opacity: 0.5;
+}
+/* A finding is a 2 px line in the warning colour along the clip's lower edge, as a node's progress line; its words are in the
+   Inspector and the tooltip. */
+.ui-timeline-finding {
+  position: absolute;
+  inset: auto var(--radius-inner) 0;
+  height: var(--progress-height);
+  background: var(--signal-warning);
+}
+/* A track's height, drawn at the lower edge of its name as in editing programs (request of 2026-11-26). */
+.ui-timeline-height {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 3;
+  display: flex;
+  height: var(--control-between);
+  transform: translateY(50%);
+}
+.ui-timeline-height > .ui-splitter {
+  flex: 1;
+}
+/* VW10: the In/Out range as a band on the ruler and its two edges over every track; the product plays and loops it. */
+.ui-timeline-range {
+  position: absolute;
+  inset-block: 0;
+  background: var(--surface-selected);
+  pointer-events: none;
+}
+.ui-timeline-edge {
+  position: absolute;
+  top: var(--control-height);
+  bottom: 0;
+  width: var(--line-width);
+  background: var(--line-control);
+  pointer-events: none;
+}

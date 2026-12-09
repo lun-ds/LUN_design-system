@@ -1,0 +1,514 @@
+/*
+ * the graph canvas (G1 to G9), ported from the lab (`gallery/src/graph.css`). The canvas has its own measures, the
+ * `--graph-*` tokens: a node keeps its logical size at every size setting (the shell around it follows the size), and
+ * everything stands on the 10 px grid of LUN-12.20.
+ */
+.ui-graph {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  /* The ground is the page: no dots, no ruled grid. Snapping works without being drawn. */
+  background: var(--surface-page);
+}
+.ui-graph:focus {
+  outline: none;
+}
+/* G13: what a selection must stay inside. Under a shell that reaches the edge (LUN-12.33) it is the shell's safe area; elsewhere the canvas. */
+.ui-graph-safe {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+[data-reach='edge'] .ui-graph-safe {
+  inset: var(--workspace-safe-top) var(--workspace-safe-end) var(--workspace-safe-bottom)
+    var(--workspace-safe-start);
+}
+.ui-graph:active {
+  cursor: grabbing;
+}
+.ui-graph-world {
+  position: absolute;
+  inset: 0 auto auto 0;
+  transform-origin: 0 0;
+}
+.ui-graph-zoom {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  color: var(--text-tertiary);
+  font-size: var(--text-label-size);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Wires. All one thin width. The stroke says how much travels; the darker colour is the way back from the selection. */
+.ui-graph-wires {
+  position: absolute;
+  inset: 0 auto auto 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.ui-graph-wire path {
+  fill: none;
+  stroke: var(--line-control);
+  /* The thin line of a data graph: one line width, at every zoom. */
+  stroke-width: var(--line-width);
+  vector-effect: non-scaling-stroke;
+}
+.ui-graph-wire[data-access='list'] path {
+  stroke-width: calc(var(--line-width) * 3);
+}
+.ui-graph-wire[data-access='list'] .ui-graph-wire-gap {
+  stroke: var(--surface-page);
+  stroke-width: var(--line-width);
+}
+.ui-graph-wire[data-access='tree'] path {
+  stroke-dasharray: 6 4;
+}
+.ui-graph-wire[data-kind='reference'] path:first-child {
+  /* A reference is dotted: a tree is dashed, a list is thick, a value is plain. */
+  stroke-dasharray: 2 4;
+}
+/* The reference's sign sits on the wire at its middle, on the page's ground so that the dots end at it. */
+.ui-graph-reference {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  width: calc(var(--space-1) * 5);
+  height: calc(var(--space-1) * 5);
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+  border-radius: var(--radius-inner);
+  background: var(--surface-page);
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+.ui-graph-reference .ui-icon {
+  width: calc(var(--space-1) * 4);
+  height: calc(var(--space-1) * 4);
+}
+.ui-graph-wire[data-path] path:first-child {
+  /* The way back from the selection is darker, never wider: every wire keeps the one thin width. */
+  stroke: var(--text-primary);
+}
+
+/* A wire is wider to the hand than to the eye. */
+.ui-graph-wire .ui-graph-wire-hit {
+  stroke: transparent;
+  stroke-width: calc(var(--graph-grid) * 1.2);
+  pointer-events: stroke;
+  cursor: crosshair;
+}
+/* A relay: a point a person sets on a wire to lead it. Square, as every point in LUN. */
+.ui-graph-relay {
+  position: absolute;
+  width: calc(var(--graph-grid) * 2);
+  height: calc(var(--graph-grid) * 2);
+  margin: calc(var(--graph-grid) * -1) 0 0 calc(var(--graph-grid) * -1);
+  cursor: move;
+}
+.ui-graph-relay::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--graph-grid) * 0.6);
+  background: var(--text-primary);
+  outline: var(--focus-width) solid var(--surface-page);
+}
+
+/* A frame says that nodes belong together. It is a contour and a name; it never runs. */
+.ui-graph-frame {
+  position: absolute;
+  border: var(--line-width) solid var(--line);
+  /* LUN-5.2: the frame's radius is the node's plus the room between them. */
+  border-radius: calc(var(--graph-radius) + var(--graph-grid) * 2);
+  pointer-events: none;
+}
+.ui-graph-frame span {
+  position: absolute;
+  left: calc(var(--graph-grid) * 2);
+  top: var(--graph-grid);
+  color: var(--text-secondary);
+  font-size: var(--graph-label-size);
+}
+
+/* The node. Three looks (LUN-11.43): recessed brings values in, flat works on them, raised acts or shows. */
+.ui-graph-node {
+  position: absolute;
+  box-sizing: border-box;
+  border-radius: var(--graph-radius);
+  background: var(--surface-selected);
+  color: var(--text-primary);
+  font-size: var(--graph-name-size);
+  cursor: default;
+  outline: none;
+}
+.ui-graph-node[data-look='source'] {
+  background: var(--surface-block);
+  box-shadow: var(--shadow-field-inset);
+}
+.ui-graph-node[data-look='sink'] {
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-card);
+}
+/* A node that holds a graph shows its depth as a second edge behind it: a shape of its own, so the node keeps one shadow at most
+   (LUN-5.4, SH1). */
+.ui-graph-node[data-holds]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translate(var(--space-1), var(--space-1));
+  border: var(--line-width) solid var(--line-control);
+  border-radius: inherit;
+  background: var(--surface-page);
+  pointer-events: none;
+}
+.ui-graph-node:hover:not([data-selected], [data-variant='note']) {
+  box-shadow: var(--shadow-raised-hover);
+}
+/* Selection inverts, as every chosen element does. Focus is the ring: the two are different states and look different. */
+.ui-graph-node[data-selected] {
+  background: var(--control-on);
+  color: var(--control-on-ink);
+  box-shadow: none;
+}
+.ui-graph-node[data-selected][data-holds]::before {
+  border-color: var(--control-on);
+}
+.ui-graph-node[data-drop] {
+  outline: var(--focus-width) dashed var(--line-control);
+  outline-offset: var(--focus-offset);
+}
+.ui-graph-node:focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+.ui-graph-node[data-selected] .ui-icon {
+  color: var(--control-on-ink);
+}
+
+.ui-graph-head {
+  display: flex;
+  align-items: center;
+  gap: var(--graph-grid);
+  height: var(--graph-head);
+  padding-inline: var(--graph-grid);
+}
+.ui-graph-node[data-variant='node'] .ui-graph-head {
+  /* The first port's centre is 60 below the top edge, on the grid: 45 of head, then half a row. */
+  box-sizing: border-box;
+  height: calc(var(--graph-head) + var(--graph-grid) / 2);
+  padding-top: calc(var(--graph-grid) / 2);
+}
+.ui-graph-node[data-variant='item'] .ui-graph-head {
+  height: 100%;
+}
+.ui-graph-title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ui-graph-name,
+.ui-graph-kind {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-graph-name {
+  font-weight: var(--weight-strong);
+  line-height: var(--text-control-leading);
+}
+.ui-graph-kind {
+  color: var(--text-secondary);
+  font-size: var(--graph-label-size);
+  line-height: var(--text-control-leading);
+}
+.ui-graph-node[data-selected] :is(.ui-graph-kind, .ui-graph-label) {
+  color: inherit;
+  opacity: 0.72;
+}
+/* A fault is said in words. The signal colour marks the words, never the node's edge. */
+.ui-graph-fault {
+  color: var(--text-danger);
+  font-weight: var(--weight-medium);
+}
+.ui-graph-node[data-selected] .ui-graph-fault {
+  color: inherit;
+  text-decoration: underline;
+}
+.ui-graph-value {
+  font-size: var(--text-app-title-size);
+  font-weight: var(--weight-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-graph-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: var(--graph-row);
+  gap: var(--graph-grid);
+}
+.ui-graph-in,
+.ui-graph-out {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--graph-grid) * 0.6);
+  min-width: 0;
+}
+.ui-graph-out {
+  margin-left: auto;
+}
+.ui-graph-port {
+  flex: none;
+  width: var(--graph-grid);
+  height: var(--graph-grid);
+  overflow: visible;
+}
+/* A port sits on the node's edge, half outside: the wire ends where the shape is. */
+.ui-graph-in > .ui-graph-port,
+.ui-graph-head > .ui-graph-port:first-child {
+  margin-left: calc(var(--graph-grid) / -2);
+}
+.ui-graph-out > .ui-graph-port,
+.ui-graph-head > .ui-graph-port:last-child {
+  margin-right: calc(var(--graph-grid) / -2);
+}
+.ui-graph-head > .ui-graph-port:first-child {
+  margin-left: calc(var(--graph-grid) / -2 - var(--graph-grid));
+}
+.ui-graph-head > .ui-graph-port:last-child {
+  margin-right: calc(var(--graph-grid) / -2 - var(--graph-grid));
+}
+/* The page shows through behind an open port, so its outline stays readable on the node's edge. */
+.ui-graph-port :is(rect, path)[fill='none'] {
+  fill: var(--surface-page);
+}
+.ui-graph-node[data-selected] .ui-graph-port {
+  color: var(--control-on);
+}
+.ui-graph-node[data-selected] .ui-graph-port :is(rect, path) {
+  stroke: var(--control-on-ink);
+  paint-order: stroke;
+}
+.ui-graph-label {
+  color: var(--text-secondary);
+  font-size: var(--graph-label-size);
+  white-space: nowrap;
+}
+.ui-graph-live {
+  font-size: var(--graph-label-size);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ui-graph-live small {
+  font-size: inherit;
+  font-weight: var(--weight-regular);
+  opacity: 0.72;
+}
+/* An input without a wire is written at the node: white with the inset shadow, as every field. */
+.ui-graph-field {
+  width: 5ch;
+  height: calc(var(--graph-grid) * 2);
+  box-sizing: content-box;
+  padding: 0 calc(var(--graph-grid) * 0.6);
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: var(--surface-page);
+  box-shadow: var(--shadow-field-inset);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--graph-label-size);
+  font-variant-numeric: tabular-nums;
+  cursor: text;
+}
+.ui-graph-field:focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--line-width);
+}
+
+/* Progress along the bottom edge (LUN-12.22): the track, done, and checked painted over it. */
+.ui-graph-progress {
+  position: absolute;
+  inset: auto var(--graph-radius) 0;
+  height: var(--progress-height);
+  background: var(--progress-open);
+}
+.ui-graph-progress i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--progress-translated);
+}
+.ui-graph-progress i[data-checked] {
+  background: var(--progress-reviewed);
+}
+
+.ui-graph-node[data-variant='slot'] {
+  display: grid;
+  place-items: center;
+  background: none;
+  border: var(--line-width) dashed var(--line-control);
+}
+.ui-graph-node[data-variant='note'],
+.ui-graph-node[data-variant='note'][data-selected] {
+  background: none;
+  box-shadow: none;
+  color: var(--text-secondary);
+}
+.ui-graph-note {
+  margin: 0;
+  font-size: var(--graph-label-size);
+  line-height: var(--text-control-leading);
+  white-space: normal;
+}
+.ui-graph-node[data-variant='note'][data-selected] .ui-graph-note {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+/* Far away a node is its name: ports keep their shape, their words rest. */
+.ui-graph[data-far]
+  :is(.ui-graph-label, .ui-graph-kind, .ui-graph-live, .ui-graph-field, .ui-graph-note) {
+  visibility: hidden;
+}
+.ui-graph[data-far] .ui-graph-name {
+  font-size: calc(var(--graph-name-size) * 1.5);
+}
+
+/* The same graph as rows. */
+.ui-graph-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: calc(var(--prompt-width) * 1.5);
+  height: calc(100% - var(--control-height));
+  overflow: auto;
+}
+.ui-graph-list-row {
+  display: grid;
+  grid-template-columns: var(--control-line-height) 2fr 2fr 3fr;
+  align-items: center;
+  gap: var(--gap-group);
+  width: 100%;
+  min-height: var(--control-height);
+  padding: 0 var(--control-inset);
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: none;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--text-app-body-size);
+  text-align: start;
+  cursor: pointer;
+}
+/* A row is pressable (LUN-11.85): bare at rest, the selected surface under the pointer, taken in when pressed; the chosen one is inverted. */
+.ui-graph-list-row:hover {
+  background: var(--surface-selected);
+}
+.ui-graph-list-row:active {
+  background: var(--surface-selected);
+  box-shadow: var(--shadow-field-inset);
+}
+.ui-graph-list-row[aria-pressed='true'] {
+  background: var(--control-on);
+  box-shadow: none;
+  color: var(--control-on-ink);
+}
+.ui-graph-list-row[aria-pressed='true'] .ui-icon {
+  color: var(--control-on-ink);
+}
+.ui-graph-list-row:focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: calc(var(--focus-width) * -1);
+}
+/* In the list the state and the way on read at the row's own size, in the text colour like the name (GL2). */
+.ui-graph-list-row .ui-graph-kind {
+  color: inherit;
+  font-size: inherit;
+}
+
+/* editing. */
+.ui-graph-wire[data-chosen] path:first-child {
+  stroke: var(--text-primary);
+}
+/* The wire that follows the hand or the keyboard while a connection is made: the plain line, never wider (G5). */
+.ui-graph-wire[data-insert] path:first-child {
+  stroke: var(--text-primary);
+}
+.ui-graph-wire-draft path {
+  stroke: var(--text-primary);
+}
+/* A port that takes the hand: half a grid of room round its shape, so that the shape stays exactly where it was. */
+.ui-graph-port-out,
+.ui-graph-port-in {
+  display: inline-flex;
+  flex: none;
+  margin-block: calc(var(--graph-grid) / -2);
+  padding: calc(var(--graph-grid) / 2);
+  border-radius: var(--radius-inner);
+}
+.ui-graph-in > .ui-graph-port-in {
+  margin-left: calc(var(--graph-grid) * -1);
+  margin-right: calc(var(--graph-grid) / -2);
+}
+.ui-graph-out > .ui-graph-port-out {
+  margin-right: calc(var(--graph-grid) * -1);
+  margin-left: calc(var(--graph-grid) / -2);
+}
+.ui-graph-head > :is(.ui-graph-port-in, .ui-graph-port-out):first-child {
+  margin-left: calc(var(--graph-grid) * -2);
+  margin-right: calc(var(--graph-grid) / -2);
+}
+.ui-graph-head > :is(.ui-graph-port-in, .ui-graph-port-out):last-child {
+  margin-right: calc(var(--graph-grid) * -2);
+  margin-left: calc(var(--graph-grid) / -2);
+}
+.ui-graph-port-out {
+  cursor: crosshair;
+}
+.ui-graph-port-out:focus-visible,
+.ui-graph-port-in[data-target] {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: 0;
+}
+/* While a connection is made, ports that cannot take it step back. */
+.ui-graph[data-connecting] :is(.ui-graph-port-in, .ui-graph-port-out)[data-dim] {
+  color: var(--text-tertiary);
+}
+.ui-graph-frame span[data-frame] {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.ui-graph-frame span[data-frame]:hover {
+  color: var(--text-primary);
+}
+/* LUN-11.48: the marquee is a plain dashed contour. */
+.ui-graph-marquee {
+  position: absolute;
+  border: var(--line-width) dashed var(--line-control);
+  pointer-events: none;
+}
+/* Content a product puts below a node's ports. */
+.ui-graph-body {
+  padding: 0 var(--graph-grid) var(--graph-grid);
+  cursor: auto;
+  user-select: text;
+}
+
+/* the chosen frame's name in the text colour and stronger; a frame with nodes moves by its name. */
+.ui-graph-frame span[data-chosen] {
+  color: var(--text-primary);
+  font-weight: var(--weight-medium);
+}
+.ui-graph-frame:has(span[data-chosen]) {
+  border-color: var(--text-primary);
+}
+.ui-graph-frame span[data-movable] {
+  cursor: grab;
+}

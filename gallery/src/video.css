@@ -1,0 +1,125 @@
+/* the video Workspace to try. Nothing here is part of the package. */
+.video-lab {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-page);
+  /* The card radius the owner decided (S6). */
+  --radius-surface: calc(var(--rail-pad) + var(--radius-inner));
+}
+.video-bar {
+  flex: none;
+  display: flex;
+  gap: var(--gap-group);
+  padding: var(--control-gap) var(--gap-group);
+  background: var(--surface-block);
+  color: var(--text-secondary);
+  font-size: var(--text-label-size);
+}
+.video-bar label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.video-bar select {
+  font: inherit;
+  color: var(--text-primary);
+}
+.video-shell {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+.video-lab .shell {
+  height: 100%;
+}
+.video-lab .shell-workspace {
+  overflow: hidden;
+}
+
+/* The Workspace: the Player above, the Timeline below, a line between them that the user may move (LUN-17.16). */
+.vw {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  outline: none;
+}
+.vw > :is(.ui-player, .ui-timeline, .vw-split) {
+  flex: 1;
+  min-height: 0;
+}
+/* VW6: the Player above, the Timeline below, the line between them drawn by the user, the Timeline between 20 and 70 % of the
+   height. The split is a size container, so that its panes' minimums are shares of it that WorkspaceSplit reads as pixels. */
+.vw-split {
+  container-type: size;
+}
+.vw-split.workspace-split[data-orientation='column'] > .vw-player {
+  min-height: 30cqh;
+}
+/* It starts at half the height; a double press on the line gives that back. */
+.vw-split.workspace-split[data-orientation='column']
+  > .workspace-split-pane.vw-timeline:last-child {
+  min-height: 20cqh;
+  flex-basis: 50cqh;
+  max-height: none;
+}
+.vw-player > .ui-player,
+.vw-timeline > .ui-timeline {
+  height: 100%;
+}
+
+/* The lab's picture is a placeholder; a product gives its media. */
+.vp-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0.4;
+  font-size: var(--text-app-body-size);
+}
+
+/* The Inspector's part for a line. */
+.vw-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+}
+.vw-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap-group);
+  margin: 0;
+}
+.vw-facts dt {
+  color: var(--text-secondary);
+  font-size: var(--text-label-size);
+}
+.vw-facts dd {
+  margin: 0;
+  font-size: var(--text-section-size);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+.vw-finding {
+  margin: 0;
+  font-size: var(--text-app-body-size);
+}
+
+/* The line between Player and Timeline, drawn as in the lab: the gap of a section, a short line in its middle that grows on
+   hover and focus. */
+.vw-split.workspace-split[data-orientation='column'] > .workspace-split-handle {
+  position: relative;
+  height: var(--gap-section);
+}
+.vw-split > .workspace-split-handle::after {
+  content: '';
+  position: absolute;
+  inset: 50% calc(50% - var(--control-height) / 2) auto;
+  height: var(--line-width);
+  background: var(--line-control);
+  pointer-events: none;
+}
+.vw-split > .workspace-split-handle:is(:hover, :focus-within)::after {
+  inset-inline: 0;
+  background: var(--text-primary);
+}

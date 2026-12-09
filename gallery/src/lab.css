@@ -1,0 +1,1737 @@
+.lab {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background: var(--surface-page);
+}
+.lab [hidden] {
+  display: none;
+}
+.lab-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--control-between) var(--gap-section);
+  padding: var(--control-between) var(--pad-settings);
+  background: var(--surface-block);
+  border-block-end: var(--line-width) solid var(--line);
+}
+.lab-brand {
+  color: var(--text-primary);
+  font-weight: var(--weight-strong);
+  font-size: var(--text-app-title-size);
+  text-decoration: none;
+}
+.lab-brand span {
+  color: var(--text-secondary);
+  font-weight: var(--weight-regular);
+}
+.lab-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--control-gap);
+}
+.lab-header nav a {
+  display: grid;
+  align-content: center;
+  min-height: var(--control-height);
+  padding-inline: var(--control-inset);
+  border-radius: var(--radius-inner);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.lab-header nav a:hover {
+  background: var(--surface-selected);
+}
+.lab-header nav a[aria-current='page'] {
+  background: var(--control-on);
+  color: var(--control-on-ink);
+}
+.lab-navs {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-group);
+  min-width: 0;
+}
+/* One line holds the brand, the mode, the groups and the size; the pages of the chosen group stand under it, a little quieter. */
+.lab-sections {
+  margin-inline-end: auto;
+}
+.lab-pages a {
+  color: var(--text-secondary);
+}
+.lab-pages a[aria-current='page'] {
+  color: var(--control-on-ink);
+}
+/* A web page stands in a frame of the chosen width, centred on the quiet ground; full width fills the body. */
+.lab-web {
+  display: flex;
+  justify-content: center;
+  height: 100%;
+  background: var(--surface-block);
+}
+.lab-web[data-width='full'] > iframe {
+  width: 100%;
+}
+.lab-web > iframe {
+  max-width: 100%;
+  background: var(--surface-page);
+}
+.lab-body {
+  flex: 1;
+  min-height: 0;
+}
+.lab-reference {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--surface-page);
+}
+.lab .lab-shell {
+  height: 100%;
+}
+.lab-shell:not(:has(.shell-anchor-frame)) > .shell-workspace:not(.shell-stage) {
+  bottom: var(--shell-edge);
+}
+.lab-shell > .shell-workspace:not(.shell-stage) {
+  overflow: hidden;
+}
+.lab-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+  height: 100%;
+  min-width: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.lab-centered {
+  width: min(100%, calc(var(--shell-unit) * 12));
+  margin-inline: auto;
+  padding: var(--gap-group);
+}
+.lab-caption {
+  margin: 0;
+  color: var(--text-secondary);
+}
+.lab-page {
+  box-sizing: border-box;
+  width: min(100%, calc(var(--shell-unit) * 8));
+  min-height: calc(var(--shell-unit) * 5);
+  padding: var(--pad-settings);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+  background: var(--surface-page);
+  box-shadow: var(--shadow-raised-hover);
+  border-radius: var(--radius-inner);
+}
+.lab-page h2,
+.lab-page p {
+  margin: 0;
+}
+/* The Replace list takes the widest list StageDetail allows (twice the Inspector), so a match reads in context. */
+.lab .stage-detail:has(.lab-match) {
+  --stage-detail-list: calc(var(--inspector-width) * 2);
+}
+.lab .lab-match {
+  white-space: normal;
+  text-align: start;
+}
+.lab-feedback {
+  position: absolute;
+  z-index: var(--layer-rail);
+  inset-inline-start: var(--workspace-inset);
+  inset-block-end: var(--shell-edge);
+}
+.lab-audit-table {
+  overflow: auto;
+}
+.lab-viewport {
+  position: relative;
+  display: grid;
+  flex: 1;
+  min-height: calc(var(--shell-unit) * 3);
+  overflow: hidden;
+  background: var(--surface-page);
+}
+.lab-scene-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+.lab-scene-canvas[data-active-handle] {
+  cursor: crosshair;
+}
+.lab-viewport canvas:focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: calc(-1 * var(--focus-width));
+}
+.lab-orientation-cube,
+.lab-transform-value {
+  position: absolute;
+}
+.lab-orientation-cube {
+  inset: var(--control-between) auto auto var(--control-between);
+}
+.lab-viewport .ui-review-pin {
+  transform: translate(var(--control-between), calc(-1 * var(--control-height)));
+}
+/* On a paper page: the pin in the right margin, the finding's line just left of its paragraph or sentence. */
+.paper-workspace {
+  position: relative;
+}
+.lab-review-overlay > div > * {
+  position: absolute;
+}
+/* The sample picture's word, readable on the dark picture (video.html dims it). */
+.lab-video .vp-placeholder {
+  opacity: 1;
+}
+.lab-video-timeline {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+.lab-video-timeline > .ui-timeline {
+  height: 100%;
+}
+/* On a clip the pin stands at its end, inside the clip. */
+.lab-video-timeline .ui-review-pin {
+  transform: translateX(-100%);
+}
+.lab-paper-marks .ui-review-pin {
+  transform: translateX(calc(-100% - var(--control-between)));
+}
+.lab-review-line {
+  transform: translateX(calc(-1 * var(--control-between) - var(--progress-height)));
+}
+.lab-transform-value {
+  inset: auto auto calc(var(--control-height) * 1.5) 50%;
+  transform: translateX(-50%);
+  padding: var(--control-between);
+  border-radius: var(--radius-inner);
+  color: var(--control-on-ink);
+  background: var(--control-on);
+}
+.lab-camera-settings {
+  display: grid;
+  gap: var(--gap-group);
+}
+.lab-camera-settings p {
+  margin: 0;
+  padding-inline: var(--control-inset);
+  color: var(--text-secondary);
+}
+.lab-review-findings {
+  display: grid;
+  gap: var(--gap-group);
+}
+.lab-review-finding-list {
+  display: grid;
+  gap: var(--control-between);
+}
+.lab-review-status {
+  margin: 0;
+  padding-inline: var(--control-inset);
+  color: var(--text-secondary);
+}
+.lab-review-finding-list .ui-button {
+  justify-content: space-between;
+  text-align: start;
+  white-space: normal;
+}
+.lab-review-finding-list .ui-button > span {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.lab-review-finding-list strong {
+  font-weight: var(--weight-medium);
+}
+.lab-review-findings > .ui-button {
+  justify-self: start;
+}
+.lab-vector-title {
+  margin: 0;
+  padding-inline-start: var(--control-inset);
+  color: var(--text-secondary);
+  font-size: var(--text-label-size);
+}
+.lab-vector {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--control-between);
+}
+.lab-text-preview {
+  padding: var(--pad-settings);
+  background: var(--surface-block);
+  border-radius: var(--radius-inner);
+}
+/* The sample heading in the display preview: the section size and the strong weight, as headings everywhere (T2). */
+.lab-text-preview h2 {
+  font-size: var(--text-section-size);
+  font-weight: var(--weight-strong);
+  line-height: var(--text-section-leading);
+}
+.lab-text-preview[data-large] {
+  font-size: var(--text-section-size);
+}
+.lab-text-preview h2,
+.lab-text-preview p {
+  margin: 0 0 var(--control-between);
+}
+/* The display preview at the size of a real view, so the change reads (PS3). */
+.lab-display-preview {
+  display: grid;
+  gap: var(--gap-group);
+  width: min(100%, calc(var(--shell-unit) * 8));
+}
+.lab-mini-shell {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) 6fr 2fr;
+  gap: var(--control-between);
+  min-height: calc(var(--shell-unit) * 3);
+}
+.lab-mini-shell[data-wide] {
+  grid-template-columns: minmax(max-content, 1fr) 4fr 4fr;
+}
+.lab-mini-shell span {
+  padding-inline: var(--control-between);
+}
+.lab-mini-shell > span {
+  display: grid;
+  place-items: center;
+  background: var(--surface-block);
+  border-radius: var(--radius-inner);
+}
+/* Controls that set up the sample, kept apart from the pattern under test. */
+.lab-scenario {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--gap-group);
+  padding: var(--gap-group);
+  border: var(--line-width) dashed var(--line);
+  border-radius: var(--radius-inner);
+}
+.lab-scenario > .lab-caption {
+  flex-basis: 100%;
+}
+.lab-scenario > .ui-select {
+  min-width: min(100%, calc(var(--shell-unit) * 3));
+}
+.lab kbd {
+  padding: 0 var(--control-gap);
+  border: var(--line-width) solid var(--line-control);
+  border-radius: var(--radius-inner);
+  font: inherit;
+}
+@media (max-width: 680px) {
+  .lab-header {
+    padding-inline: var(--gap-group);
+  }
+}
+/* Where the pages do not fit a line scrolls sideways. */
+.lab-pages {
+  order: 1;
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.lab-header nav {
+  flex: none;
+  flex-wrap: nowrap;
+}
+.lab-header nav a {
+  flex: none;
+}
+@media print {
+  .lab:has(.lab-report-page)
+    :is(
+      .lab-header,
+      .shell-rail,
+      .shell-composite,
+      .stage-frame-head,
+      .stage-split-side,
+      .workspace-split-handle,
+      .shell-workspace:not(.shell-stage)
+    ) {
+    display: none;
+  }
+  .lab:has(.lab-report-page),
+  .lab:has(.lab-report-page)
+    :is(
+      .lab-body,
+      .lab-shell,
+      .shell-stage,
+      .stage-frame,
+      .stage-frame-body,
+      .stage-split,
+      .stage-split-main,
+      .stage-preview
+    ) {
+    position: static;
+    display: block;
+    height: auto;
+    overflow: visible;
+    padding: 0;
+    box-shadow: none;
+  }
+  .lab-report-page {
+    width: auto;
+    box-shadow: none;
+  }
+}
+
+/* Edge-to-edge working surface (LUN-12.33): the package's `reach="edge"`; what must stay in reach keeps to the safe area. */
+.shell[data-reach='edge'] .lab-workspace {
+  position: relative;
+  overflow: hidden;
+}
+.shell[data-reach='edge'] .lab-orientation-cube {
+  inset: calc(var(--workspace-safe-top) + var(--control-height) + var(--control-between)) auto auto
+    var(--workspace-safe-start);
+}
+.shell[data-reach='edge'] .lab-transform-value {
+  bottom: calc(var(--workspace-safe-bottom) + var(--control-between));
+}
+.lab-safe-area {
+  position: absolute;
+  inset: var(--workspace-safe-top) var(--workspace-safe-end) var(--workspace-safe-bottom)
+    var(--workspace-safe-start);
+  pointer-events: none;
+}
+
+/* The showcase room (owner, 2026-11-28): the package by the atomic principle, one level per page, grouped by theme. */
+.lab-showcase {
+  /* The scrolling room positions what controls hide inside them (a switch's native input), so focusing one never scrolls the window. */
+  position: relative;
+  height: 100%;
+  overflow: auto;
+  padding: var(--pad-settings);
+  box-sizing: border-box;
+}
+.lab-showcase-head,
+.lab-showcase-theme {
+  max-width: calc(var(--shell-unit) * 16);
+  margin-inline: auto;
+}
+.lab-showcase-head {
+  display: grid;
+  gap: var(--gap-group);
+  margin-block-end: var(--gap-section);
+}
+.lab-showcase-head h1 {
+  margin: 0;
+  font-size: var(--text-stage-title-size);
+  font-weight: var(--weight-strong);
+  line-height: var(--text-section-leading);
+}
+.lab-showcase-head p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+.lab-showcase-head nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--control-between);
+}
+.lab-showcase-head nav a {
+  padding: var(--control-between) var(--control-inset);
+  border-radius: var(--radius-inner);
+  background: var(--surface-block);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.lab-showcase-theme {
+  display: grid;
+  gap: var(--gap-group);
+  margin-block-end: var(--gap-section);
+  scroll-margin-top: var(--gap-section);
+}
+.lab-showcase-theme h2 {
+  margin: 0;
+  font-size: var(--text-app-title-size);
+  font-weight: var(--weight-strong);
+  line-height: var(--text-section-leading);
+}
+.lab-part {
+  display: grid;
+  gap: var(--gap-group);
+  padding: var(--gap-group) var(--control-inset);
+  border-radius: var(--radius-inner);
+  background: var(--surface-page);
+  box-shadow: var(--shadow-card);
+}
+.lab-part-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--gap-group);
+  row-gap: var(--space-1);
+}
+.lab-part-head h3 {
+  margin: 0;
+  font-size: var(--text-section-size);
+  font-weight: var(--weight-strong);
+  line-height: var(--text-section-leading);
+}
+.lab-part-head p {
+  grid-column: 1;
+  margin: 0;
+  color: var(--text-secondary);
+}
+.lab-part-link {
+  grid-column: 2;
+  grid-row: 1;
+  color: var(--text-primary);
+}
+.lab-part-built code {
+  font: inherit;
+  color: var(--text-primary);
+}
+.lab-part-specimens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-group);
+}
+.lab-part-specimen {
+  display: grid;
+  gap: var(--control-between);
+  margin: 0;
+  min-width: 0;
+}
+.lab-part-specimen[data-wide] {
+  flex-basis: 100%;
+}
+.lab-part-specimen figcaption {
+  color: var(--text-tertiary);
+  font-size: var(--text-label-size);
+}
+.lab-part-stage {
+  position: relative;
+  min-width: 0;
+  /* The part on the card itself, with room for its focus ring. */
+  padding: calc(var(--focus-width) + var(--focus-offset));
+}
+.lab-part-none {
+  margin: 0;
+  color: var(--text-tertiary);
+}
+/* A whole shell, shown in its own window: as wide as the card and as high as a small window. */
+.lab-part-stage iframe {
+  display: block;
+  width: 100%;
+  height: calc(var(--shell-unit) * 7);
+  border: 0;
+}
+
+/* The button study (owner, 2026-11-28). */
+.lab-button-study {
+  display: grid;
+  gap: var(--gap-section);
+}
+.lab-button-study h4 {
+  margin: 0 0 var(--gap-group);
+  font-size: var(--text-control-size);
+  font-weight: var(--weight-strong);
+}
+.lab-button-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap-group);
+}
+.lab-button-note {
+  margin: 0;
+  color: var(--text-secondary);
+}
+.lab-button-matrix {
+  border-collapse: collapse;
+}
+.lab-button-matrix :is(th, td) {
+  padding: var(--control-between) var(--gap-group) var(--control-between) 0;
+  text-align: start;
+  vertical-align: middle;
+}
+.lab-button-matrix th {
+  color: var(--text-secondary);
+  font-size: var(--text-label-size);
+  font-weight: var(--weight-regular);
+}
+.lab-button-icons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--gap-section);
+}
+.lab-button-icons figure {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: var(--control-between);
+  margin: 0;
+}
+.lab-button-icons figcaption {
+  color: var(--text-secondary);
+  font-size: var(--text-label-size);
+}
+.lab-lined {
+  display: inline-flex;
+}
+.lab-button-sizes {
+  display: grid;
+  gap: var(--gap-group);
+}
+.lab-button-size {
+  display: grid;
+  grid-template-columns: calc(var(--space-1) * 8) auto minmax(0, 1fr);
+  align-items: center;
+  /* One gap for every size, so that the columns of the sizes line up. */
+  gap: calc(var(--space-1) * 6);
+  font-size: var(--text-app-body-size);
+}
+.lab-button-groups,
+.lab-button-group {
+  display: flex;
+  align-items: center;
+}
+.lab-button-groups {
+  gap: var(--gap-group);
+}
+.lab-button-group {
+  gap: var(--control-between);
+}
+.lab-button-measures {
+  display: none;
+  grid-template-columns: repeat(4, max-content);
+  gap: var(--space-1) var(--gap-section);
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-label-size);
+}
+.lab-button-study[data-measures] .lab-button-measures,
+.lab-button-measures[data-always] {
+  display: grid;
+}
+.lab-button-measures[data-always] {
+  grid-template-columns: repeat(5, max-content);
+}
+/* The rows of the lines line up: the buttons of every size in one column wide enough for the largest. */
+.lab-button-lines .lab-button-size {
+  grid-template-columns: calc(var(--space-1) * 8) calc(var(--space-1) * 64) minmax(0, 1fr);
+}
+.lab-button-measures div {
+  display: flex;
+  gap: var(--control-between);
+}
+.lab-button-measures dd {
+  margin: 0;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+/* Measures: the box of every button dashed, so its height and insets can be read against the numbers. */
+.lab-button-study[data-measures] .ui-button {
+  outline: var(--line-width) dashed var(--line-control);
+  outline-offset: 0;
+}
+.lab-button-study[data-measures] .ui-button > :is(span, .ui-icon) {
+  outline: var(--line-width) dotted var(--line);
+}
+.lab-button-group {
+  gap: var(--button-between);
+}
+.lab-button-long {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--gap-group);
+  width: calc(var(--space-1) * 60);
+  min-width: calc(var(--space-1) * 20);
+  max-width: 100%;
+  padding: var(--gap-group);
+  border: var(--line-width) dashed var(--line-control);
+  overflow: hidden;
+  resize: horizontal;
+}
+.lab-button-long > div {
+  max-width: 100%;
+}
+/* The grid itself, laid over every group so that heights, insets and gaps can be read against it. */
+.lab-button-study[data-grid]
+  :is(.lab-button-groups, .lab-button-group, .lab-button-matrix td, .lab-button-long) {
+  background-image:
+    linear-gradient(to right, var(--line) var(--line-width), transparent var(--line-width)),
+    linear-gradient(to bottom, var(--line) var(--line-width), transparent var(--line-width));
+  background-size: var(--space-1) var(--space-1);
+}
+/* A line takes the ink of the button it sits on; the Peek's own colour is the ink of an inverted icon only. */
+.lab-button-study
+  .lab-lined:has([data-variant='ghost'], [data-variant='text'], [data-variant='floating']) {
+  --lab-line-ink: var(--text-primary);
+}
+.lab-button-study .lab-lined:has([data-variant='primary']) {
+  --lab-line-ink: var(--action-ink);
+}
+.lab-button-study .lab-lined:has([data-variant='danger']) {
+  --lab-line-ink: var(--signal-danger-ink);
+}
+.lab-button-study .lab-lined .shell-section-line::before,
+.lab-button-study .lab-lined .shell-section-progress {
+  background: var(--lab-line-ink, var(--control-on-ink));
+}
+/* The same recipe for several tools: one floating card, the buttons on it need no ground of their own. */
+.lab-tool-card {
+  display: flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: var(--radius-surface);
+  background: var(--surface-page);
+  box-shadow: var(--shadow-raised-hover);
+}
+/* The button bench: the Lab's control on top, the views of LUN under it. */
+.lab-bench {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+}
+/* The control is the Lab's, not LUN's: an inverted bar, and a drawer under it that is closed off by the same dark edge. It takes its
+   room from the views instead of lying over them, so that what is configured stays in sight. */
+.lab-control {
+  border-bottom: var(--focus-width) solid var(--control-on);
+  font-size: var(--text-app-body-size);
+}
+.lab-control-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap-group);
+  padding: var(--space-1) var(--pad-settings);
+  background: var(--control-on);
+  color: var(--control-on-ink);
+}
+.lab-control-bar strong {
+  font-weight: var(--weight-strong);
+}
+.lab-control-bar strong span {
+  margin-inline-end: var(--control-between);
+  padding: 0 var(--space-1);
+  border: var(--line-width) solid var(--control-on-ink);
+  border-radius: var(--radius-inner);
+  font-size: var(--text-label-size);
+}
+.lab-control-views {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+.lab-control-bar .ui-button {
+  padding-inline: var(--control-between);
+  color: var(--control-on-ink);
+}
+.lab-control-bar .ui-button.ui-icon-button {
+  padding: 0;
+}
+.lab-control-bar .ui-icon {
+  color: var(--control-on-ink);
+}
+.lab-control-views .ui-button[aria-pressed='true'],
+.lab-control-toggle .ui-button[aria-pressed='true'] {
+  background: var(--control-on-ink);
+  color: var(--control-on);
+}
+.lab-control-toggle {
+  display: flex;
+  gap: var(--space-1);
+  margin-inline-start: auto;
+}
+.lab-control-drawer {
+  display: grid;
+  gap: var(--control-gap);
+  max-height: 50vh;
+  overflow: auto;
+  padding: var(--control-between) var(--pad-settings) var(--gap-group);
+  background: var(--surface-block);
+  animation: lab-drawer var(--dur-panel) var(--ease-std);
+}
+@keyframes lab-drawer {
+  from {
+    max-height: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab-control-drawer {
+    animation: none;
+  }
+}
+.lab-control-drawer p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-label-size);
+}
+.lab-control-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--control-between) var(--pad-settings);
+}
+.lab-control-row h2 {
+  width: calc(var(--space-1) * 14);
+  margin: 0;
+  align-self: center;
+  font-size: var(--text-app-body-size);
+  font-weight: var(--weight-strong);
+}
+.lab-control-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-1);
+}
+/* Every dropdown one width, so that choosing a value does not move the ones beside it. */
+.lab-control .ui-select {
+  width: calc(var(--space-1) * 30);
+}
+.lab-control .ui-switch {
+  margin-inline-start: var(--control-between);
+}
+/* The views: one stands alone, two and three share the width, the fourth starts the next row. */
+.lab-views {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--lab-columns), minmax(0, 1fr));
+  grid-auto-rows: 100%;
+  overflow: auto;
+}
+.lab-views[data-rows] {
+  grid-auto-rows: minmax(calc(var(--space-1) * 70), 50%);
+}
+.lab-view {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+  border-inline-end: var(--line-width) solid var(--line);
+  border-bottom: var(--line-width) solid var(--line);
+}
+.lab-view[data-selected] {
+  box-shadow: inset 0 var(--focus-width) 0 var(--control-on);
+}
+.lab-view > header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--control-between) var(--gap-group) 0;
+}
+.lab-view > header h2 {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: var(--control-between);
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: var(--text-label-size);
+  font-weight: var(--weight-regular);
+  color: var(--text-secondary);
+}
+.lab-view > header h2 strong {
+  color: var(--text-primary);
+}
+.lab-view > header h2 span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* The picture in the middle of its place; one that is larger than the place starts at its beginning and scrolls. */
+.lab-button-study.lab-view-body {
+  /* A picture as the ground fills the place once. */
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: flex;
+  align-items: safe center;
+  justify-content: safe center;
+  overflow: auto;
+}
+.lab-bench-figure {
+  margin: 0;
+}
+.lab-bench-sheet .lab-bench-margin {
+  fill: var(--action);
+  opacity: 0.18;
+}
+.lab-bench-sheet text[data-off] {
+  fill: var(--signal-danger);
+  font-weight: var(--weight-strong);
+}
+.lab-bench-tick {
+  width: calc(var(--space-1) * 3);
+  flex: none;
+  margin-inline-end: var(--space-1);
+}
+.lab-bench-sheet {
+  position: relative;
+}
+/* The object stands where the sheet's margins for the dimensions begin: half of the 176 by 144 px the sheet adds to the picture. */
+.lab-bench-object {
+  position: absolute;
+  left: calc(var(--space-1) * 22);
+  top: calc(var(--space-1) * 18);
+  width: max-content;
+  transform-origin: top left;
+  font-size: var(--text-app-body-size);
+}
+/* A button with text grows with it up to the chosen maximum; beyond that it wraps or cuts. */
+.lab-bench-long {
+  width: max-content;
+  max-width: var(--button-max-width);
+}
+.lab-bench-sheet svg {
+  /* The lines of the drawing carry a halo too, to be read over a picture. */
+  filter: drop-shadow(0 0 var(--line-width) var(--surface-page))
+    drop-shadow(0 0 var(--line-width) var(--surface-page));
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.lab-bench-sheet line {
+  stroke: var(--text-secondary);
+  stroke-width: var(--line-width);
+}
+.lab-bench-sheet line.lab-bench-extension {
+  opacity: 0.5;
+  stroke-dasharray: var(--space-1) calc(var(--line-width) * 2);
+}
+.lab-bench-sheet text {
+  /* A halo behind every number, so that it reads on a dark or coloured button too. */
+  paint-order: stroke;
+  stroke: var(--surface-block);
+  stroke-width: calc(var(--line-width) * 4);
+  stroke-linejoin: round;
+  fill: var(--text-primary);
+  font-size: var(--text-label-size);
+  font-variant-numeric: tabular-nums;
+}
+/* The 4 px grid, magnified with the picture and aligned to the button's top left corner. */
+.lab-view-body[data-grid-lines] .lab-bench-sheet {
+  background-image:
+    linear-gradient(to right, var(--line) var(--line-width), transparent var(--line-width)),
+    linear-gradient(to bottom, var(--line) var(--line-width), transparent var(--line-width));
+  background-size: calc(var(--space-1) * var(--lab-bench-zoom))
+    calc(var(--space-1) * var(--lab-bench-zoom));
+  background-position: calc(var(--space-1) * 22) calc(var(--space-1) * 18);
+}
+/* The choices on the bench are the package's; the Lab gives them only a width. */
+.lab-choice {
+  width: var(--lab-choice-width);
+}
+/* A form or a long list of facts is taller than half the bench: its row is as high as it is, and the bench scrolls. */
+.lab-views:has(:is(.lab-molecule, .lab-facts, .lab-window)) {
+  grid-auto-rows: max-content;
+}
+/* Fields and facts on the bench (owner, 2026-11-30), tried here before the package. The box has the button's measures; a name above
+   it takes one label line of 16 px and 4 px to the box. */
+.lab-field {
+  --lab-label: calc(var(--label-line) + var(--label-gap));
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
+  padding-top: var(--lab-label);
+  font-size: var(--text-app-body-size);
+}
+.lab-field-label {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: var(--control-inset);
+  right: var(--control-inset);
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: var(--text-label-size);
+  font-weight: var(--weight-strong);
+  line-height: var(--label-line);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+.lab-field-label {
+  transition:
+    top var(--dur-reveal) var(--ease-std),
+    font-size var(--dur-reveal) var(--ease-std);
+}
+/* In the empty box the name stands where the value will. */
+.lab-field:not([data-up]) .lab-field-label {
+  color: var(--text-secondary);
+  top: calc(var(--lab-label) + (var(--control-height) - var(--control-line-height)) / 2);
+  font-size: var(--text-app-body-size);
+  font-weight: var(--weight-regular);
+  line-height: var(--control-line-height);
+}
+.lab-field-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--control-gap);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--control-height);
+  margin: 0;
+  padding: var(--control-pad) var(--control-inset);
+  border: none;
+  border-radius: var(--radius-inner);
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  line-height: var(--control-line-height);
+  text-align: start;
+  outline: none;
+}
+.lab-field-input {
+  flex: 1;
+  min-width: 0;
+  height: var(--control-line-height);
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: var(--control-line-height);
+  outline: none;
+}
+textarea.lab-field-input {
+  height: auto;
+  min-height: var(--control-line-height);
+  resize: none;
+  field-sizing: content;
+}
+.lab-field-box .ui-icon {
+  width: var(--control-line-height);
+  height: var(--control-line-height);
+}
+/* The surface that says "write here": white with an inner shadow. */
+.lab-field .lab-field-box {
+  background: var(--surface-page);
+  box-shadow: var(--shadow-field-inset);
+}
+/* Hover (owner, 2026-11-30): no edge (LUN-5.4: never a shadow and a border). A field to write in has the text cursor and changes
+   nothing; a select is pressed, so it answers with the tint of a floating button (LUN-11.78). */
+.lab-field > button.lab-field-box[data-hovered],
+.lab-field[data-hover] > button.lab-field-box {
+  background: var(--surface-selected);
+}
+/* Focus (S24), moved into the line lane: for pointer and keyboard, in the ink of the box, in place of a ring. While a field works,
+   the working line takes the lane. */
+.lab-field .lab-field-box::before,
+.lab-field .lab-field-box::after {
+  content: '';
+  position: absolute;
+  right: var(--space-1);
+  bottom: var(--line-air);
+  left: var(--space-1);
+  height: var(--progress-height);
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+}
+.lab-field:is(:focus-within, [data-focus]) .lab-field-box::after {
+  opacity: 1;
+}
+.lab-field[data-working='running'] .lab-field-box::before {
+  opacity: 0.25;
+}
+.lab-field[data-working='running'] .lab-field-box::after {
+  right: auto;
+  width: calc((100% - var(--space-1) * 2) * 0.4);
+  opacity: 1;
+  animation: ui-pending calc(var(--dur-panel) * 4) var(--ease-std) infinite alternate;
+}
+/* Error: the line, red, in the same lane. It takes the place of the dark focus line; a text field then shows focus by its caret, a
+   select, which has none, by the ring for the keyboard. */
+.lab-field[data-error] .lab-field-box::after {
+  background: var(--signal-danger);
+  opacity: 1;
+}
+/* A working field gives the lane to the working line, so a select keeps the ring then too. */
+.lab-field:is([data-error], [data-working]) > .lab-field-box:is([data-focus-visible]),
+.lab-field:is([data-error], [data-working])[data-focus] > button.lab-field-box {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+/* The multi-line box: no scrollbar (LUN-12.25), the scroll line in the lane at the end edge, the grip in the corner. */
+.lab-notes {
+  align-items: flex-start;
+}
+.lab-notes textarea.lab-field-input,
+.lab-options {
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.lab-notes textarea.lab-field-input::-webkit-scrollbar,
+.lab-options::-webkit-scrollbar {
+  display: none;
+}
+/* The slim scrollbar (LUN-11.76), upright, in the line lane at the end edge: a track in --line and a thumb in --line-control as long
+   as the share that shows, never shorter than 16 px or half the track. It is hit over the field's side padding, so it covers no
+   text; there the thumb grows to 4 px. */
+.lab-scroll-bar {
+  position: absolute;
+  top: var(--space-1);
+  right: 0;
+  bottom: var(--space-1);
+  width: var(--control-inset);
+  cursor: default;
+  touch-action: none;
+}
+.lab-notes .lab-scroll-bar {
+  bottom: var(--grip-size);
+}
+.lab-scroll-bar::before,
+.lab-scroll-bar > span {
+  position: absolute;
+  right: var(--line-air);
+  width: var(--progress-height);
+}
+.lab-scroll-bar::before {
+  content: '';
+  top: 0;
+  bottom: 0;
+  background: var(--line);
+}
+.lab-scroll-bar > span {
+  --thumb: max(min(calc(var(--space-1) * 4), 50%), calc(var(--share) * 100%));
+  top: calc((100% - var(--thumb)) * var(--at));
+  height: var(--thumb);
+  background: var(--line-control);
+  transition: width var(--dur-state) var(--ease-std);
+}
+.lab-scroll-bar:hover > span,
+.lab-scroll-bar[data-dragging] > span {
+  width: var(--space-1);
+}
+/* 24 px to hit; the sign sits in the corner, above the line lane. */
+.lab-grip {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  width: var(--grip-size);
+  height: var(--grip-size);
+  padding: var(--line-lane);
+  border-radius: var(--radius-inner);
+  color: var(--text-secondary);
+  cursor: ns-resize;
+  touch-action: none;
+}
+.lab-grip:focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+}
+.lab-grip svg {
+  width: calc(var(--space-1) * 2);
+  height: calc(var(--space-1) * 2);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+/* The grown select (LUN-11.7): the box and its options are one surface, over what follows. */
+.lab-field[data-open] {
+  z-index: 2;
+}
+/* Open and still empty, the name stays in the box's row, over the grown surface, and leaves the arrow free. */
+.lab-field[data-open]:not([data-up]) > .lab-field-label {
+  z-index: 3;
+}
+.lab-field:not([data-up]) > .lab-field-label:has(+ button) {
+  right: calc(var(--control-inset) + var(--control-line-height) + var(--control-gap));
+}
+.lab-grown {
+  position: absolute;
+  z-index: 2;
+  top: var(--lab-label);
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-inner);
+  background: var(--surface-page);
+  box-shadow: var(--shadow-raised-hover);
+  outline: none;
+}
+.lab-field .lab-grown > .lab-field-box {
+  background: transparent;
+  box-shadow: none;
+}
+.lab-field .lab-grown > .lab-field-box::before,
+.lab-field .lab-grown > .lab-field-box::after {
+  content: none;
+}
+.lab-grown-list {
+  position: relative;
+}
+/* Growing up, the box stays where the field is and the list stands on it; the options keep their order. */
+.lab-grown[data-up] {
+  flex-direction: column-reverse;
+}
+.lab-grown[data-up] .lab-options {
+  padding: var(--space-1) var(--space-1) 0;
+}
+.lab-options {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(var(--control-height) * var(--lab-rows, 5) + var(--space-1));
+  padding: 0 var(--space-1) var(--space-1);
+  outline: none;
+}
+.lab-option {
+  display: flex;
+  box-sizing: border-box;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--control-gap);
+  min-height: var(--control-height);
+  padding: var(--control-pad) calc(var(--control-inset) - var(--space-1));
+  border-radius: var(--radius-inner);
+  line-height: var(--control-line-height);
+  cursor: pointer;
+  outline: none;
+}
+.lab-option:is([data-hovered], [data-focused]) {
+  background: var(--surface-selected);
+}
+.lab-option[data-selected]:not([data-several]) {
+  background: var(--control-on);
+  color: var(--control-on-ink);
+}
+.lab-option[data-focus-visible] {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: calc(var(--focus-offset) * -1);
+}
+/* A long name wraps in whole lines; the sign keeps its size. */
+.lab-option > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.lab-option .ui-icon {
+  flex: none;
+  width: var(--control-line-height);
+  height: var(--control-line-height);
+}
+.lab-option[data-selected] .ui-icon {
+  color: var(--control-on-ink);
+}
+/* Several: the checkbox's sign (LUN-17.29) at the end of each row; the row itself stays as it is. */
+.lab-option-box {
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--control-line-height);
+  height: var(--control-line-height);
+  border: var(--line-width) solid var(--line-control);
+  border-radius: var(--radius-inner);
+}
+.lab-option[data-selected] .lab-option-box {
+  border-color: var(--control-on);
+  background: var(--control-on);
+}
+.lab-option .lab-option-box .ui-icon {
+  width: calc(var(--control-line-height) - var(--space-1));
+  height: calc(var(--control-line-height) - var(--space-1));
+}
+.lab-field-measure {
+  position: absolute;
+  visibility: hidden;
+}
+.lab-field-value {
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.lab-choice[data-room] {
+  min-height: calc(var(--control-height) * 7);
+}
+/* The window the Lab draws around a part, ten rows high: its edge is what an open list has to stay inside. */
+.lab-window {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  box-sizing: content-box;
+  height: calc(var(--control-height) * 10);
+  padding: 0 var(--gap-group) calc(var(--space-1) * 2);
+  overflow: hidden;
+  border: var(--line-width) dashed var(--line-control);
+  border-radius: var(--radius-surface);
+}
+.lab-window[data-edge='little'] {
+  padding-bottom: calc(var(--control-height) * 3 + var(--space-1) * 4);
+}
+.lab-window-name {
+  position: absolute;
+  top: var(--space-1);
+  left: var(--space-1);
+  color: var(--text-secondary);
+  font-size: var(--text-label-size);
+}
+/* Facts: only read. Their text stands on the text edge of a field. */
+.lab-facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+  width: 100%;
+  font-size: var(--text-app-body-size);
+  line-height: var(--control-line-height);
+}
+/* A group's title is a heading (LUN-17.12): a step above the names. */
+.lab-facts-title {
+  margin: 0;
+  padding: 0 var(--control-inset) var(--label-gap);
+  font-size: var(--text-section-size);
+  font-weight: var(--weight-strong);
+  line-height: var(--control-line-height);
+}
+.lab-fact-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--control-between);
+  margin: 0;
+}
+/* With the name above, a name has to stand nearer to its own value than to the one before it: facts a block distance apart, the
+   same under the title, and groups twice as far (owner, 2026-12-01). */
+.lab-facts[data-fact='above'] .lab-fact-list {
+  gap: var(--gap-group);
+}
+.lab-facts[data-fact='above'] .lab-facts-title {
+  padding-bottom: var(--gap-group);
+}
+.lab-facts[data-fact='above']:has(.lab-facts-title) {
+  gap: calc(var(--gap-group) * 2);
+}
+.lab-fact dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+/* A: built as a field without its surface: the name line, 4 px, and the value in a place as high as a control, so that it stands
+   on the line of a field's value beside it. */
+.lab-facts[data-fact='above'] .lab-fact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--label-gap);
+  padding-inline: var(--control-inset);
+}
+.lab-fact dt {
+  font-weight: var(--weight-strong);
+}
+.lab-facts[data-fact='above'] dt {
+  font-size: var(--text-label-size);
+  line-height: var(--label-line);
+}
+.lab-facts[data-fact='above'] dd {
+  box-sizing: border-box;
+  min-height: var(--control-height);
+  padding-block: var(--control-pad);
+}
+/* The three layouts with one line share one grid: rows with a control's measures that touch, and one column for the names in all
+   groups, as wide as the longest name; the values keep two fifths. Only the grey differs, one surface per group. */
+.lab-facts:not([data-fact='above']) {
+  display: grid;
+  grid-template-columns: minmax(min-content, max-content) minmax(40%, 1fr);
+}
+.lab-facts:not([data-fact='above']) :is(.lab-facts-group, .lab-fact-list, .lab-fact) {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  column-gap: var(--control-gap);
+}
+.lab-facts:not([data-fact='above']) .lab-fact-list {
+  row-gap: 0;
+}
+.lab-facts:not([data-fact='above']) .lab-facts-title {
+  grid-column: 1 / -1;
+}
+.lab-facts:not([data-fact='above']) :is(dt, dd) {
+  padding: var(--control-pad) var(--control-inset);
+}
+.lab-facts:not([data-fact='above'])[data-place='end'] dd {
+  text-align: end;
+}
+.lab-facts[data-fact='both'] .lab-fact-list {
+  border-radius: var(--radius-inner);
+  background: var(--surface-block);
+}
+.lab-facts[data-fact='name'] dt {
+  background: var(--surface-block);
+}
+.lab-facts[data-fact='name'] .lab-fact:first-child dt {
+  border-start-start-radius: var(--radius-inner);
+  border-start-end-radius: var(--radius-inner);
+}
+.lab-facts[data-fact='name'] .lab-fact:last-child dt {
+  border-end-start-radius: var(--radius-inner);
+  border-end-end-radius: var(--radius-inner);
+}
+.lab-molecule[data-ground='card'] {
+  box-sizing: content-box;
+  padding: var(--gap-group);
+  border-radius: var(--radius-surface);
+  background: var(--surface-page);
+  box-shadow: var(--shadow-card);
+}
+/* The hint: a small line under the box, 4 px below it, on the text edge. It wraps in whole lines. */
+.lab-field-hint {
+  display: block;
+  padding: var(--label-gap) var(--control-inset) 0;
+  color: var(--text-secondary);
+  font-size: var(--text-label-size);
+  line-height: var(--label-line);
+}
+/* Fields of one block stand the button distance apart: unlike choice rows they must not touch. */
+/* One distance between the blocks of a form (owner, 2026-12-01): fields, facts and choices alike, as the package's Stack. */
+.lab-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab-field-label,
+  .lab-scroll-bar > span {
+    transition: none;
+  }
+  .lab-field[data-working='running'] .lab-field-box::after {
+    animation: none;
+  }
+}
+/* The px system as a table: every number is read from an element drawn at that size. */
+.lab-system {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--space-1) * 240);
+  margin: 0 auto;
+  padding: var(--gap-section) var(--gap-group);
+}
+.lab-system table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.lab-system :is(th, td) {
+  padding: var(--space-1) calc(var(--space-1) * 2);
+  line-height: calc(var(--space-1) * 5);
+  text-align: start;
+  vertical-align: top;
+}
+.lab-system tbody tr:nth-child(odd) {
+  background: var(--surface-block);
+}
+.lab-system :is(td, th):is([data-number]) {
+  text-align: end;
+}
+.lab-system code {
+  color: var(--text-secondary);
+  font-size: var(--text-label-size);
+}
+.lab-system-probe {
+  position: absolute;
+  visibility: hidden;
+}
+.lab-system-probe > i {
+  display: block;
+}
+
+/* The hierarchy of weights (LUN-3.12): every role as the package draws it. */
+.lab-hierarchy {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--space-1) * 300);
+  height: 100%;
+  margin: 0 auto;
+  overflow: auto;
+  padding: var(--gap-section) var(--gap-group);
+}
+.lab-hierarchy > :is(h2, p) {
+  margin: 0 0 var(--gap-group);
+}
+.lab-hierarchy table {
+  width: 100%;
+  margin-bottom: var(--gap-section);
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.lab-hierarchy caption {
+  padding: var(--gap-group) 0;
+  font-weight: var(--weight-strong);
+  text-align: start;
+}
+.lab-hierarchy :is(th, td) {
+  padding: var(--gap-group);
+  border-bottom: var(--line-width) solid var(--line);
+  font-weight: var(--weight-regular);
+  text-align: start;
+  vertical-align: middle;
+}
+.lab-hierarchy :is(th[scope='row'], thead th:first-child) {
+  width: calc(var(--space-1) * 55);
+  font-size: var(--text-label-size);
+}
+.lab-hierarchy thead th {
+  font-size: var(--text-label-size);
+}
+.lab-hierarchy td :is(p, h1) {
+  margin: 0;
+}
+.lab-hierarchy-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap-section);
+}
+.lab-hierarchy-path {
+  display: flex;
+  gap: var(--label-gap);
+}
+.lab-hierarchy .ui-dt-head {
+  position: static;
+  display: flex;
+  gap: var(--gap-section);
+}
+.lab-hierarchy .ui-dt-head > span {
+  padding-block: var(--control-pad);
+}
+.lab-hierarchy .ui-timeline-name {
+  padding-block: var(--control-pad);
+}
+.lab-hierarchy .ui-graph-frame,
+.lab-hierarchy .ui-graph-frame span {
+  position: static;
+}
+.lab-hierarchy .ui-graph-frame {
+  display: flex;
+  gap: var(--gap-section);
+  padding: var(--gap-group);
+}
+.lab-hierarchy .stage-table-row {
+  display: flex;
+}
+
+/* The segmented control's bench: the room a view gives it. */
+.lab-segment-room {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: var(--lab-choice-width);
+}
+.lab-segment-room > [data-force] {
+  display: contents;
+}
+.lab-segment-room[data-ground='work'] {
+  box-sizing: border-box;
+  align-items: center;
+  padding: calc(var(--gap-group) * 3) var(--space-1);
+  border-radius: var(--radius-surface);
+  background: var(--surface-selected);
+}
+.lab-segment-panel {
+  margin: var(--gap-group) 0 0;
+  padding-inline: var(--control-inset);
+}
+
+/* The search field's bench (step 3): a field in a bar, and what it sent and what went on to the layer around it. */
+.lab-search-bar {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  gap: var(--control-between);
+}
+.lab-search-bar > .lab-search {
+  flex: 1;
+  min-width: 0;
+}
+.lab-search-log {
+  margin: var(--gap-group) 0 0;
+  padding-inline: var(--control-inset);
+  font-size: var(--text-label-size);
+}
+
+/* The signs' bench: the samples of the last six atoms. */
+.lab-signs {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: calc(var(--control-height) * 8);
+  font-size: var(--text-app-body-size);
+}
+.lab-signs-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.lab-signs-line {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--control-gap);
+  min-height: var(--control-height);
+  line-height: var(--control-line-height);
+}
+.lab-signs-entry {
+  display: flex;
+  gap: var(--control-gap);
+  min-height: var(--control-height);
+  line-height: var(--control-height);
+}
+.lab-signs-section .ui-heading {
+  margin-bottom: var(--gap-group);
+}
+.lab-signs-measure {
+  margin: var(--gap-group) 0 0;
+  font-size: var(--text-label-size);
+}
+.lab-signs-split {
+  display: grid;
+  width: 100%;
+  height: calc(var(--control-height) * 4);
+}
+.lab-signs-split > p {
+  margin: 0;
+  padding: var(--control-pad) var(--control-inset);
+}
+.lab-signs-split .ui-splitter {
+  width: var(--splitter-size);
+  background: var(--surface-selected);
+}
+
+/* The DataTable's bench: the package's table on the Lab's page. */
+.lab-table-bench {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+}
+.lab-table {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-section);
+  padding: var(--pad-settings);
+  overflow: auto;
+}
+/* The demo's own box scrolls sideways; here it takes the height its rows need. */
+.lab-table > div {
+  flex: none;
+}
+
+/* The Anchor's bench: the foot of a Workspace. */
+.lab-anchor-bench {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+}
+.lab-anchor-stage {
+  --workspace-inset: var(--shell-edge);
+  --anchor-closed-display: flex;
+  height: auto;
+  background: var(--surface-block);
+}
+
+/* Messages and overlays on the bench: at every size. */
+.lab-ov-bench {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+}
+.lab-ov-stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+  overflow: auto;
+  padding: var(--space-4);
+}
+.lab-ov-stage > section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.lab-ov-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+.lab-ov-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--space-1) * 3);
+  min-width: 0;
+}
+.lab-ov-cell[data-part='alert'] .ui-alert {
+  align-self: stretch;
+}
+.lab-ov-caption {
+  font-size: var(--text-label-size);
+  color: var(--text-secondary);
+}
+.lab-ov-live {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-1) * 3);
+}
+
+/* Stepper, WorkspacePath and EmptyState on the bench: at every size. */
+.lab-st-specimen {
+  align-self: stretch;
+}
+.lab-ov-cell[data-part='empty'] .lab-st-specimen {
+  background: var(--surface-block);
+}
+
+/* The shell on the bench: a whole window. */
+.lab-frame-stage {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.lab-frame-stage iframe {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: var(--surface-page);
+}
+
+/* The Player with its transport inside the picture (PI1 to PI6): the bench frames the picture and gives it a scene to judge the bar on. */
+.lab-pi {
+  width: min(100%, calc(var(--space-7) * 16));
+  height: calc(var(--space-7) * 9);
+  display: flex;
+  flex-direction: column;
+}
+.lab-pi > .ui-player {
+  flex: 1;
+  min-height: 0;
+}
+/* A scene to judge the bar on: light and dark areas, as a video has. */
+.lab-pi-scene {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    var(--surface-block) 0 38%,
+    var(--control-on) 38% 62%,
+    var(--surface-selected) 62% 100%
+  );
+}

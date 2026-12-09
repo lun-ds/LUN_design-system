@@ -1,0 +1,309 @@
+/* The review layer (LUN-12.48 to 12.50): the pin, a finding's line, and the comments as a conversation in the Inspector. */
+/* Review marks (LUN-12.48): the pin, and a finding's warning line as the Timeline draws it on a clip (VW7). */
+.ui-review-pin {
+  position: absolute;
+  display: flex;
+  align-items: start;
+  gap: var(--control-gap);
+}
+.ui-finding-mark {
+  flex: none;
+  width: var(--progress-height);
+  height: var(--control-height);
+  border-radius: var(--progress-height);
+  background: var(--signal-warning);
+}
+
+/* Comments as a conversation. Everyone else's on the left with the tail left, yours on the right in light grey with the
+   tail right, each a card with the card shadow. Pressing a comment unfolds it: inverted while open (LUN-12.12), its replies joined
+   by the still line of a flow (LUN-11.64), a field to answer. The page's comments come first, then one group per part, apart by a
+   short line with the part's name; the list snaps to its groups. */
+.ui-comment-list {
+  display: grid;
+  gap: var(--gap-group);
+}
+.shell-inspector-body:has(.ui-comment-groups) {
+  scroll-snap-type: y proximity;
+}
+.ui-comment-head {
+  position: sticky;
+  top: calc(-1 * (var(--focus-width) + var(--focus-offset)));
+  z-index: 1;
+  display: grid;
+  padding-block: calc(var(--focus-width) + var(--focus-offset)) var(--control-between);
+  margin-block-start: calc(-1 * (var(--focus-width) + var(--focus-offset)));
+  background: var(--surface-page);
+}
+.ui-fold[data-open] > .ui-comment-filter {
+  padding-block-start: var(--gap-group);
+}
+.ui-comment-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--control-between);
+}
+.ui-comment-bar p {
+  flex: 1;
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  font-size: var(--text-label-size);
+}
+.ui-comment-bar,
+.shell-inspector-body .ui-comment-bar {
+  padding-inline-start: var(--control-inset);
+}
+.ui-comment-bar .ui-icon-button,
+.shell-inspector-body .ui-comment-bar .ui-icon-button {
+  margin-inline-start: 0;
+}
+/* What unfolds in place (the filter, a thread's replies) grows and folds in the reveal time; at once under reduced motion. */
+.ui-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-reveal) var(--ease-std);
+}
+.ui-fold[data-open] {
+  grid-template-rows: 1fr;
+}
+.ui-fold > * {
+  min-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0s var(--dur-reveal);
+}
+.ui-fold[data-open] > * {
+  visibility: visible;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-fold,
+  .ui-fold > * {
+    transition: none;
+  }
+}
+.ui-comment-filter {
+  display: grid;
+  gap: var(--gap-group);
+}
+.ui-comment-filter-group {
+  display: grid;
+  gap: var(--control-between);
+}
+.ui-comment-filter-group > p {
+  margin: 0;
+  padding-inline: var(--control-inset);
+  color: var(--text-secondary);
+  font-size: var(--text-label-size);
+}
+.ui-comment-groups {
+  display: grid;
+  gap: var(--gap-section);
+}
+.ui-comment-group {
+  display: grid;
+  gap: var(--gap-group);
+  scroll-snap-align: start;
+}
+/* A group's divider: the part's name and kind on the text edge, then the line to its comment button. */
+.ui-comment-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--control-between);
+  min-height: var(--control-height);
+  padding-inline-start: var(--control-inset);
+  font-size: var(--text-label-size);
+}
+.ui-comment-divider span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: var(--weight-medium);
+}
+.ui-comment-divider small {
+  flex: none;
+  color: var(--text-secondary);
+  font-size: inherit;
+}
+.ui-comment-divider::after {
+  content: '';
+  flex: 1;
+  min-width: var(--gap-group);
+  border-top: var(--line-width) solid var(--line);
+}
+.ui-comment-divider .ui-icon-button {
+  order: 1;
+}
+.ui-comment-divider .ui-icon-button,
+.shell-inspector-body .ui-comment-divider .ui-icon-button {
+  margin-inline-start: 0;
+}
+.ui-threads {
+  display: grid;
+  gap: var(--gap-group);
+}
+.ui-thread {
+  display: grid;
+  gap: var(--gap-group);
+}
+/* A comment: a block in the card (--radius-inner, LUN-5.2) with the card shadow of equal tiles (LUN-5.4). Everyone else's stand on
+   the left in the page colour, yours on the right in the selected grey; the tail points to the side it stands on. */
+.ui-bubble {
+  position: relative;
+  display: grid;
+  gap: var(--space-1);
+  width: 85%;
+  padding: var(--control-gap) var(--control-inset);
+  border-radius: var(--radius-inner);
+  background: var(--surface-page);
+  box-shadow: var(--shadow-card);
+  color: var(--text-primary);
+}
+.ui-bubble[data-side='mine'] {
+  justify-self: end;
+  background: var(--surface-selected);
+}
+.ui-bubble::after {
+  content: '';
+  position: absolute;
+  top: var(--control-gap);
+  width: var(--control-between);
+  height: var(--control-gap);
+  background: inherit;
+}
+.ui-bubble[data-side='theirs']::after {
+  right: 100%;
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+}
+.ui-bubble[data-side='mine']::after {
+  left: 100%;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.ui-bubble-head {
+  display: flex;
+  align-items: center;
+  gap: var(--control-between);
+  height: calc(var(--text-label-size) * 1.4);
+  font-size: var(--text-label-size);
+}
+.ui-bubble-head strong {
+  font-weight: var(--weight-medium);
+}
+.ui-bubble-head small {
+  color: var(--text-secondary);
+  font-size: inherit;
+}
+/* The check at the comment's top corner; it keeps its target but adds no height to the line. */
+.ui-bubble-head .ui-icon-button,
+.shell-inspector-body .ui-bubble-head .ui-icon-button {
+  margin-block: calc((var(--text-label-size) * 1.4 - var(--control-height)) / 2);
+  margin-inline: auto calc(var(--control-between) - var(--control-inset));
+}
+.ui-bubble-head .ui-icon-button:has(+ .ui-icon-button),
+.shell-inspector-body .ui-bubble-head .ui-icon-button:has(+ .ui-icon-button) {
+  margin-inline-end: 0;
+}
+.ui-bubble-head .ui-icon-button + .ui-icon-button,
+.shell-inspector-body .ui-bubble-head .ui-icon-button + .ui-icon-button {
+  margin-inline-start: 0;
+}
+.ui-bubble p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.ui-bubble .ui-bubble-text,
+.shell-inspector-body .ui-bubble .ui-bubble-text {
+  justify-content: start;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font-weight: var(--weight-regular);
+  text-align: start;
+  white-space: pre-wrap;
+}
+/* Folded, a comment keeps two lines and says how many replies wait under it. */
+.ui-thread:not([data-open]) .ui-bubble-text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.ui-bubble-count {
+  color: var(--text-secondary);
+  font-size: var(--text-label-size);
+}
+/* Resolved: flat on the block surface, the secondary ink, one line (LUN-5.3: value, not lines). */
+.ui-thread[data-resolved] > .ui-bubble {
+  background: var(--surface-block);
+  box-shadow: none;
+  color: var(--text-secondary);
+}
+.ui-thread[data-resolved] > .ui-bubble::after {
+  display: none;
+}
+.ui-thread[data-resolved]:not([data-open]) .ui-bubble-text {
+  -webkit-line-clamp: 1;
+}
+.ui-thread-more {
+  display: grid;
+  gap: var(--gap-group);
+  padding-inline-start: var(--gap-section);
+}
+/* Replies stand indented under their comment, joined to it by one still line in the width of a graph edge, as the steps of a flow
+   (LUN-11.64): down from the comment, across to each reply. */
+.ui-thread-replies {
+  display: grid;
+  gap: var(--gap-group);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ui-thread-replies > li {
+  position: relative;
+  display: grid;
+}
+.ui-thread-replies > li::before {
+  content: '';
+  position: absolute;
+  top: calc(-1 * var(--gap-group));
+  bottom: 0;
+  left: calc(var(--gap-section) / -2);
+  border-left: var(--graph-edge-width) solid var(--line);
+}
+.ui-thread-replies > li:last-child::before {
+  bottom: auto;
+  height: calc(var(--gap-group) + var(--control-gap) + var(--text-label-size) * 0.7);
+}
+.ui-thread-replies > li::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--control-gap) + var(--text-label-size) * 0.7);
+  left: calc(var(--gap-section) / -2);
+  width: calc(var(--gap-section) / 2);
+  border-top: var(--graph-edge-width) solid var(--line);
+}
+.ui-thread-replies > li[data-side='mine']::after {
+  /* Across to where a reply of yours starts, 85 % wide on the right. */
+  right: 85%;
+  width: auto;
+}
+.ui-composer {
+  display: flex;
+  align-items: end;
+  gap: var(--control-between);
+}
+.ui-composer > :is(.ui-field, .ui-select) {
+  flex: 1;
+  min-width: 0;
+}
+.ui-composer .ui-icon-button,
+.shell-inspector-body .ui-composer .ui-icon-button {
+  margin-inline-start: 0;
+}

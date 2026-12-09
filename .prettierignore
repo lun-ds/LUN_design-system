@@ -1,0 +1,12 @@
+# Generated, frozen or not code of this repository's tooling.
+node_modules/
+dist/
+release/
+**/tokens.css
+packages/tokens/tests/baseline/
+packages/ui/src/assets/
+gallery/baseline/
+playwright-report/
+test-results/
+package-lock.json
+packages/web/src/icons.generated.ts

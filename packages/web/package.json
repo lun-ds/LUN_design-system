@@ -1,0 +1,59 @@
+{
+  "name": "@lun-ds/web",
+  "version": "0.10.0",
+  "description": "LUN for websites, alpha: CSS and a markup contract for header, footer, project card, breadcrumb, pagination and button, with a React binding.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lun-ds/LUN_design-system.git",
+    "directory": "packages/web"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "contract",
+    "README.md",
+    "NOTICE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./web.css": "./dist/web.css",
+    "./web.js": "./dist/web.js",
+    "./contract/compare": "./contract/compare.mjs",
+    "./contract/*.html": "./contract/*.html",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "peerDependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "dependencies": {
+    "@lun-ds/tokens": "0.10.0"
+  },
+  "scripts": {
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc --emitDeclarationOnly && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "prepack": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "typescript": "6.0.3",
+    "vite": "8.3.4",
+    "@vitejs/plugin-react": "6.1.2"
+  },
+  "author": "Fabian Schmidt",
+  "homepage": "https://github.com/lun-ds/LUN_design-system#readme"
+}

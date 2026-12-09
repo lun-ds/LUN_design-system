@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LUN · 09 Motion</title>
+<link rel="stylesheet" href="./tokens.css"><link rel="stylesheet" href="./identity.css"><link rel="stylesheet" href="./deck.css">
+<style>.run{height:24px;background:#EFF2F8;border-radius:3px;position:relative}.run i{position:absolute;left:0;top:0;width:24px;height:24px;border-radius:3px;background:#0A0D13}.go .run i{left:calc(100% - 24px)}.dem{display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:center;font-size:28px}
+.cam{position:absolute;inset:0;display:grid;grid-template-columns:76fr 44fr;grid-template-rows:62fr 22fr 66fr;transform-origin:0 0;transition:transform 300ms cubic-bezier(.2,0,0,1)}.camgo .cam{transform:translate(-2%,-4%) scale(1.8)}
+@media (prefers-reduced-motion:reduce){.run i,.cam{transition:none!important}}</style>
+</head><body>
+<main class="deck">
+<section class="op" data-label="Opener" data-screen-label="01 Opener"><h1>Motion</h1><p>Motion explains input, state or a change of layer.</p><nav data-ch="09"></nav></section>
+<section data-label="Timing" data-screen-label="02 Timing" id="timing">
+<div class="hd"><span>LUN</span><span class="hn"><i>09</i><b>Motion</b></span></div>
+<div class="cols2" style="flex:1">
+<div style="display:flex;flex-direction:column;gap:40px">
+<h2>One curve, three durations.</h2>
+<p class="lede">Everything moves the same way: it starts quickly and settles softly, like something put down gently. No overshoot, no bounce. Only the duration changes, depending on how much moves on screen.</p>
+<p class="mono mute" style="font-size:22px">cubic-bezier(.2, 0, 0, 1)</p>
+<button type="button" onclick="document.getElementById('timing').classList.toggle('go')" style="margin-top:auto;align-self:flex-start;border:0;border-radius:3px;background:#0A0D13;color:#FFFFFF;font:500 28px 'DINish',system-ui,sans-serif;padding:22px 32px;cursor:pointer">play</button>
+</div>
+<div style="display:flex;flex-direction:column;justify-content:center;gap:64px">
+<div class="dem"><span><b style="font-weight:500">120 ms</b><br><span class="lbl" style="line-height:1.35;display:block">state<br>a toggle switches</span></span><div class="run"><i style="transition:left 120ms cubic-bezier(.2,0,0,1)"></i></div></div>
+<div class="dem"><span><b style="font-weight:500">220 ms</b><br><span class="lbl" style="line-height:1.35;display:block">reveal<br>a section opens</span></span><div class="run"><i style="transition:left 220ms cubic-bezier(.2,0,0,1)"></i></div></div>
+<div class="dem"><span><b style="font-weight:500">300 ms</b><br><span class="lbl" style="line-height:1.35;display:block">layer<br>a panel or the camera moves</span></span><div class="run"><i style="transition:left 300ms cubic-bezier(.2,0,0,1)"></i></div></div>
+</div>
+</div>
+</section>
+<section data-label="Camera" data-screen-label="03 Camera" id="camera">
+<div class="hd"><span>LUN</span><span class="hn"><i>09</i><b>Motion</b></span></div>
+<div class="cols2" style="flex:1">
+<div style="display:flex;flex-direction:column;gap:40px">
+<h2>The camera explains the layer.</h2>
+<p class="lede">Choosing a room is a 300 ms move into the same 2D plan. Nothing is replaced, so the context stays readable. Drag, wheel and pinch move the camera directly, without easing.</p>
+<button type="button" onclick="document.getElementById('camera').classList.toggle('camgo')" style="margin-top:auto;align-self:flex-start;border:0;border-radius:3px;background:#0A0D13;color:#FFFFFF;font:500 28px 'DINish',system-ui,sans-serif;padding:22px 32px;cursor:pointer">enter living room</button>
+</div>
+<div style="position:relative;border-radius:8px;overflow:hidden;background:#EFF2F8">
+<div class="cam" style="display:block"><svg viewBox="0 0 600 500" style="width:100%;height:100%;display:block;background:#FFFFFF" role="img" aria-label="Example floor plan: living room, bedroom, workshop, terrace"><g fill="none" stroke="#999FA9" stroke-width="1.1" stroke-linejoin="round"><rect x="48" y="46" width="153" height="62" rx="3"></rect><path d="M57 47v49h135V47M124 47v49M48 61h9m135 0h9"></path><rect x="67" y="126" width="105" height="42" rx="3"></rect><path d="M76 138h87"></path><rect x="51" y="187" width="53" height="47" rx="3"></rect><path d="M57 196h41v31H57z"></path><circle cx="223" cy="64" r="12"></circle><path d="M217 64h12m-6-6v12"></path><path d="M268 34h57v105h-57zM268 86h57M279 44h35v28h-35z"></path><circle cx="286" cy="104" r="6"></circle><circle cx="308" cy="122" r="6"></circle><rect x="206" y="145" width="42" height="66" rx="3"></rect><path d="M200 159h-16v22h16m54-22h16v22h-16"></path><rect x="405" y="42" width="120" height="143" rx="3"></rect><path d="M405 92h120M410 101h110v73H410z"></path><rect x="414" y="51" width="44" height="29" rx="3"></rect><rect x="472" y="51" width="44" height="29" rx="3"></rect><path d="M377 44h19v28h-19zM534 44h19v28h-19zM553 103h15v119h-15zM553 143h15m-15 40h15"></path><path d="M42 313h204v46H42zM53 323h72v25H53zM139 323h22v25h-22zM169 323h49m-49 8h49m-49 8h34"></path><rect x="117" y="374" width="36" height="30" rx="3"></rect><path d="M122 380h26m-23 24v7m20-7v7M41 411h45v53H41zM48 419h31m-31 12h31m-31 12h31"></path><path d="M354 300h208m-208 31h208m-208 31h208m-208 31h208m-208 31h208m-49 31h49" stroke="#D3D8DF"></path><rect x="426" y="331" width="67" height="58" rx="3" fill="#FFFFFF"></rect><path d="M437 323v-18h44v18m-44 74v18h44v-18"></path><path d="M547 434h20v31h-20zM550 457l13-16m-9 17 8-6m-8-5 5 7"></path></g><g fill="none" stroke="#1C1F26" stroke-width="2.4" stroke-linejoin="miter"><path d="M20 98V20h78m114 0h190m118 0h60v260M20 204v204m0 45v27h320M340 20v185m0 58v70m0 62v85M20 280h225m59 0h109m76 0h91"></path></g><g fill="none" stroke="#1C1F26" stroke-width="1"><path d="M98 17h114v6H98zM155 17v6M402 17h118v6H402zM461 17v6M17 98v106h6V98zM17 151h6M17 408v45h6v-45zM20 433l-16-18M413 277h76v6h-76zM451 277v6"></path><path d="M340 205h-58m58 58a58 58 0 0 1-58-58M245 280v59m59-59a59 59 0 0 1-59 59M340 333h62m-62 62a62 62 0 0 0 62-62" stroke="#999FA9"></path><path d="M340 480h240V280" stroke="#999FA9"></path></g><g font-family="DINish, system-ui, sans-serif" font-size="15" fill="#1C1F26"><text x="136" y="240">living room</text><text x="136" y="260" font-size="13" fill="#656C78">21°</text><text x="403" y="223">bedroom</text><text x="403" y="243" font-size="13" fill="#656C78">18°</text><text x="184" y="427">workshop</text><text x="184" y="447" font-size="13" fill="#656C78">window open</text><text x="369" y="445">terrace</text><text x="369" y="465" font-size="13" fill="#656C78">12°</text></g></svg></div>
+</div>
+</div>
+</section>
+<section data-label="Limits" data-screen-label="04 Limits">
+<div class="hd"><span>LUN</span><span class="hn"><i>09</i><b>Motion</b></span></div>
+<h2>Where motion stops.</h2>
+<div class="foot" style="display:grid;grid-template-columns:repeat(2,1fr);gap:48px 24px">
+<div class="pt"><b>E-Ink and reduced motion</b><span>No animation at all. The same state arrives instantly.</span></div>
+<div class="pt"><b>No loops</b><span>Nothing moves on its own to attract attention. Loading is one exception; a quiet picture of the content is the other: slow and even, only while it is in view, with a switch to stop it, still under reduced motion. The line that joins the steps of a flow fills once when a step is done: a state change, not ambient motion.</span></div>
+<div class="pt"><b>A rest shows its time</b><span>A line on the icon fills once in 300 ms, evenly. It never runs back and never loops.</span></div>
+<div class="pt"><b>The shell's panels move once</b><span>The card grows in 300 ms and goes back in 220. What it holds fades in after the card. No slide, no overshoot.</span></div>
+<div class="pt"><b>No decorative entrances</b><span>Content does not fade or slide in when a page loads.</span></div>
+<div class="pt"><b>Gestures never select</b><span>Releasing a drag or pinch does not trigger a room or device.</span></div>
+</div>
+</section>
+</main>
+<script src="./deck.js"></script>
+</body></html>

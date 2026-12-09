@@ -1,0 +1,16 @@
+LUN design system
+Copyright 2026 Fabian Schmidt
+https://github.com/lun-ds/LUN_design-system
+
+This product includes software developed by Fabian Schmidt. A redistribution keeps this notice (Apache License 2.0,
+section 4 d).
+
+The code of this repository (packages/, tools/, gallery/, tokens/) is licensed under the Apache License, Version 2.0
+(LICENSE). The rules, the identity and the documentation are licensed under CC BY 4.0 (docs/LICENSE in the repository).
+
+The name "LUN" and the wordmark are not licensed with the code or the texts: a fork or a product built with LUN says
+that it is built with LUN, and does not call itself LUN.
+
+Third-party material, each under its own licence, which stays with it:
+- DINish (the typeface), Copyright the DINish Project Authors, SIL Open Font License 1.1: assets/fonts/dinish-OFL.txt
+- Tabler Icons, Copyright Paweł Kuna, MIT: packages/ui/src/assets/tabler/LICENSE

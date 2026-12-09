@@ -1,0 +1,127 @@
+.web-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-5);
+  font-family: var(--font-family);
+  color: var(--text-primary);
+}
+.web-page > h1,
+.web-case > h2,
+.web-block > h2 {
+  margin: 0;
+  font-weight: var(--weight-medium);
+}
+.web-case > h2,
+.web-block > h2 {
+  font-size: var(--text-label-size);
+  color: var(--text-secondary);
+}
+.web-case {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.web-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--space-6) * 8)), 1fr));
+  gap: var(--space-5);
+  align-items: start;
+}
+/* A header over a dark hero is light type: it needs a dark ground to be read. */
+.web-case[data-fixture='header.light'] .web-pair > div {
+  background: var(--n950);
+}
+
+/* The Lab's Web mode: specimens and the sample site (gallery/src/web-lab.tsx). */
+.web-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.web-block-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: flex-start;
+}
+.web-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.web-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: min(100%, calc(var(--space-6) * 12));
+  align-items: stretch;
+}
+.web-form > .lun-button {
+  align-self: flex-start;
+}
+.web-dark {
+  align-self: stretch;
+  background: var(--n950);
+}
+.web-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--space-6) * 8)), 1fr));
+  gap: var(--control-between);
+  align-self: stretch;
+}
+.web-site {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: var(--font-family);
+  color: var(--text-primary);
+}
+.web-site main {
+  display: flex;
+  flex-direction: column;
+}
+.web-site-work {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--space-6) * 8)), 1fr));
+  gap: var(--control-between);
+}
+.web-site-work > .lun-pagination {
+  grid-column: 1 / -1;
+  justify-content: center;
+}
+
+body {
+  margin: 0;
+}
+
+.web-frames {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--space-9) * 3)), 1fr));
+  gap: var(--gap-section);
+  align-items: start;
+}
+.web-frame {
+  display: flex;
+  flex-direction: column;
+  gap: var(--control-between);
+  margin: 0;
+}
+.web-frame > iframe {
+  box-sizing: border-box;
+  width: 100%;
+  height: calc(var(--space-9) * 5);
+  border: 0;
+  border-radius: var(--radius-surface);
+  background: var(--surface-page);
+  box-shadow: var(--shadow-card);
+}
+.web-frame > figcaption {
+  font-size: var(--text-label-size);
+  line-height: var(--text-control-leading);
+}
+.web-block-body > .lun-video {
+  align-self: stretch;
+  max-width: calc(var(--space-9) * 6);
+}
