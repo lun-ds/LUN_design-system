@@ -4,6 +4,8 @@ Every package of LUN (`@lun-ds/*`) has one version. A 0.x version may break on a
 
 ## Unreleased
 
+- **Identity:** the shell deck (12) shows photographs of the current shell, Rail, Inspector, Stage, Dialog and Toast in place of hand-drawn examples; the desktop profile (17) shows the four sizes and the shell; the web profile (18) shows the sample site, the menu layer, the showreel, fields, cards, article and video.
+
 ## 0.10.0 (2026-12-09)
 
 The first public version. The web's open decisions are dated (WB7 to WB9, WB13, WB15): a web field's name now floats in the empty box as on the desktop, without a script; the showreel's cap and its pause button can be switched off (`cap`, no `pauseLabel`). **Breaking against 0.9:** `@lun-ds/design` and `@lun-ds/smarthome` are gone (four packages remain); `@lun-ds/web` is rewritten on CSS and a markup contract and needs `@lun-ds/tokens/density.css`; the packages come from npm, no longer from GitHub Packages.

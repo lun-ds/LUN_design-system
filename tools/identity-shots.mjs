@@ -34,7 +34,14 @@ export const SHOTS = [
   component('anchor-bar', 'anchor-bar'),
   component('person-row', 'person-row'),
   component('tabs', 'tabs'),
-  component('dialog', 'dialog-host', 'm', 'open-dialog'),
+  {
+    name: 'dialog',
+    url: '/?page=dialog-host&size=m&view=open-dialog',
+    selector: 'body',
+    width: 1280,
+    height: 720,
+    viewport: true,
+  },
   component('stepper', 'stepper'),
   component('workspace-path', 'workspace-path'),
   component('data-table', 'data-table', 'm', 'all', true),
@@ -55,6 +62,20 @@ export const SHOTS = [
   component('stage-sections', 'stage-sections', 'l', 'all', true),
   component('player', 'player', 'm', 'all', true),
   component('timeline', 'timeline', 'm', 'all', true),
+  component('button-xs', 'button', 'xs'),
+  component('button-s', 'button', 's'),
+  component('button-l', 'button', 'l'),
+  component('stage-frame', 'stage-frame', 'l', 'all', true),
+  { name: 'web-reel', url: '/web.html?page=site', selector: '.lun-reel', width: 1440 },
+  {
+    name: 'web-menu',
+    url: '/web.html?page=site',
+    selector: 'body',
+    width: 1440,
+    height: 900,
+    viewport: true,
+    click: 'open menu',
+  },
   { name: 'web-cards', url: '/web.html?page=components', selector: '.web-cards', width: 1280 },
   { name: 'web-footer', url: '/web.html?page=components', selector: '.lun-footer', width: 1280 },
   { name: 'web-fields', url: '/web.html?page=components', selector: '.web-form', width: 1280 },
@@ -115,6 +136,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       await page.goto(base + shot.url, { waitUntil: 'networkidle' });
       await page.evaluate(() => document.fonts.ready);
       if (shot.scroll) await page.evaluate((y) => window.scrollTo(0, y), shot.scroll);
+      if (shot.click) await page.getByRole('button', { name: shot.click }).click();
       await page.waitForTimeout(300);
       const path = join(out, `${shot.name}.png`);
       if (shot.viewport) await page.screenshot({ path });
