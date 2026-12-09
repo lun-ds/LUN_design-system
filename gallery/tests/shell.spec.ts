@@ -262,6 +262,17 @@ test.describe('Inspector and Peek', () => {
     await expect(page.locator('aside.shell-inspector-frame')).toBeVisible();
   });
 
+  test('in a narrow window an Inspector in Peek mode does not cut the Anchor (PA4, LUN-12.5)', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1264, height: 700 });
+    await open(page, 'workspace-peek-open', 'l');
+    await page.waitForTimeout(400);
+    const anchor = (await page.locator('.shell-anchor-frame').boundingBox())!;
+    const inspector = (await page.locator('aside.shell-inspector-frame').boundingBox())!;
+    expect(anchor.x + anchor.width).toBeLessThanOrEqual(inspector.x);
+  });
+
   test('a Stage has no Inspector and no section icons (A37, LUN-17.7)', async ({ page }) => {
     await open(page, 'stage-over-workspace');
     await expect(page.locator('aside.shell-inspector-frame')).toHaveCount(0);

@@ -236,7 +236,7 @@ test.describe('the showreel (LUN-18.3)', () => {
     ).toHaveAttribute('aria-pressed', 'true');
   });
 
-  test('stands inside a margin of 3 % above, below and left and 12 % on the right, and stops growing at a cap', async ({
+  test("stands on the page's inset above, below and left (PA5) and 12 % from the right, and stops growing at a cap", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -245,7 +245,9 @@ test.describe('the showreel (LUN-18.3)', () => {
     await reel.scrollIntoViewIfNeeded();
     const view = await reel.locator('.lun-reel-view').boundingBox();
     const whole = await reel.boundingBox();
-    expect(view!.x).toBeCloseTo(0.03 * 1440, 0);
+    // The picture's edge is the text edge of the hero above it.
+    const heading = await page.locator('.lun-hero h1').boundingBox();
+    expect(view!.x).toBe(heading!.x);
     expect(whole!.height).toBeCloseTo(900, 0);
     expect(1440 - (view!.x + view!.width)).toBeCloseTo(0.12 * 1440, 0);
     await page.setViewportSize({ width: 3200, height: 1800 });

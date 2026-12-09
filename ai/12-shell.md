@@ -23,7 +23,7 @@ Values are those of size L; the desktop profile steps them per size (LUN-17.1).
 - **LUN-12.2** Distance to the screen edge 20, gap between layers 8: 8, 12, 16, 20 and 4, 8, 8, 8 per size (`--shell-edge`, `--shell-gap`). The Stage starts at 84 (20 + 56 + 8). (RL3)
 - **LUN-12.3** Layers carrying the Anchor end at bottom 96 (20 + 56 + 20); full-height layers end at 20.
 - **LUN-12.4** Every floating layer: `--surface-page`, `--shadow-raised-hover`, `--radius-surface` (a Dialog is set apart by its scrim and has no shadow, LUN-11.29). No border, no grey panel background. Inside, rows are bare at rest (LUN-11.85) and fields are white, with `--radius-inner`. Padding of a layer is `--gap-group` (20 at size L); a card around buttons has `--control-between` (LUN-17.5). Hit target: LUN-17.4.
-- **LUN-12.5** The Rail's Branch opens OVER the content and NEVER pushes it. In Peek mode the Inspector lies over the Workspace, which keeps its width, because the Inspector is there only while the pointer or focus is in it. In Fixed mode the Inspector NEVER covers content being worked on: overlay (graph, video), shrink the stage (table), or scale (document). (S2)
+- **LUN-12.5** The Rail's Branch opens OVER the content and NEVER pushes it. In Peek mode the Inspector lies over the Workspace, which keeps its width, because the Inspector is there only while the pointer or focus is in it; the Anchor at rest is NEVER cut by it: in a window too narrow for both it moves aside by what is missing, and stays in the centre otherwise (PA4). In Fixed mode the Inspector NEVER covers content being worked on: overlay (graph, video), shrink the stage (table), or scale (document). (S2)
 
 ## Rules
 

@@ -1,10 +1,9 @@
 import { type ReactNode } from 'react';
 import * as web from '@lun-ds/web';
+import picture from '../../assets/imagery/lun-norway.jpg';
 
-/** The fixtures name an image that does not exist here; every page of the gallery shows the same stand-in. */
-export const PICTURE = `data:image/svg+xml,${encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500"><rect width="400" height="500" fill="#8C95A3"/></svg>',
-)}`;
+/** The fixtures name an image that does not exist here; every page of the gallery shows the same photograph, LUN's own. */
+export const PICTURE = picture;
 
 const LINKS = [
   { label: 'Work', href: '#work', current: true },
@@ -171,7 +170,7 @@ const shade = (fill: string) =>
     `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900"><rect width="1600" height="900" fill="${fill}"/></svg>`,
   )}`;
 const REEL = [
-  { title: 'Atlas', src: shade('#8C95A3'), alt: 'The house from the slope' },
+  { title: 'Atlas', src: PICTURE, alt: 'A high valley with small lakes' },
   { title: 'Harbour', src: shade('#5F7C8A') },
   { title: 'Orchard', src: shade('#7D8F73') },
 ];

@@ -489,6 +489,21 @@
     calc(100% - var(--workspace-inset) - var(--workspace-inspected-inset))
   );
 }
+/* LUN-12.5: in Peek mode the Inspector lies over the Workspace, but never over the Anchor's words. Where the window is too narrow for
+   both, the Anchor moves aside by what is missing and no further; in a wide window it stays in the centre. */
+.shell[data-inspected][data-inspector-mode='peek'] .shell-anchor-frame:not([data-open]) {
+  right: clamp(
+    var(--workspace-inset),
+    calc(
+      var(--workspace-inspected-inset) * 2 + var(--workspace-inset) + var(--anchor-width) - 100%
+    ),
+    var(--workspace-inspected-inset)
+  );
+  width: min(
+    var(--anchor-width),
+    calc(100% - var(--workspace-inset) - var(--workspace-inspected-inset))
+  );
+}
 /* LUN-12.28: taken, the Anchor is wider (640 at size L, `--anchor-open-width`). It grows as the toolbar search does (LUN-11.20:
    `--dur-reveal`, `--ease-std`), without overshoot (LUN-9.4). */
 .shell-anchor-frame[data-open] {

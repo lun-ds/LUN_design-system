@@ -770,10 +770,11 @@ select.lun-field-input {
   gap: var(--control-between);
 }
 
-/* Showreel: a large surface, the screen less a margin of 3 % above, below and left and 12 % on the right, where the steps stand; it
+/* Showreel: a large surface, the screen less the page's inset (`--pad-settings`, as the header and the hero keep it) above, below
+   and left and 12 % on the right, where the steps stand; it
    grows with the screen up to a cap and is then centred. Slides lie on one another and the current one shows. */
 .lun-reel {
-  --lun-reel-edge: 3vw;
+  --lun-reel-edge: var(--pad-settings);
   --lun-reel-side: max(12vw, calc(var(--space-9) * 1.25));
   --lun-reel-marker: calc(var(--control-line-height) + var(--space-1) * 2);
   --lun-reel-line: var(--line-width);

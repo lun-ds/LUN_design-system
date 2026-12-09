@@ -1,4 +1,11 @@
-import { useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type PointerEvent,
+} from 'react';
 
 /** The six faces of the cube, and the isometric view a Home press returns to. */
 export type CubeFace = 'front' | 'back' | 'top' | 'bottom' | 'left' | 'right';
@@ -113,6 +120,19 @@ export function OrientationCube({
   })
     .filter(({ depth }) => depth > 0.0001)
     .sort((a, b) => a.depth - b.depth);
+
+  // A canvas keeps the face it was drawn with: once the system's font has loaded, the words are drawn again in it.
+  const [, drawAgain] = useState(0);
+  useEffect(() => {
+    let live = true;
+    const family = getComputedStyle(canvas.current!).getPropertyValue('--font-family').trim();
+    void document.fonts
+      ?.load(`500 13px ${family}`)
+      ?.then(() => live && drawAgain((count) => count + 1));
+    return () => {
+      live = false;
+    };
+  }, []);
 
   useLayoutEffect(() => {
     const element = canvas.current!;
