@@ -2,7 +2,7 @@
 
 Every package of LUN (`@lun-ds/*`) has one version. A 0.x version may break on a minor step and keeps no aliases for old names (brief 07). The archives and their SHA-256 are added to a version when it is released.
 
-## Unreleased
+## 0.10.1 (2026-12-09)
 
 - **What LUN is for (PA6, owner 2026-12-09):** the definition no longer says "for technical systems". LUN is a design language for things people live and work with; chapter 01, `ai/README.md`, the README, deck 01 and `SKILL.md` say so. In `@lun-ds/rules` from the next version on.
 - **Identity:** the examples of decks 11, 12, 13, 17 and 18 are photographs of the current components, each specimen alone and at twice its size in the slide's own layout, one subject to a slide. The gallery has a `scene` mode for that (`/?page=button&size=m&scene=primary|solid`), and `gallery/src/identity-scenes.tsx` holds the few compositions a slide needs.
