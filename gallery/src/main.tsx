@@ -5,6 +5,7 @@ import { SIZES, viewsOf, type Size } from './manifest';
 import statusFile from '../status.json';
 import './gallery.css';
 import './theme';
+import { SCENES } from './identity-scenes';
 
 const params = new URLSearchParams(location.search);
 const size = (SIZES as readonly string[]).includes(params.get('size') ?? '')
@@ -136,6 +137,41 @@ function Overview() {
   );
 }
 
+/**
+ * One or several specimens alone, without a heading or a caption: what the identity decks photograph (tools/identity-shots.mjs).
+ * `scene` names the specimens of a page by their labels, joined by `|`, or a composition of identity-scenes.tsx.
+ */
+function Scene({ page, names }: { page?: PageDef; names: string }) {
+  const custom = SCENES[names];
+  if (custom)
+    return (
+      <main className="gallery gallery-scene">
+        <figure className="gallery-specimen">{custom()}</figure>
+      </main>
+    );
+  if (!page) return null;
+  const wanted = names.split('|');
+  const state = params.get('state') ?? undefined;
+  return (
+    <main className="gallery gallery-scene">
+      {wanted.map((label) => {
+        const specimen = page.specimens.find((s) => s.label === label || s.label.startsWith(label));
+        const cell = specimen && (state ? specimen.cells[state] : Object.values(specimen.cells)[0]);
+        return cell ? (
+          <figure
+            key={label}
+            className="gallery-specimen"
+            data-wide={specimen.wide || undefined}
+            data-tall={specimen.tall || undefined}
+          >
+            {cell()}
+          </figure>
+        ) : null;
+      })}
+    </main>
+  );
+}
+
 function View({ page, view }: { page: PageDef; view: string }) {
   const overlay = page.overlay ?? [];
   const states = view === 'all' ? statesOf(page).filter((s) => !overlay.includes(s)) : [view];
@@ -190,6 +226,12 @@ const page = PAGES.find((p) => p.id === params.get('page'));
 const view = params.get('view') ?? 'all';
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {page && viewsOf(page).includes(view) ? <View page={page} view={view} /> : <Overview />}
+    {params.get('scene') ? (
+      <Scene page={page} names={params.get('scene')!} />
+    ) : page && viewsOf(page).includes(view) ? (
+      <View page={page} view={view} />
+    ) : (
+      <Overview />
+    )}
   </StrictMode>,
 );

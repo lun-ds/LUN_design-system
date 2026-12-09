@@ -20,38 +20,39 @@ main.deck > section {
   zoom: var(--deck-scale, 1);
   scroll-snap-align: start;
 }
-/* A picture of a component or a prototype, with what it is said under it. */
+/* A picture of a component, with what it is said under it. A component is photographed at twice its size (as the decks always showed
+   components) and stands at that size; a picture too large for its place is scaled down, never cut. */
 figure.shot {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 24px;
   margin: 0;
   min-width: 0;
   min-height: 0;
-  align-items: flex-start;
-  justify-content: center;
 }
 figure.shot > img {
   display: block;
   flex: 0 1 auto;
   max-width: 100%;
-  max-height: 700px;
+  max-height: 560px;
   min-width: 0;
   min-height: 0;
   object-fit: contain;
-  border-radius: 8px;
+  object-position: left top;
 }
-/* Two pictures side by side share the width. */
+figure.shot > img:only-of-type {
+  max-height: 700px;
+}
 figure.shot[data-row] {
   flex-direction: row;
   flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 24px;
+  align-content: center;
+  gap: 24px 48px;
 }
 figure.shot[data-row] > img {
-  flex: 1 1 40%;
-  max-width: calc(50% - 12px);
-  max-height: 620px;
+  max-width: calc(50% - 24px);
 }
 figure.shot[data-row] > figcaption {
   flex: 1 0 100%;

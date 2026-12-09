@@ -4,7 +4,7 @@ Every package of LUN (`@lun-ds/*`) has one version. A 0.x version may break on a
 
 ## Unreleased
 
-- **Identity:** the shell deck (12) shows photographs of the current shell, Rail, Inspector, Stage, Dialog and Toast in place of hand-drawn examples; the desktop profile (17) shows the four sizes and the shell; the web profile (18) shows the sample site, the menu layer, the showreel, fields, cards, article and video.
+- **Identity:** the examples of decks 11, 12, 13, 17 and 18 are photographs of the current components, each specimen alone and at twice its size in the slide's own layout, one subject to a slide. The gallery has a `scene` mode for that (`/?page=button&size=m&scene=primary|solid`), and `gallery/src/identity-scenes.tsx` holds the few compositions a slide needs.
 
 ## 0.10.0 (2026-12-09)
 

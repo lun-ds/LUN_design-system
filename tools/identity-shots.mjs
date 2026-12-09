@@ -13,74 +13,76 @@ const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const out = join(root, 'identity/html/img');
 const base = 'http://127.0.0.1:5199';
 
-/** name, address, what to photograph (a selector; the first match), and the window's width. */
-const component = (name, page, size = 'm', view = 'all', first = false) => ({
+/**
+ * A scene: one or several specimens of a gallery page alone, without the gallery's heading and captions (`scene` in
+ * gallery/src/main.tsx), or a composition of gallery/src/identity-scenes.tsx. `labels` are the specimens' labels, or their beginnings.
+ */
+const scene = (name, page, size, labels, state) => ({
   name,
-  url: `/?page=${page}&size=${size}&view=${view}`,
-  // The specimens of the first state, or only the first of them where one fills a slide by itself.
-  selector: first ? '.gallery-specimen' : '.gallery-state:first-of-type .gallery-specimen',
-  union: !first,
+  url: `/?page=${page}&size=${size}&scene=${encodeURIComponent(labels.join('|'))}${state ? `&state=${state}` : ''}`,
+  selector: '.gallery-scene .gallery-specimen',
+  union: true,
   width: 1280,
 });
+const composed = (name, size = 'm') => ({
+  name,
+  url: `/?size=${size}&scene=${name}`,
+  selector: '.gallery-scene .gallery-specimen',
+  union: true,
+  width: 1280,
+});
+const web = (name, page, selector) => ({
+  name,
+  url: `/web.html?page=${page}`,
+  selector,
+  width: 1280,
+});
+const buttons = ['primary', 'solid', 'ghost', 'text'];
 export const SHOTS = [
-  component('button', 'button'),
-  component('switch', 'switch'),
-  component('segmented-control', 'segmented-control'),
-  component('text-field', 'text-field'),
-  component('checkbox', 'checkbox'),
-  component('radio-group', 'radio-group'),
-  component('select', 'select'),
-  component('search-field', 'search-field'),
-  component('anchor-bar', 'anchor-bar'),
-  component('person-row', 'person-row'),
-  component('tabs', 'tabs'),
+  scene('buttons', 'button', 'm', ['ghost', 'primary', 'solid', 'danger', 'text', 'floating']),
+  scene('buttons-xs', 'button', 'xs', buttons),
+  scene('buttons-s', 'button', 's', buttons),
+  scene('buttons-m', 'button', 'm', buttons),
+  scene('buttons-l', 'button', 'l', buttons),
+  scene('switch', 'switch', 'm', ['Switch']),
+  scene('switch-on', 'switch', 'm', ['Switch'], 'selected'),
+  scene('segmented-control', 'segmented-control', 'm', ['words']),
+  scene('anchor-bar', 'anchor-bar', 'l', ['Closed']),
+  scene('text-field', 'text-field', 'm', ['The name moves']),
+  scene('text-field-states', 'text-field', 'm', ['With a shown name']),
+  scene('checkbox', 'checkbox', 'm', ['mixed']),
+  scene('radio-group', 'radio-group', 'm', ['single choice']),
+  scene('person-row', 'person-row', 'm', ['a list of people']),
+  scene('tabs', 'tabs', 'm', ['Closable']),
+  scene('toast', 'toast', 'm', ['Toast']),
+  scene('workspace-path', 'workspace-path', 'm', ['a path']),
+  scene('stepper', 'stepper', 'm', ['vertical']),
+  scene('data-table', 'data-table', 'm', ['text side by side']),
+  scene('alert', 'alert', 'm', ['warning']),
+  scene('progress-ring', 'progress-ring', 'm', ['measured']),
+  scene('empty-state', 'empty-state', 'm', ['EmptyState']),
+  scene('graph-canvas', 'graph-canvas', 'm', ['data: typed ports']),
+  scene('shell', 'shell-frame', 'l', ['Workspace, Inspector open from the Peek']),
+  scene('shell-rest', 'shell-frame', 'l', ['Workspace, Inspector closed']),
+  scene('shell-stage', 'shell-frame', 'l', ['Stage over a Workspace']),
+  scene('rail', 'rail-frame', 'l', ['Stage with steps']),
+  scene('inspector', 'inspector-frame', 'l', ['Fixed']),
+  composed('one-action'),
+  composed('on-inverts'),
+  composed('chosen-and-action'),
+  // The Dialog alone, as it stands over its scrim.
   {
     name: 'dialog',
     url: '/?page=dialog-host&size=m&view=open-dialog',
-    selector: 'body',
+    selector: '.ui-dialog',
     width: 1280,
-    height: 720,
-    viewport: true,
   },
-  component('stepper', 'stepper'),
-  component('workspace-path', 'workspace-path'),
-  component('data-table', 'data-table', 'm', 'all', true),
-  component('alert', 'alert'),
-  component('toast', 'toast'),
-  component('progress-ring', 'progress-ring'),
-  component('empty-state', 'empty-state'),
-  component('widget-grid', 'widget-grid', 'm', 'all', true),
-  component('graph-canvas', 'graph-canvas', 'm', 'all', true),
-  component('status-list', 'status-list'),
-  component('value-list', 'value-list'),
-  component('shortcut-field', 'shortcut-field'),
-  component('shell-frame', 'shell-frame', 'l', 'all', true),
-  component('rail-frame', 'rail-frame', 'l', 'all', true),
-  component('peek-frame', 'peek-frame', 'l', 'all', true),
-  component('inspector-frame', 'inspector-frame', 'l', 'all', true),
-  component('stage-steps', 'stage-steps', 'l', 'all', true),
-  component('stage-sections', 'stage-sections', 'l', 'all', true),
-  component('player', 'player', 'm', 'all', true),
-  component('timeline', 'timeline', 'm', 'all', true),
-  component('button-xs', 'button', 'xs'),
-  component('button-s', 'button', 's'),
-  component('button-l', 'button', 'l'),
-  component('stage-frame', 'stage-frame', 'l', 'all', true),
+  web('web-card', 'components', '.web-cards .lun-project-card'),
+  web('web-footer', 'components', '.lun-footer'),
+  web('web-fields', 'components', '.web-form'),
+  web('web-video', 'components', '.lun-video'),
+  web('web-article', 'components', '.lun-article'),
   { name: 'web-reel', url: '/web.html?page=site', selector: '.lun-reel', width: 1440 },
-  {
-    name: 'web-menu',
-    url: '/web.html?page=site',
-    selector: 'body',
-    width: 1440,
-    height: 900,
-    viewport: true,
-    click: 'open menu',
-  },
-  { name: 'web-cards', url: '/web.html?page=components', selector: '.web-cards', width: 1280 },
-  { name: 'web-footer', url: '/web.html?page=components', selector: '.lun-footer', width: 1280 },
-  { name: 'web-fields', url: '/web.html?page=components', selector: '.web-form', width: 1280 },
-  { name: 'web-video', url: '/web.html?page=components', selector: '.lun-video', width: 1280 },
-  { name: 'web-article', url: '/web.html?page=components', selector: '.lun-article', width: 1280 },
   {
     name: 'web-site',
     url: '/web.html?page=site',
@@ -90,12 +92,13 @@ export const SHOTS = [
     viewport: true,
   },
   {
-    name: 'web-site-phone',
+    name: 'web-menu',
     url: '/web.html?page=site',
     selector: 'body',
-    width: 390,
-    height: 844,
+    width: 1440,
+    height: 900,
     viewport: true,
+    click: 'open menu',
   },
   {
     name: 'web-header-float',
@@ -144,10 +147,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         // One picture of all the specimens of the state, without the empty rest of the row.
         const clip = await page.locator(shot.selector).evaluateAll((all) => {
           const boxes = all.map((el) => el.getBoundingClientRect());
-          const x = Math.min(...boxes.map((b) => b.left)) - 16;
-          const y = Math.min(...boxes.map((b) => b.top)) - 4 + window.scrollY;
-          const right = Math.max(...boxes.map((b) => b.right)) + 16;
-          const bottom = Math.max(...boxes.map((b) => b.bottom)) + 16 + window.scrollY;
+          const x = Math.min(...boxes.map((b) => b.left)) - 12;
+          const y = Math.min(...boxes.map((b) => b.top)) - 12 + window.scrollY;
+          const right = Math.max(...boxes.map((b) => b.right)) + 12;
+          const bottom = Math.max(...boxes.map((b) => b.bottom)) + 12 + window.scrollY;
           return {
             x: Math.max(x, 0),
             y: Math.max(y, 0),

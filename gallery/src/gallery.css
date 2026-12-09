@@ -198,3 +198,12 @@
 .gallery-narrow {
   width: calc(var(--space-1) * 40);
 }
+
+/* A scene for the identity decks: specimens alone, in a row, on the page surface. */
+.gallery-scene {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--gap-group);
+}

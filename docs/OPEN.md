@@ -13,7 +13,7 @@ What is known to be unfinished or unchecked. A point leaves this list when the g
 - **GraphCanvas:** the wheel over a node's own body should scroll that body; number fields inside a node are under 24 px (WCAG 2.5.8).
 - **Web (`@lun-ds/web`, alpha):** radio, date, file and password fields; a list of its own for a select; a speed control, picture in picture and chapters for the video; a dark theme.
 - **SmartHome and device parts** (plan drawing, plan canvas, widget, toggle, slider): shown in the identity as reference prototypes, not in a package.
-- **Identity:** decks 11, 12, 17 and 18 show photographs of the packages. Still drawn by hand, because no package holds them: the device and OS concepts of deck 02 (pull and depth), the dialog and sheet drawings of deck 11, the do and don't pairs of deck 13 and the three media of deck 16. Deck 06 waits for photographs of materials.
+- **Identity:** decks 11, 12, 13 (the do sides), 17 and 18 show photographs of the packages, taken one specimen at a time (`scene` in the gallery). Still drawn by hand, because no package holds them: the device and OS concepts of deck 02 (pull and depth), the phone and sheet drawings of deck 11, the don't sides of deck 13 and the three media of deck 16. Deck 06 waits for photographs of materials.
 - **Gallery Lab:** some Lab pages import the package's source and its build side by side; the Lab has no dark mode; a few pages carry stand-ins and raw px in inline styles.
 
 ## Not checked
