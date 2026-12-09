@@ -61,7 +61,7 @@ Every rule carries a stable id in bold at its start: `**LUN-12.7**`, chapter 12,
 18. [Web profile](18-web-profile.md)
 
 ## Summary
-- LUN is a design language for technical systems: Presence → Access → Duration. Principles: Truth, Precision, Presence, Duration, Continuity.
+- LUN is a design language for things people live and work with: Presence → Access → Duration. Principles: Truth, Precision, Presence, Duration, Continuity.
 - Every piece of information has a lifecycle (momentary, task, context, persistent) and a reason to appear and to remain.
 - One family (DINish), weights 400 and 500; 600 only in the desktop and web profiles, for what orders and names (LUN-3.12).
 - White ground, `--n050` the only extra surface; expressive pages add full-bleed Neutral 950 sections. Cold neutral axis carries everything.

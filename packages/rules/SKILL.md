@@ -1,6 +1,6 @@
 ---
 name: lun-design
-description: Use this skill to design interfaces and assets in LUN, a design language for technical systems for OS, web, software, SmartHome and product pages. Contains the identity, machine-readable rules, tokens, components and examples.
+description: Use this skill to design interfaces and assets in LUN, a design language for things people live and work with, worked out for OS, web, software, SmartHome and product pages. Contains the identity, machine-readable rules, tokens, components and examples.
 user-invocable: true
 ---
 

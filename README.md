@@ -1,6 +1,6 @@
 # LUN
 
-LUN is a design system for technical systems: software, websites and the interfaces of devices. It reduces by timing, not by hiding: an access stays visible, its content stays closed until it is needed. One typeface (DINish), a cold neutral axis, one warm action colour, space instead of lines.
+LUN is a design language for things people live and work with. This repository holds its rules and what is built from them today: tokens, React components for desktop software, and CSS with a markup contract for websites. It reduces by timing, not by hiding: an access stays visible, its content stays closed until it is needed. One typeface (DINish), a cold neutral axis, one warm action colour, space instead of lines.
 
 This repository is the source of LUN: the rules, the tokens, the packages and the identity.
 

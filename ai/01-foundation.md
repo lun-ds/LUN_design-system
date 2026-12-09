@@ -1,7 +1,7 @@
 # 01 · Foundation
 
 ## Definition
-LUN is a design language for technical systems based on truthful minimalism and human precision. It organises technology through presence, access and duration: what matters remains clear, what may be needed remains accessible, and everything else is allowed to wait. Systems are designed to remain understandable, repairable and familiar as they evolve.
+LUN is a design language for things people live and work with, based on truthful minimalism and human precision. It organises them through presence, access and duration: what matters remains clear, what may be needed remains accessible, and everything else is allowed to wait. They are designed to remain understandable, repairable and familiar as they change. (PA6)
 
 Short form: Truthful minimalism. Human precision. Presence without demand.
 
