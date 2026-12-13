@@ -1911,7 +1911,7 @@ textarea.lab-field-input {
   transition: background-color var(--dur-reveal) var(--ease-std);
 }
 .lab-ask-bar[data-open]:has(.lab-ask-chats) .lab-ask-tune {
-  margin-inline: var(--space-4);
+  margin-inline: var(--control-between);
 }
 .lab-ask-tune[data-open] {
   background: var(--surface-selected);
@@ -2126,7 +2126,8 @@ textarea.lab-field-input {
 }
 .lab-ask-bar[data-open]:has(.lab-ask-chats) .ui-command-search {
   width: auto;
-  margin: var(--control-gap) var(--space-4) var(--space-4);
+  /* The field stands where the Anchor has it at rest and while searching, so that nothing moves on switching. */
+  margin: var(--control-gap) var(--control-between) var(--control-between);
 }
 .lab-ask-chats {
   --tab-height: calc(var(--control-height) + calc(var(--space-1) * 2));

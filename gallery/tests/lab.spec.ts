@@ -1303,8 +1303,18 @@ test('Lab Ask: the icon cell switches to asking, the chats stand as tabs, and wh
   page,
 }) => {
   const field = await takeAskBar(page);
+  // Nothing moves under the pointer on switching: the cell and the field's start stay where they are.
+  const place = async () => {
+    const [cell, input] = [
+      await page.locator('.lab-ask-cell').boundingBox(),
+      await field.boundingBox(),
+    ];
+    return [cell!.x, cell!.y, input!.x, input!.y];
+  };
+  const searching = await place();
   await page.getByRole('button', { name: 'Searching: switch to asking' }).click();
   await expect(field).toHaveAttribute('aria-label', 'Ask Assistant');
+  await expect.poll(place).toEqual(searching);
   await expect(page.getByRole('tab', { name: 'Berth figures' })).toHaveAttribute(
     'aria-selected',
     'true',
