@@ -1477,6 +1477,31 @@ async function openPoint(page: Page, wait = 'At once') {
   await select(page, 'Wait', wait);
 }
 
+test('Lab Comments: a thread drawn as a chat opens in place, takes a reply and resolves; the cards stay', async ({
+  page,
+}) => {
+  await page.goto('/lab.html?view=comments');
+  const thread = page.getByRole('listitem', { name: 'Thread by Jordan Lee' }).first();
+  const head = thread.getByRole('button', { name: /Can we publish/ });
+  await expect(thread).toContainText('1 reply · Yes, once the scale is named.');
+  await head.click();
+  await expect(head).toHaveAttribute('aria-expanded', 'true');
+  await expect(thread).toContainText('Jordan Lee · 08:50');
+  // Nothing to send, no button.
+  await expect(thread.getByRole('button', { name: 'Send' })).toBeHidden();
+  await thread.getByRole('textbox', { name: 'Reply to Jordan Lee' }).fill('The one on the wall.');
+  await thread.getByRole('button', { name: 'Send' }).click();
+  await expect(thread).toContainText('The one on the wall.');
+  await thread.getByRole('button', { name: 'Resolve thread' }).click();
+  await expect(thread).toHaveAttribute('data-resolved', 'true');
+  await expect(head).toHaveAttribute('aria-expanded', 'false');
+  // The same threads in today's drawing.
+  await page.getByRole('button', { name: /Drawn/ }).click();
+  await page.getByRole('option', { name: 'Cards (today)' }).click();
+  await expect(page.locator('.lab-flow')).toHaveCount(0);
+  await expect(page.locator('.ui-bubble').first()).toBeVisible();
+});
+
 test('Lab Point: while Option is held a press marks a thing and a press beside the things a place; letting go gives the field', async ({
   page,
 }) => {

@@ -1911,7 +1911,7 @@ textarea.lab-field-input {
   transition: background-color var(--dur-reveal) var(--ease-std);
 }
 .lab-ask-bar[data-open]:has(.lab-ask-chats) .lab-ask-tune {
-  margin-inline: var(--control-between);
+  margin-inline: var(--space-4);
 }
 .lab-ask-tune[data-open] {
   background: var(--surface-selected);
@@ -2120,17 +2120,19 @@ textarea.lab-field-input {
    LUN-11.13 (inverted, no ground). */
 .lab-ask-bar[data-open]:has(.lab-ask-chats) {
   --folder: var(--space-4);
-  --anchor-corner: calc(var(--folder) - var(--control-between));
+  --anchor-corner: var(--radius-inner);
   padding: 0;
   border-radius: var(--folder);
 }
 .lab-ask-bar[data-open]:has(.lab-ask-chats) .ui-command-search {
   width: auto;
-  margin: 0 var(--control-between) var(--control-between);
+  margin: var(--control-gap) var(--space-4) var(--space-4);
 }
 .lab-ask-chats {
   --tab-height: calc(var(--control-height) + calc(var(--space-1) * 2));
-  --strip: var(--surface-selected);
+  /* The air above the tabs: the shadow has room, and the handle does not lie on the whole tab. */
+  --tab-air: var(--control-inset);
+  --strip: var(--surface-block);
   position: relative;
   min-width: 0;
   cursor: auto;
@@ -2139,32 +2141,22 @@ textarea.lab-field-input {
   content: '';
   position: absolute;
   inset: 0 0 auto;
-  height: var(--tab-height);
+  height: calc(var(--tab-height) + var(--tab-air));
   background: var(--strip);
 }
-/* The handle lies in the card's top edge and shows a grip under the pointer or the keyboard. */
+/* The handle lies in the card's top edge: the package's Splitter, its line clear of the round corners. */
 .lab-ask-chats > .ui-splitter {
   position: absolute;
   z-index: 1;
   inset: 0 0 auto;
-  height: calc(var(--space-1) * 2);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  cursor: ns-resize;
-  touch-action: none;
-  outline: none;
+  height: var(--grip-size);
+  align-items: flex-start;
 }
 .lab-ask-chats > .ui-splitter::after {
-  content: '';
-  width: var(--control-height);
-  height: var(--space-1);
-  border-radius: var(--radius-inner);
-  background: var(--text-primary);
-  opacity: 0;
+  width: calc(100% - var(--folder) * 2);
 }
-.lab-ask-chats > .ui-splitter:is(:hover, :focus-visible, [data-dragging])::after {
-  opacity: 1;
+.lab-ask-chats > .ui-splitter:focus-visible {
+  outline-offset: calc(var(--focus-width) * -1);
 }
 .lab-ask-chats .ui-tabs-row {
   position: relative;
@@ -2172,7 +2164,7 @@ textarea.lab-field-input {
   /* The plus keeps its room; the arrow to the right takes its own only while it stands. */
   max-width: calc(100% - var(--control-height) - var(--space-1));
   margin: 0;
-  padding: 0 var(--folder) 0 0;
+  padding: var(--tab-air) var(--folder) 0 0;
   scroll-padding-inline: calc(var(--control-height) * 2) var(--space-7);
   scrollbar-width: none;
   /* Where more tabs lie, the row runs out softly; under the left arrow it is gone. Nothing fades where nothing follows. */
@@ -2210,12 +2202,25 @@ textarea.lab-field-input {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* Under the pointer the other tabs show a surface that stands clear of the chosen tab's run-out into the card. */
+.lab-ask-chats .ui-tab:not([data-selected]) {
+  isolation: isolate;
+}
 .lab-ask-chats .ui-tab[data-hovered]:not([data-selected]),
 .lab-ask-chats .ui-tab[data-pressed]:not([data-selected]) {
-  background: color-mix(in srgb, var(--surface-raised) 50%, transparent);
+  background: none;
   box-shadow: none;
 }
+.lab-ask-chats .ui-tab:is([data-hovered], [data-pressed]):not([data-selected])::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: var(--control-gap) var(--space-1);
+  border-radius: var(--radius-surface);
+  background: var(--surface-selected);
+}
 .lab-ask-chats .ui-tab[data-selected] {
+  box-shadow: var(--shadow-card);
   background: var(--surface-raised);
   color: var(--text-primary);
   font-weight: var(--weight-strong);
@@ -2298,7 +2303,8 @@ textarea.lab-field-input {
 }
 .lab-ask-chats > .ui-icon-button {
   position: absolute;
-  top: var(--space-1);
+  z-index: 2;
+  top: calc(var(--tab-air) + var(--space-1));
 }
 .lab-ask-chats > .lab-ask-plus {
   right: var(--space-1);
@@ -2320,10 +2326,10 @@ textarea.lab-field-input {
 .lab-ask-thread {
   display: flex;
   flex-direction: column;
-  gap: var(--gap-group);
+  gap: calc(var(--space-4) + var(--control-gap));
   height: 100%;
   box-sizing: border-box;
-  padding: var(--space-4) var(--control-between) var(--control-gap);
+  padding: var(--space-4);
   overflow: auto;
   scrollbar-width: none;
   font-size: var(--text-app-body-size);
@@ -2339,7 +2345,8 @@ textarea.lab-field-input {
   height: auto;
   max-height: none;
 }
-.lab-ask-thread p {
+.lab-ask-thread p,
+.lab-flow-thread p {
   margin: 0;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
@@ -2396,11 +2403,11 @@ textarea.lab-field-input {
 .lab-ask-body {
   display: grid;
   align-content: start;
-  gap: var(--space-1);
+  gap: var(--control-gap);
   min-width: 0;
 }
 .lab-ask-turn:not([data-assistant]):not(:only-child) .lab-ask-body {
-  padding-bottom: var(--control-between);
+  padding-bottom: var(--space-4);
 }
 /* What was asked leads and names the exchange; what was answered is read (LUN-3.12). */
 .lab-ask-asked {
@@ -2445,7 +2452,8 @@ button.lab-ask-asked[data-hovered] {
   font-size: var(--text-label-size);
 }
 [data-folded] .lab-ask-question,
-.lab-ask-thread .lab-ask-gist {
+.lab-ask-thread .lab-ask-gist,
+.lab-flow-thread .lab-ask-gist {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -2837,4 +2845,90 @@ button.lab-ask-made[data-hovered] {
 }
 .lab-point-edge[data-held] {
   background: var(--surface-selected);
+}
+
+/* Comments as the chat draws its conversation: a proposal of the Lab (docs/OPEN.md). Space keeps the parts and the threads
+   apart, so the line after a part's name goes (LUN-7.3). */
+.lab-flow .ui-comment-divider {
+  padding-inline-start: var(--space-1);
+}
+.lab-flow .ui-comment-divider::after {
+  display: none;
+}
+.lab-flow .ui-threads {
+  gap: calc(var(--space-4) + var(--control-gap));
+}
+/* Nothing to send, no button. */
+.lab-flow .ui-composer .ui-icon-button:disabled {
+  display: none;
+}
+.lab-flow-thread {
+  overflow: clip;
+  overflow-clip-margin: var(--control-gap);
+  font-size: var(--text-app-body-size);
+  line-height: var(--control-line-height);
+}
+.lab-flow-top {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--control-gap);
+}
+/* The controls hang on the first line without making it taller. */
+.lab-flow-top .ui-icon-button,
+.shell-inspector-body .lab-flow-top .ui-icon-button {
+  flex: none;
+  margin-block: calc((var(--control-line-height) - var(--control-height)) / 2);
+  margin-inline: 0;
+}
+.lab-flow-top > p {
+  flex: 1;
+  min-width: 0;
+}
+.lab-flow-head {
+  flex: 1;
+  min-width: 0;
+  margin-inline: calc(var(--space-1) * -1);
+  padding: 0 var(--space-1);
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--weight-strong);
+  text-align: start;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  cursor: pointer;
+}
+.lab-flow-head[data-hovered] {
+  background: var(--surface-selected);
+}
+.lab-flow-head[data-focus-visible] {
+  outline: var(--focus-width) solid var(--focus-ring);
+}
+/* Folded, a thread takes two lines: the comment and its last reply, or two lines of the comment. */
+.lab-flow-thread[data-folded] .lab-flow-head {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.lab-flow-thread[data-folded]:is([data-replies], [data-resolved]) .lab-flow-head {
+  -webkit-line-clamp: 1;
+}
+/* Room for the line between one message and the next. */
+.lab-flow-thread .lab-ask-turn:not(:only-child) .lab-ask-body {
+  padding-bottom: calc(var(--space-4) + var(--control-gap));
+}
+/* A resolved thread is one quiet row: a bare check in the marker's place. */
+.lab-flow-thread[data-resolved][data-folded] .lab-ask-author {
+  background: none;
+}
+.lab-flow-thread[data-resolved][data-folded] .lab-flow-head {
+  font-weight: var(--weight-regular);
+}
+.lab-flow-reply {
+  display: grid;
+  gap: var(--control-gap);
+  margin-inline-start: calc(var(--control-height) + var(--control-gap));
 }

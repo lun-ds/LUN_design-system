@@ -24,6 +24,7 @@ import { AskBar, disclose, parse, type AskGroup, type AskRow, type Sign } from '
 import { Choice } from './lab-bench';
 import { ME, PEOPLE } from './lab-review';
 import { LabShell } from './lab-shell';
+import { Author, initials } from './lab-thread';
 
 /*
  * The Anchor as the entry to work with an assistant: a proposal of the Lab, not a rule and not a part of the package
@@ -285,12 +286,6 @@ function replyTo(ask: string, place: Place | null, marked: readonly number[]): R
 
 type Comment = { id: number; place: PlaceId; to: string; text: string; at: string };
 
-const initials = (name: string) =>
-  name
-    .split(/\s+/)
-    .map((part) => part[0])
-    .join('')
-    .slice(0, 2);
 const cut = (text: string, length: number) =>
   text.length > length ? `${text.slice(0, length - 1).trimEnd()}…` : text;
 /** A text from a few words before what was typed, so that the find is in view. */
@@ -626,19 +621,6 @@ function Made({
   );
 }
 
-/** Who wrote: a person's initials, inverted for oneself; the assistant's sign stands bare. */
-function Author({ from }: { from: string | null }) {
-  return (
-    <span
-      className="lab-ask-author"
-      data-person={from === null ? undefined : from === ME ? 'me' : 'other'}
-      aria-hidden="true"
-    >
-      {from === null ? <Icon name="ai" /> : initials(nameOf(from))}
-    </span>
-  );
-}
-
 /**
  * One chat, in LUN's own words: a question and its answer are two steps of one flow, joined by the line that fills when the
  * step is done (LUN-11.64). The question leads; no grounds and no boxes. Earlier ones wait, folded to two lines, and open
@@ -706,7 +688,7 @@ function Thread({
           <div key={index} className="lab-ask-exchange" data-folded={closed || undefined}>
             <div className="lab-ask-turn">
               <div className="lab-ask-lane">
-                <Author from={from} />
+                <Author from={from} me={ME} name={nameOf} />
                 {replied && !closed && (
                   <span
                     className="flow-line"
@@ -753,7 +735,7 @@ function Thread({
             {replied && !closed && (
               <div className="lab-ask-turn" data-assistant>
                 <div className="lab-ask-lane">
-                  <Author from={null} />
+                  <Author from={null} me={ME} name={nameOf} />
                 </div>
                 <div className="lab-ask-body">
                   <span className="ui-visually-hidden">Assistant: </span>

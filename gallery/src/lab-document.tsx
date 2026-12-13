@@ -1,4 +1,11 @@
-import { useLayoutEffect, useRef, useState, type ComponentProps, type RefObject } from 'react';
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ComponentProps,
+  type RefObject,
+} from 'react';
 import { useAnchorSearch, useInspectorPane, type PeekAction } from '@lun-ds/ui';
 import { useAudit } from './lab-audit';
 import { Outline, ParagraphTools, TypeTools } from './lab-document-tools';
@@ -119,7 +126,14 @@ const paperPlace = (element: HTMLElement, frame: { top: number; left: number }) 
   };
 };
 
-export function DocumentWorkspace({ workspace }: { workspace: 'write' | 'translate' }) {
+export function DocumentWorkspace({
+  workspace,
+  flow,
+}: {
+  workspace: 'write' | 'translate';
+  /** The comments drawn as a chat (the Lab's Comments page), with their section open at the start. */
+  flow?: boolean;
+}) {
   const [lastViews, setLastViews] = useState({ write: SINGLE.id, translate: SINGLE.id });
   const view = lastViews[workspace];
   const setView = (view: string) =>
@@ -138,6 +152,10 @@ export function DocumentWorkspace({ workspace }: { workspace: 'write' | 'transla
     : [SINGLE, OVERVIEW];
   const search = useAnchorSearch();
   const openSection = (section: string) => paneRef.current?.select(section, true);
+  const compared = flow !== undefined;
+  useEffect(() => {
+    if (compared) openSection('comments');
+  }, [compared]);
 
   useLayoutEffect(() => {
     if (!translating) restoreWritingPosition.current = true;
@@ -166,6 +184,7 @@ export function DocumentWorkspace({ workspace }: { workspace: 'write' | 'transla
     return [{ id: block.id, label: `${section} ¶${++paragraph}`, text }];
   });
   const writeReview = useReview({
+    flow,
     targets: writeTargets,
     selected: writing.selected?.id ?? null,
     reveal: (id) => jump({ id, offset: 0 }),

@@ -19,6 +19,7 @@ import { ColorBench, SliderBench } from './lab-color-slider-bench';
 import { TableBench } from './lab-table-bench';
 import { AnchorBench } from './lab-anchor-bench';
 import { AskLab } from './lab-ask';
+import { CommentsLab } from './lab-comments';
 import { PointLab } from './lab-point';
 import { OverlaysBench } from './lab-overlays-bench';
 import { StepsBench } from './lab-steps-bench';
@@ -123,6 +124,7 @@ function Body({ page, size, width }: { page: LabPage; size: Density; width: stri
       {page.id === 'jobs' && <JobsLab />}
       {page.id === 'settings' && <SettingsLab />}
       {page.id === 'ask' && <AskLab />}
+      {page.id === 'comments' && <CommentsLab />}
       {page.id === 'point' && <PointLab />}
     </DialogHost>
   );

@@ -15,6 +15,7 @@ import {
   type ReviewTarget as Target,
   type ReviewThread,
 } from '@lun-ds/ui';
+import { FlowThread } from './lab-thread';
 
 /*
  * One review layer for every Workspace: comments people leave and findings checks report, on any target a Workspace
@@ -76,6 +77,7 @@ export function useReview({
   check,
   version = '',
   onAudit,
+  flow,
 }: {
   targets: readonly ReviewTarget[];
   /** The target of the current selection, where "Comment" starts a thread. */
@@ -92,6 +94,8 @@ export function useReview({
   /** Changes when the checked content changes, so a stale report says so. */
   version?: string;
   onAudit?: () => void;
+  /** Draw the threads as a chat draws its conversation (a proposal of the Lab). */
+  flow?: boolean;
 }) {
   const [threads, setThreads] = useState<readonly Thread[]>(seed);
   const [status, setStatus] = useState('all');
@@ -238,7 +242,11 @@ export function useReview({
       const thread = list?.querySelector(`[data-thread="${CSS.escape(openId)}"]`);
       const target = event.target as Element;
       // Another comment's press opens it in place of this one; folding first would move it away under the pointer.
-      if (thread?.contains(target) || target.closest?.('.ui-bubble-text, .ui-popover')) return;
+      if (
+        thread?.contains(target) ||
+        target.closest?.('.ui-bubble-text, .lab-flow-head, .ui-popover')
+      )
+        return;
       setOpenId('');
     };
     document.addEventListener('pointerdown', fold, true);
@@ -396,8 +404,9 @@ export function useReview({
     author === 'all' ? 'everyone' : nameOf(author),
   ].join(' · ');
 
+  const ThreadPart = flow ? FlowThread : CommentThread;
   const moveTargets = [{ id: PAGE, label: 'The page' }, ...targets];
-  const commentsBody = (
+  const commentList = (
     <CommentList
       summary={summary}
       addLabel={`Add comment on ${labelFor(here)}`}
@@ -432,7 +441,7 @@ export function useReview({
         >
           {group.threads.length > 0 &&
             group.threads.map((thread) => (
-              <CommentThread
+              <ThreadPart
                 key={thread.id}
                 thread={thread}
                 me={ME}
@@ -452,6 +461,8 @@ export function useReview({
       ))}
     </CommentList>
   );
+
+  const commentsBody = flow ? <div className="lab-flow">{commentList}</div> : commentList;
 
   const findingsBody = (
     <div className="lab-review-findings">
