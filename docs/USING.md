@@ -9,7 +9,7 @@ LUN ships as four packages in one version, on npm under the scope `@lun-ds`. Eve
 | `@lun-ds/ui`     | React components, the shell and Stage templates on React Aria, with the desktop tokens (sizes XS to L)                      | beta   | Desktop software in React                       |
 | `@lun-ds/web`    | CSS and a markup contract with a React binding: header, hero, showreel, cards, forms, article, media, video                 | alpha  | Websites, with or without React                 |
 
-**alpha** means the contract may still change between versions and it is checked in Chromium only.
+**alpha** means the contract may still change between versions and it is checked in Chromium only. A part of `@lun-ds/ui` can be alpha too: it is built in the Lab for a product to try, carries the `@alpha` tag in its comment and says so in the [inventory](INVENTORY.md) and the [catalog](CATALOG.md).
 
 ## Install
 

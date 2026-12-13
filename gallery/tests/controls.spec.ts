@@ -985,3 +985,115 @@ test('the Player with its controls inside shows the bar while paused, hides it 3
   await player.locator('.ui-player-picture').hover();
   await expect(bar).toHaveAttribute('data-shown', 'true');
 });
+
+test('a colour field: a typed colour is taken on Enter, a wrong one is taken back, and the picker moves the value (LUN-11.104)', async ({
+  page,
+}) => {
+  await page.goto('/?page=color-field&size=m&view=all');
+  const field = page.locator('.ui-field').first();
+  const input = field.locator('.ui-input');
+  await expect(input).toHaveValue('#F2A65A');
+  await input.fill('#abcdef');
+  await page.keyboard.press('Enter');
+  await expect(input).toHaveValue('#ABCDEF');
+  // Not a colour: taken back on leaving.
+  await input.fill('blue');
+  await page.keyboard.press('Tab');
+  await expect(input).toHaveValue('#ABCDEF');
+  // An alpha is only taken where the field asks for one.
+  await input.fill('#ABCDEF80');
+  await page.keyboard.press('Enter');
+  await expect(input).toHaveValue('#ABCDEF');
+  // The picker's hue slider moves the text; its words are the product's.
+  await field.getByRole('button', { name: /^Choose a colour/ }).click();
+  const hue = page.getByRole('dialog').getByRole('slider', { name: 'Hue' });
+  await hue.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(input).not.toHaveValue('#ABCDEF');
+  // With an alpha the text has eight digits and the picker a slider for them.
+  await page.keyboard.press('Escape');
+  const alpha = page.locator('.ui-field').nth(1).locator('.ui-input');
+  await expect(alpha).toHaveValue('#3A6FD8CC');
+});
+
+test('a slider reports while it moves and once more when it is let go (LUN-11.105)', async ({
+  page,
+}) => {
+  await page.goto('/?page=slider&size=m&view=all');
+  const slider = page.locator('.ui-slider').first();
+  const thumb = slider.locator('.ui-slider-thumb input');
+  await expect(thumb).toHaveValue('40');
+  await expect(slider.locator('.ui-slider-value')).toHaveText('40');
+  // The second slider says its value in words.
+  await expect(page.locator('.ui-slider').nth(1).locator('.ui-slider-value')).toHaveText('middle');
+  // Measure with the font in: it sets the track's width.
+  await page.evaluate(() => document.fonts.ready.then(() => true));
+  const track = (await slider.locator('.ui-slider-track').boundingBox())!;
+  await page.mouse.move(track.x + track.width * 0.4, track.y + track.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(track.x + track.width * 0.9, track.y + track.height / 2, { steps: 6 });
+  await page.mouse.up();
+  await expect(thumb).toHaveValue(/^(8[89]|9[0-2])$/);
+});
+
+test('a value track: a point is dragged between its neighbours, moved with the arrows and taken away, and a double press sets one (LUN-12.35)', async ({
+  page,
+}) => {
+  await page.goto('/?page=timeline&size=m&view=all');
+  const take = page.getByRole('region', { name: 'Timeline of a take' }).first();
+  const points = take.locator('.ui-timeline-point');
+  await expect(points).toHaveCount(5);
+  await expect(take.locator('.ui-timeline-track[data-kind="state"]')).toHaveCount(2);
+  // The curve lies within its clip.
+  const clip = (await take.locator('[data-clip="fan0"]').boundingBox())!;
+  const drawn = (await take.locator('.ui-timeline-curve').boundingBox())!;
+  expect(drawn.y).toBeGreaterThanOrEqual(clip.y);
+  expect(drawn.y + drawn.height).toBeLessThanOrEqual(clip.y + clip.height);
+  // The arrows: up and down by 0.01, Shift by 0.1; left and right by 0.1 s.
+  const second = points.nth(1);
+  await second.focus();
+  await expect(second).toHaveAttribute('aria-label', 'Speed: 4.00 s, 80 %');
+  await page.keyboard.press('ArrowUp');
+  await expect(points.nth(1)).toHaveAttribute('aria-label', 'Speed: 4.00 s, 81 %');
+  await page.keyboard.press('Shift+ArrowDown');
+  await expect(points.nth(1)).toHaveAttribute('aria-label', 'Speed: 4.00 s, 71 %');
+  await page.keyboard.press('ArrowRight');
+  await expect(points.nth(1)).toHaveAttribute('aria-label', 'Speed: 4.10 s, 71 %');
+  // A point stays between its neighbours: 3 s of room to the next one at most.
+  for (let step = 0; step < 6; step++) await page.keyboard.press('Shift+ArrowRight');
+  await expect(points.nth(1)).toHaveAttribute('aria-label', 'Speed: 9.00 s, 71 %');
+  // Dragging moves the point and reports once.
+  await points.nth(2).scrollIntoViewIfNeeded();
+  const box = (await points.nth(2).boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 - 40, box.y + box.height / 2 - 10, { steps: 5 });
+  await page.mouse.up();
+  await expect(points.nth(2)).not.toHaveAttribute('aria-label', 'Speed: 9.00 s, 35 %');
+  // Delete takes a point away; a double press on the curve sets one.
+  await points.nth(4).focus();
+  await page.keyboard.press('Delete');
+  await expect(points).toHaveCount(4);
+  await take.locator('.ui-timeline-curve').scrollIntoViewIfNeeded();
+  const curve = (await take.locator('.ui-timeline-curve').boundingBox())!;
+  await take.locator('.ui-timeline-curve-add').dblclick({
+    position: { x: curve.width * 0.9, y: curve.height / 2 },
+  });
+  await expect(points).toHaveCount(5);
+});
+
+test('a segment holds its hidden radio, so that focusing one never moves what lies around the row', async ({
+  page,
+}) => {
+  await page.goto('/?page=segmented-control&size=m&view=all');
+  const held = await page
+    .locator('.ui-segment input')
+    .evaluateAll((inputs) =>
+      inputs.map(
+        (input) =>
+          (input.parentElement as HTMLElement).offsetParent === input.closest('.ui-segment'),
+      ),
+    );
+  expect(held.length).toBeGreaterThan(0);
+  expect(held).not.toContain(false);
+});

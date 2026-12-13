@@ -5,11 +5,12 @@ import type { IconName } from '../../packages/ui/src';
  * needs them, ports. A product that needs less leaves parts out: no ports gives the item of a project tree, flow ports alone
  * give a course or a study, typed ports give a data graph.
  */
-export type PortType = 'number' | 'bool' | 'text' | 'event' | 'record' | 'flow';
+export type PortType = 'number' | 'bool' | 'text' | 'event' | 'record' | 'flow' | 'image';
 export type Port = {
   id: string;
   label: string;
   type: PortType;
+  typeLabel?: string;
   unit?: string;
   /** The one short value a port may show (an output), or the typed value of an input that has no wire. */
   value?: string;
@@ -41,6 +42,8 @@ export type GraphNode = {
   holds?: number;
   /** What the things inside are called; nodes when not said. */
   holdsWord?: string;
+  /** Set back: drawn as below 55 % zoom at every zoom (LUN-11.106). */
+  back?: boolean;
   /** Two shares between 0 and 1: done, and checked over it (LUN-12.22). */
   progress?: readonly [number, number];
   ins?: readonly Port[];
@@ -55,7 +58,14 @@ export type GraphEdge = {
   /** Relays a person has set: points the wire is led through. */
   via?: readonly { x: number; y: number }[];
 };
-export type GraphFrame = { label: string; x: number; y: number; w: number; h: number };
+export type GraphFrame = {
+  label: string;
+  status?: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+};
 export type Scene = {
   title: string;
   use: string;
@@ -499,7 +509,101 @@ const tree: Scene = {
   ],
 };
 
-export const SCENES = { data, steps, tree } as const;
+/** A picture drawn from nodes: ports that carry a picture (a circle), a colour and points (records with a word of their own). */
+const colour = (id: string, label: string): Port => ({
+  id,
+  label,
+  type: 'record',
+  typeLabel: 'Colour',
+});
+const picture: Scene = {
+  title: 'Picture',
+  use: 'A picture from nodes: picture ports, colour and points as records with their own word, the control part set back, a frame with its state',
+  selected: 'mix',
+  frames: [{ label: 'Variants', status: 'running', x: 240, y: -50, w: 280, h: 250 }],
+  nodes: [
+    {
+      id: 'visitor',
+      x: 0,
+      y: 40,
+      look: 'source',
+      name: 'Visitor',
+      kind: 'Sensor',
+      icon: 'activity',
+      status: 'Live',
+      back: true,
+      outs: [num('calm', 'Calm', { value: '0.7' })],
+    },
+    {
+      id: 'mix',
+      x: 280,
+      y: 0,
+      look: 'process',
+      name: 'Mix colours',
+      kind: 'Colour',
+      icon: 'color-swatch',
+      ins: [num('amount', 'Amount'), colour('warm', 'Warm'), colour('cold', 'Cold')],
+      outs: [colour('colour', 'Colour')],
+    },
+    {
+      id: 'gradient',
+      x: 560,
+      y: 0,
+      look: 'process',
+      name: 'Gradient',
+      kind: 'Picture',
+      icon: 'chart-area',
+      ins: [colour('colour', 'Colour')],
+      outs: [{ id: 'picture', label: 'Picture', type: 'image' }],
+    },
+    {
+      id: 'particles',
+      x: 560,
+      y: 190,
+      look: 'process',
+      name: 'Particles',
+      kind: 'Picture',
+      icon: 'dots',
+      ins: [num('count', 'Count', { field: true, value: '120' })],
+      outs: [
+        { id: 'points', label: 'Points', type: 'record', typeLabel: 'Points', access: 'list' },
+      ],
+    },
+    {
+      id: 'layers',
+      x: 840,
+      y: 60,
+      look: 'process',
+      name: 'Layers',
+      kind: 'Picture',
+      icon: 'stack-2',
+      ins: [
+        { id: 'base', label: 'Base', type: 'image' },
+        { id: 'points', label: 'Points', type: 'record', typeLabel: 'Points', access: 'list' },
+      ],
+      outs: [{ id: 'picture', label: 'Picture', type: 'image' }],
+    },
+    {
+      id: 'screen',
+      x: 1120,
+      y: 80,
+      look: 'sink',
+      name: 'Screen',
+      kind: 'Display',
+      icon: 'device-desktop',
+      ins: [{ id: 'picture', label: 'Picture', type: 'image' }],
+    },
+  ],
+  edges: [
+    { from: ['visitor', 'calm'], to: ['mix', 'amount'] },
+    { from: ['mix', 'colour'], to: ['gradient', 'colour'] },
+    { from: ['gradient', 'picture'], to: ['layers', 'base'] },
+    { from: ['particles', 'points'], to: ['layers', 'points'] },
+    { from: ['layers', 'picture'], to: ['screen', 'picture'] },
+  ],
+};
+
+export const SCENES = { data, steps, tree, picture } as const;
 export type SceneId = keyof typeof SCENES;
 
 /** The type of a port in words: shape and word carry it, never colour alone. */
@@ -510,4 +614,5 @@ export const TYPE_WORDS: Record<PortType, string> = {
   event: 'Event',
   record: 'Record',
   flow: 'Next step',
+  image: 'Picture',
 };

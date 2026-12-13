@@ -15,8 +15,11 @@ import { AdditionBench } from './lab-addition-bench';
 import { SearchBench } from './lab-search-bench';
 import { TabsBench } from './lab-tabs-bench';
 import { SignsBench } from './lab-signs-bench';
+import { ColorBench, SliderBench } from './lab-color-slider-bench';
 import { TableBench } from './lab-table-bench';
 import { AnchorBench } from './lab-anchor-bench';
+import { AskLab } from './lab-ask';
+import { PointLab } from './lab-point';
 import { OverlaysBench } from './lab-overlays-bench';
 import { StepsBench } from './lab-steps-bench';
 import { FrameBench } from './lab-frame-bench';
@@ -68,6 +71,8 @@ const BENCHES: Partial<Record<ShowId, (size: 'xs' | 's' | 'm' | 'l') => ReactNod
   search: () => <SearchBench />,
   tabs: () => <TabsBench />,
   signs: () => <SignsBench />,
+  colors: () => <ColorBench />,
+  slider: () => <SliderBench />,
   datatable: () => <TableBench />,
   anchor: () => <AnchorBench />,
   overlays: () => <OverlaysBench />,
@@ -117,6 +122,8 @@ function Body({ page, size, width }: { page: LabPage; size: Density; width: stri
       {page.id === 'video' && <VideoLab />}
       {page.id === 'jobs' && <JobsLab />}
       {page.id === 'settings' && <SettingsLab />}
+      {page.id === 'ask' && <AskLab />}
+      {page.id === 'point' && <PointLab />}
     </DialogHost>
   );
 }

@@ -115,6 +115,7 @@ const EDIT_TYPES = {
   event: 'Event',
   record: 'Record',
   flow: 'Next step',
+  image: 'Picture',
 };
 
 export function GraphEditDemo({ readOnly = false }: { readOnly?: boolean }) {

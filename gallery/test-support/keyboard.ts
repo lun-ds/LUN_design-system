@@ -225,6 +225,41 @@ const interactive: Record<string, (page: Page) => Promise<void>> = {
     await page.keyboard.type('abc');
     await expect(input).toHaveValue('abc');
   },
+  async 'color-field'(page) {
+    await startInFigures(page);
+    const swatch = page.locator('.ui-swatch').first();
+    await tabTo(page, swatch);
+    // Enter opens the picker, Escape closes it and the swatch keeps the focus.
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(swatch).toBeFocused();
+    // The text is next; Enter takes a colour, Escape takes back what was typed.
+    await page.keyboard.press('Tab');
+    const input = page.locator('.ui-input').first();
+    await expect(input).toBeFocused();
+    await input.fill('#112233');
+    await page.keyboard.press('Enter');
+    await expect(input).toHaveValue('#112233');
+    await input.fill('#12');
+    await page.keyboard.press('Escape');
+    await expect(input).toHaveValue('#112233');
+  },
+  async slider(page) {
+    await startInFigures(page);
+    const thumb = page.locator('.ui-slider-thumb').first();
+    await tabTo(page, thumb);
+    const value = thumb.locator('input');
+    await page.keyboard.press('ArrowRight');
+    await expect(value).toHaveValue('41');
+    await page.keyboard.press('PageUp');
+    await expect(value).toHaveValue('51');
+    await page.keyboard.press('Home');
+    await expect(value).toHaveValue('0');
+    await page.keyboard.press('End');
+    await expect(value).toHaveValue('100');
+  },
   async 'number-field'(page) {
     await startInFigures(page);
     const input = page.locator('.ui-input').first();

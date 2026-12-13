@@ -4,11 +4,13 @@
  * port meets its node comes from the model, never from measuring the page.
  */
 
-export type GraphPortType = 'number' | 'bool' | 'text' | 'event' | 'record' | 'flow';
+export type GraphPortType = 'number' | 'bool' | 'text' | 'event' | 'record' | 'flow' | 'image';
 export type GraphPort = {
   id: string;
   label: string;
   type: GraphPortType;
+  /** The word for what the port carries where the type's word is too wide: a colour is a record named colour (LUN-11.44). Alpha. */
+  typeLabel?: string;
   unit?: string;
   /** The one short value a port may show (an output), or the typed value of an input that has no wire. */
   value?: string;
@@ -38,6 +40,8 @@ export type GraphNode = {
   holds?: number;
   /** What the things inside are called. */
   holdsWord?: string;
+  /** The node is set back: drawn as below 55 % zoom at every zoom, with its place and wires unchanged (LUN-11.106). Alpha. */
+  back?: boolean;
   /** Two shares between 0 and 1: done, and checked over it (LUN-12.22). */
   progress?: readonly [number, number];
   ins?: readonly GraphPort[];
@@ -59,6 +63,8 @@ export type GraphFrame = {
   y: number;
   w: number;
   h: number;
+  /** The state of what the frame holds, in words after its name, such as running or frozen (LUN-11.74). Alpha. */
+  status?: string;
   /** the nodes inside; a drag on the frame's name moves them together. */
   nodes?: readonly string[];
 };

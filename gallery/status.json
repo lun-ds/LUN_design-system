@@ -35,6 +35,11 @@
       "axe": "known",
       "screenshot": "pass"
     },
+    "color-field": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
     "data-table": {
       "axe": "pass",
       "screenshot": "pass",
@@ -176,6 +181,11 @@
       "keyboard": "pass"
     },
     "shortcut-field": {
+      "axe": "pass",
+      "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "slider": {
       "axe": "pass",
       "screenshot": "pass",
       "keyboard": "pass"

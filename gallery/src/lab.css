@@ -1735,3 +1735,1106 @@ textarea.lab-field-input {
     var(--surface-selected) 62% 100%
   );
 }
+
+/* Ask: the Anchor as the entry to work with an assistant. A proposal of the Lab on the Anchor's own classes (LUN-12.28); no rule
+   says any of it yet. */
+.lab-ask-frame {
+  min-height: 0;
+}
+.lab-ask-work {
+  display: grid;
+  align-content: start;
+  gap: var(--gap-group);
+}
+.lab-ask-work p {
+  max-width: var(--text-measure);
+  margin: 0;
+  border-radius: var(--radius-inner);
+}
+/* The paragraph a result or a source points to, and the one a change is prepared in. */
+.lab-ask-work p[data-revealed] {
+  background: var(--surface-selected);
+  box-shadow: 0 0 0 var(--control-between) var(--surface-selected);
+}
+.lab-ask-work ins {
+  text-decoration: none;
+  font-weight: var(--weight-medium);
+}
+/* Free text in an Inspector section stands on its text edge (LUN-12.16). */
+.lab-ask-none {
+  margin: 0;
+  padding-inline: var(--control-inset);
+}
+/* The well grows by lines with what is written, up to six (LUN-11.82), upwards: the cell stays at the last line.
+   shortcut: `field-sizing` is not in Firefox, where the field keeps one line and scrolls; measure in script if this leaves the Lab. */
+.lab-ask-bar .ui-command-search {
+  position: relative;
+  height: auto;
+  min-height: var(--control-height);
+}
+.lab-ask-input {
+  field-sizing: content;
+  height: auto;
+  max-height: calc(var(--control-line-height) * 6 + var(--control-pad) * 2);
+  padding-block: var(--control-pad);
+  overflow: auto;
+  resize: none;
+  scrollbar-width: none;
+}
+.lab-ask-cell {
+  align-self: flex-end;
+  font-size: var(--text-label-size);
+  font-weight: var(--weight-strong);
+}
+/* The cell as a button keeps the cell's box and inverts with it. */
+.ui-button.lab-ask-cell {
+  min-height: 0;
+  padding: 0;
+}
+.shell-anchor-frame[data-open] .ui-button.lab-ask-cell {
+  background: var(--control-on);
+  color: var(--control-on-ink);
+}
+/* At rest the bar is one line, however long what was left unsent. */
+.lab-ask-bar:not([data-open]) .lab-ask-input {
+  field-sizing: fixed;
+  height: var(--control-height);
+  overflow: hidden;
+  white-space: nowrap;
+}
+/* Send ends the well in the card's corner and takes back the field's inset. */
+.ui-button.lab-ask-send {
+  align-self: flex-end;
+  margin-inline-end: calc(var(--control-inset) * -1);
+  border-radius: var(--anchor-corner);
+}
+/* The line directly above the field: what goes with the question, and how thoroughly it is answered. One line, whatever its
+   number, so that the card keeps its height. */
+.lab-ask-context {
+  display: flex;
+  align-items: center;
+  gap: var(--control-gap);
+  height: var(--control-height);
+  cursor: auto;
+}
+.lab-ask-refs {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: var(--space-1);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.lab-ask-ref {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: calc(var(--control-height) - var(--space-1) * 2);
+  padding-inline-start: calc(var(--space-1) * 2);
+  border-radius: var(--radius-inner);
+  background: var(--surface-selected);
+  font-size: var(--text-label-size);
+  white-space: nowrap;
+}
+.lab-ask-ref .ui-icon {
+  width: var(--space-4);
+  height: var(--space-4);
+}
+.lab-ask-ref button {
+  display: grid;
+  place-items: center;
+  width: calc(var(--control-height) - var(--space-1) * 2);
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.lab-ask-ref button[data-focus-visible] {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: calc(var(--focus-width) * -1);
+}
+/* How thoroughly: a part of the card, not a window over it, on a ground of its own so that it stands apart from the
+   conversation. It takes its room from the conversation, so the card keeps its height. */
+.lab-ask-bar {
+  --how-height: var(--control-height);
+}
+/* LUN-9.9: the card grows and goes back in `--dur-reveal`; what it holds resolves by opacity, starting `--dur-state` after
+   the card, and leaves first. No slide (LUN-9.4). */
+/* While the card's height moves, the field stays at its foot and nothing is squeezed. */
+.lab-ask-bar.shell-anchor-frame {
+  justify-content: flex-end;
+}
+.lab-ask-bar > * {
+  flex-shrink: 0;
+}
+.lab-ask-bar .ui-command-results-inner {
+  opacity: 0;
+  transition: opacity var(--dur-state) var(--ease-std);
+}
+.lab-ask-bar .ui-command-results[data-listed] .ui-command-results-inner {
+  opacity: 1;
+  transition: opacity var(--dur-reveal) var(--ease-std) var(--dur-state);
+}
+/* What goes with the question and the choice of model share one place: one leaves, then the other resolves. */
+.lab-ask-swap {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.lab-ask-swap > * {
+  grid-area: 1 / 1;
+  display: flex;
+  min-width: 0;
+}
+.lab-ask-swap > *,
+.lab-ask-how > * {
+  opacity: 1;
+  transition:
+    opacity var(--dur-reveal) var(--ease-std) var(--dur-state),
+    visibility 0s;
+}
+.lab-ask-swap > [inert],
+.lab-ask-how[inert] > * {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-state) var(--ease-std),
+    visibility 0s var(--dur-state);
+}
+.lab-ask-tune {
+  border-radius: var(--anchor-corner);
+  cursor: auto;
+  transition: background-color var(--dur-reveal) var(--ease-std);
+}
+.lab-ask-bar[data-open]:has(.lab-ask-chats) .lab-ask-tune {
+  margin-inline: var(--control-between);
+}
+.lab-ask-tune[data-open] {
+  background: var(--surface-selected);
+}
+.lab-ask-how {
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition:
+    height var(--dur-reveal) var(--ease-std),
+    visibility var(--dur-reveal);
+}
+.lab-ask-tune[data-open] .lab-ask-how {
+  height: var(--how-height);
+  visibility: visible;
+}
+.lab-ask-strip {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--control-between);
+  padding-inline-start: var(--control-between);
+  font-size: var(--text-label-size);
+}
+.lab-ask-strip > span {
+  flex: none;
+  width: var(--space-7);
+}
+.lab-ask-strip-run {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.lab-ask-strip-row {
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* As the tabs run out: soft where more lies, and gone under the arrow. */
+  mask-image: linear-gradient(
+    to right,
+    transparent var(--gone-left, 0%),
+    black var(--fade-left, 0%),
+    black calc(100% - var(--fade-right, 0%)),
+    transparent calc(100% - var(--gone-right, 0%))
+  );
+}
+.lab-ask-strip-run[data-more-left] .lab-ask-strip-row {
+  --gone-left: calc(var(--control-height) - var(--space-1) * 2);
+  --fade-left: calc(var(--control-height) + var(--space-4));
+}
+.lab-ask-strip-run[data-more-right] .lab-ask-strip-row {
+  --gone-right: calc(var(--control-height) - var(--space-1) * 2);
+  --fade-right: calc(var(--control-height) + var(--space-4));
+}
+/* The row takes its whole width and scrolls; the package's control would squeeze it. */
+.lab-ask-strip .ui-segmented,
+.lab-ask-strip .ui-segments {
+  width: max-content;
+  max-width: none;
+}
+/* As high as the chips they replace, so that the ground shows around the chosen one. */
+.lab-ask-strip .ui-segment,
+.lab-ask-strip-run > .ui-icon-button {
+  height: calc(var(--control-height) - var(--space-1) * 2);
+  min-height: 0;
+  padding-block: 0;
+}
+.lab-ask-strip .ui-segmented {
+  padding-block: var(--space-1);
+}
+.lab-ask-strip-run > .ui-icon-button {
+  position: absolute;
+  top: var(--space-1);
+}
+.lab-ask-strip-run > .lab-ask-earlier {
+  left: 0;
+}
+.lab-ask-strip-run > .lab-ask-later {
+  right: 0;
+}
+/* The chosen one as the chosen tab: raised on the ground, not inverted as the package's segments are. Forced colours keep
+   the package's own mark. */
+@media (forced-colors: none) {
+  .lab-ask-strip .ui-segment[data-selected] {
+    background: var(--surface-raised);
+    color: inherit;
+  }
+  .lab-ask-strip .ui-segment[data-selected] .ui-icon {
+    color: inherit;
+  }
+  .lab-ask-strip .ui-segment[data-hovered]:not([data-selected]),
+  .lab-ask-strip .ui-segment[data-pressed]:not([data-selected]) {
+    background: color-mix(in srgb, var(--surface-raised) 50%, transparent);
+    box-shadow: none;
+  }
+}
+.lab-ask-work p[data-markable] {
+  cursor: pointer;
+}
+/* A thinner margin than a revealed one, so that two marked paragraphs stay two. */
+.lab-ask-work p[data-marked] {
+  background: var(--surface-selected);
+  box-shadow: 0 0 0 var(--space-1) var(--surface-selected);
+}
+/* An answer on its way: the working line in the lane at the foot of the well (LUN-17.28), as a field's. */
+.lab-ask-bar[data-working] .ui-command-search::before,
+.lab-ask-bar[data-working] .ui-command-search::after {
+  content: '';
+  position: absolute;
+  bottom: var(--line-air);
+  left: var(--space-1);
+  height: var(--progress-height);
+  background: currentColor;
+  pointer-events: none;
+}
+.lab-ask-bar[data-working] .ui-command-search::before {
+  right: var(--space-1);
+  opacity: 0.25;
+}
+.lab-ask-bar[data-working] .ui-command-search::after {
+  width: calc((100% - var(--space-1) * 2) * 0.4);
+  animation: ui-pending calc(var(--dur-panel) * 4) var(--ease-std) infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab-ask-bar[data-working] .ui-command-search::after {
+    animation: none;
+  }
+}
+/* A row: its sign under the cell, its text on the edge of the text typed, and where it belongs said once at its end. */
+/* A result in one line: its sign under the cell, the name, what is in it, and at the end where or when. */
+.lab-ask-row {
+  position: relative;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--control-gap);
+  white-space: nowrap;
+}
+/* Ten rows before the list scrolls: the groups stand apart, and the last row, the question to the assistant, stays in view. */
+.lab-ask-bar .ui-command-list {
+  max-height: calc(var(--control-height) * 10);
+}
+.lab-ask-bar .ui-command-list > [role='group'] + [role='group'] {
+  margin-top: var(--control-between);
+}
+/* The marker is the chat's and the Stepper's. The one that Enter takes is inverted. */
+.lab-ask-sign {
+  position: absolute;
+  top: calc((var(--control-height) - var(--control-line-height)) / 2 - var(--space-1));
+  left: calc((var(--control-height) - var(--control-line-height)) / 2 - var(--space-1));
+  width: calc(var(--control-line-height) + var(--space-1) * 2);
+  height: calc(var(--control-line-height) + var(--space-1) * 2);
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-inner);
+  font-size: var(--text-label-size);
+  font-weight: var(--weight-strong);
+}
+.lab-ask-sign[data-initials] {
+  background: var(--surface-selected);
+}
+.lab-ask-row[aria-selected='true'] .lab-ask-sign {
+  background: var(--control-on);
+  color: var(--control-on-ink);
+}
+.lab-ask-row[aria-selected='true'] .lab-ask-sign .ui-icon {
+  color: var(--control-on-ink);
+}
+.lab-ask-name,
+.lab-ask-detail {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* A name orders where something follows it; a command or a person alone is what acts (LUN-3.12). */
+.lab-ask-name {
+  flex: 0 1 auto;
+  font-weight: var(--weight-medium);
+}
+.lab-ask-name:has(~ .lab-ask-detail) {
+  font-weight: var(--weight-strong);
+}
+.lab-ask-detail {
+  flex: 1 1 0;
+}
+.lab-ask-detail mark {
+  background: none;
+  color: inherit;
+  font-weight: var(--weight-strong);
+}
+.lab-ask-aside {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--control-gap);
+  margin-inline-start: auto;
+  font-size: var(--text-label-size);
+  line-height: var(--label-line);
+}
+/* A footnote: grey type is for these only. */
+.lab-ask-aside[data-note] {
+  color: var(--text-secondary);
+}
+/* The chats as folder tabs, after the owner's reference (2026-12-12): a grey strip to the card's edges, the chosen tab a tongue of
+   the card's ground that runs out into its conversation. A proposal against the package's Tabs and
+   LUN-11.13 (inverted, no ground). */
+.lab-ask-bar[data-open]:has(.lab-ask-chats) {
+  --folder: var(--space-4);
+  --anchor-corner: calc(var(--folder) - var(--control-between));
+  padding: 0;
+  border-radius: var(--folder);
+}
+.lab-ask-bar[data-open]:has(.lab-ask-chats) .ui-command-search {
+  width: auto;
+  margin: 0 var(--control-between) var(--control-between);
+}
+.lab-ask-chats {
+  --tab-height: calc(var(--control-height) + calc(var(--space-1) * 2));
+  --strip: var(--surface-selected);
+  position: relative;
+  min-width: 0;
+  cursor: auto;
+}
+.lab-ask-chats::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--tab-height);
+  background: var(--strip);
+}
+/* The handle lies in the card's top edge and shows a grip under the pointer or the keyboard. */
+.lab-ask-chats > .ui-splitter {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: calc(var(--space-1) * 2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: ns-resize;
+  touch-action: none;
+  outline: none;
+}
+.lab-ask-chats > .ui-splitter::after {
+  content: '';
+  width: var(--control-height);
+  height: var(--space-1);
+  border-radius: var(--radius-inner);
+  background: var(--text-primary);
+  opacity: 0;
+}
+.lab-ask-chats > .ui-splitter:is(:hover, :focus-visible, [data-dragging])::after {
+  opacity: 1;
+}
+.lab-ask-chats .ui-tabs-row {
+  position: relative;
+  box-sizing: border-box;
+  /* The plus keeps its room; the arrow to the right takes its own only while it stands. */
+  max-width: calc(100% - var(--control-height) - var(--space-1));
+  margin: 0;
+  padding: 0 var(--folder) 0 0;
+  scroll-padding-inline: calc(var(--control-height) * 2) var(--space-7);
+  scrollbar-width: none;
+  /* Where more tabs lie, the row runs out softly; under the left arrow it is gone. Nothing fades where nothing follows. */
+  mask-image: linear-gradient(
+    to right,
+    transparent var(--gone, 0%),
+    black var(--fade-left, 0%),
+    black calc(100% - var(--fade-right, 0%)),
+    transparent
+  );
+}
+.lab-ask-chats[data-more-left] .ui-tabs-row {
+  --gone: calc(var(--control-height) - var(--space-1) * 2);
+  --fade-left: calc(var(--control-height) * 2);
+}
+.lab-ask-chats[data-more-right] .ui-tabs-row {
+  --fade-right: var(--space-7);
+}
+.lab-ask-chats[data-more-right] .ui-tabs-row {
+  max-width: calc(100% - var(--control-height) * 2 - var(--space-1));
+}
+.lab-ask-chats .ui-tabs {
+  gap: 0;
+}
+.lab-ask-chats .ui-tab {
+  position: relative;
+  justify-content: center;
+  min-height: var(--tab-height);
+  padding-inline: var(--space-4) var(--control-pad);
+  border-radius: var(--folder) var(--folder) 0 0;
+  font-weight: var(--weight-medium);
+}
+.lab-ask-chats .ui-tab-name {
+  max-width: calc(var(--control-height) * 4);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lab-ask-chats .ui-tab[data-hovered]:not([data-selected]),
+.lab-ask-chats .ui-tab[data-pressed]:not([data-selected]) {
+  background: color-mix(in srgb, var(--surface-raised) 50%, transparent);
+  box-shadow: none;
+}
+.lab-ask-chats .ui-tab[data-selected] {
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  font-weight: var(--weight-strong);
+}
+/* A small cross in the text colour: the package draws it for an inverted tab. */
+.lab-ask-chats .ui-tab[data-selected] .ui-tab-close .ui-icon {
+  width: var(--space-4);
+  height: var(--space-4);
+  color: var(--text-primary);
+}
+.lab-ask-chats .ui-tab:not([data-selected]) .ui-tab-close {
+  opacity: 0;
+  pointer-events: none;
+}
+/* An empty new chat that is the only tab cannot be closed. */
+.lab-ask-chats .ui-tab[data-tab='new']:only-child .ui-tab-close {
+  display: none;
+}
+/* The run-out of the chosen tab into the card, on both sides. */
+.lab-ask-chats .ui-tab[data-selected]::before,
+.lab-ask-chats .ui-tab[data-selected]::after,
+.lab-ask-chats .ui-tab-panel::before,
+.lab-ask-chats .ui-tab-panel::after {
+  content: '';
+  position: absolute;
+  width: var(--folder);
+  height: var(--folder);
+  pointer-events: none;
+}
+.lab-ask-chats .ui-tab[data-selected]::before {
+  right: 100%;
+  bottom: 0;
+  background: radial-gradient(circle at 0 0, transparent var(--folder), var(--surface-raised) 0);
+}
+.lab-ask-chats .ui-tab[data-selected]::after {
+  left: 100%;
+  bottom: 0;
+  background: radial-gradient(circle at 100% 0, transparent var(--folder), var(--surface-raised) 0);
+}
+/* The conversation's own top corners are round, with the strip behind them; under a first tab that is chosen there is none. */
+.lab-ask-chats .ui-tab-panel {
+  position: relative;
+  /* One height for every chat, also a new one, so that the tabs stay where they are; the handle changes it. */
+  height: var(--chat-height);
+  max-height: calc(100vh - var(--space-7) * 6);
+  transition: height var(--dur-reveal) var(--ease-std);
+}
+.lab-ask-bar:has(.lab-ask-tune[data-open]) .lab-ask-chats .ui-tab-panel {
+  height: calc(min(var(--chat-height), 100vh - var(--space-7) * 6) - var(--how-height));
+}
+/* The handle is followed at once. */
+.lab-ask-chats:has([data-dragging]) .ui-tab-panel {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab-ask-tune,
+  .lab-ask-how,
+  .lab-ask-how > *,
+  .lab-ask-swap > *,
+  .lab-ask-bar .ui-command-results-inner,
+  .lab-ask-chats .ui-tab-panel {
+    transition: none !important;
+  }
+}
+.lab-ask-chats .ui-tab-panel::before {
+  top: 0;
+  left: 0;
+  background: radial-gradient(circle at 100% 100%, transparent var(--folder), var(--strip) 0);
+}
+.lab-ask-chats .ui-tab-panel::after {
+  top: 0;
+  right: 0;
+  background: radial-gradient(circle at 0 100%, transparent var(--folder), var(--strip) 0);
+}
+.lab-ask-chats:has(.ui-tab:first-child[data-selected]) .ui-tab-panel::before {
+  display: none;
+}
+.lab-ask-chats .ui-tab[data-focus-visible] {
+  outline-offset: calc(var(--focus-width) * -1);
+}
+.lab-ask-chats > .ui-icon-button {
+  position: absolute;
+  top: var(--space-1);
+}
+.lab-ask-chats > .lab-ask-plus {
+  right: var(--space-1);
+}
+.lab-ask-chats > .lab-ask-later {
+  right: calc(var(--control-height) + var(--space-1));
+}
+/* The arrow to earlier chats lies over the row's start, so that no tab moves when it appears. */
+.lab-ask-chats > .lab-ask-earlier {
+  left: 0;
+  z-index: 1;
+}
+.lab-ask-chats[data-plus='hover'] > .lab-ask-plus {
+  opacity: 0;
+}
+.lab-ask-chats[data-plus='hover']:is(:hover, :focus-within) > .lab-ask-plus {
+  opacity: 1;
+}
+.lab-ask-thread {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+  height: 100%;
+  box-sizing: border-box;
+  padding: var(--space-4) var(--control-between) var(--control-gap);
+  overflow: auto;
+  scrollbar-width: none;
+  font-size: var(--text-app-body-size);
+  line-height: var(--control-line-height);
+  cursor: auto;
+}
+.lab-ask-thread:focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: calc(var(--focus-width) * -1);
+}
+.stage-detail .lab-ask-thread {
+  max-width: var(--text-measure);
+  height: auto;
+  max-height: none;
+}
+.lab-ask-thread p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+/* A question and its answer, two steps of one flow. Space keeps one apart from the next; no ground, no box (LUN-7.3). */
+.lab-ask-exchange {
+  flex: none;
+  overflow: clip;
+}
+/* A short chat stands at the foot, next to the field. */
+.lab-ask-exchange:first-child {
+  margin-top: auto;
+}
+.lab-ask-turn {
+  display: grid;
+  grid-template-columns: var(--control-height) minmax(0, 1fr);
+  column-gap: var(--control-gap);
+}
+.lab-ask-lane {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding-bottom: var(--space-1);
+}
+/* The line of the flow (LUN-11.64): it fills once, when the answer is there (LUN-9.7). */
+.lab-ask-lane .flow-line {
+  --flow-start: scaleY(0);
+  flex: 1;
+  width: var(--graph-edge-width);
+}
+/* The marker is the Stepper's: a text line with 4 px around it, centred on the first line. */
+.lab-ask-author {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(var(--control-line-height) + var(--space-1) * 2);
+  height: calc(var(--control-line-height) + var(--space-1) * 2);
+  margin-top: calc(var(--space-1) * -1);
+  border-radius: var(--radius-inner);
+  font-size: var(--text-label-size);
+  font-weight: var(--weight-strong);
+}
+.lab-ask-author[data-person='me'] {
+  background: var(--control-on);
+  color: var(--control-on-ink);
+}
+/* As a Stepper's steps: what is current is inverted, what is past is quiet. */
+.lab-ask-author[data-person='other'],
+[data-folded] .lab-ask-author {
+  background: var(--surface-selected);
+  color: var(--text-primary);
+}
+.lab-ask-body {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.lab-ask-turn:not([data-assistant]):not(:only-child) .lab-ask-body {
+  padding-bottom: var(--control-between);
+}
+/* What was asked leads and names the exchange; what was answered is read (LUN-3.12). */
+.lab-ask-asked {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--control-gap);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+/* The times stand under one another, with or without a chevron. */
+div.lab-ask-asked {
+  box-sizing: border-box;
+  padding-inline-end: calc(var(--control-line-height) + var(--control-gap));
+}
+button.lab-ask-asked {
+  cursor: pointer;
+}
+button.lab-ask-asked[data-hovered] {
+  background: var(--surface-selected);
+}
+.lab-ask-asked .ui-icon {
+  flex: none;
+  width: var(--control-line-height);
+  height: var(--control-line-height);
+}
+.lab-ask-question {
+  flex: 1;
+  min-width: 0;
+  font-weight: var(--weight-strong);
+  overflow-wrap: anywhere;
+}
+/* A footnote: grey type is for these only. */
+.lab-ask-when {
+  flex: none;
+  color: var(--text-secondary);
+  font-size: var(--text-label-size);
+}
+[data-folded] .lab-ask-question,
+.lab-ask-thread .lab-ask-gist {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lab-ask-gist {
+  cursor: pointer;
+}
+.lab-ask-with {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  font-size: var(--text-label-size);
+}
+.lab-ask-with > span {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.lab-ask-with .ui-icon {
+  width: var(--space-4);
+  height: var(--space-4);
+}
+/* Text buttons hang out by their own inset, so that their words stand on the text edge. */
+.lab-ask-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--control-gap);
+}
+.lab-ask-acts {
+  margin-top: var(--space-1);
+}
+.lab-ask-acts[aria-label='Read for this answer'] {
+  margin-inline-start: calc(var(--space-1) * -1);
+}
+/* What was made: a row bare at rest, a surface under the pointer, as a row of the Branch (LUN-11.85). */
+.lab-ask-made {
+  display: flex;
+  align-items: center;
+  gap: var(--control-gap);
+  min-height: var(--control-height);
+  margin-inline: calc(var(--space-1) * -1);
+  padding-inline: var(--space-1);
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+button.lab-ask-made {
+  cursor: pointer;
+}
+button.lab-ask-made[data-hovered] {
+  background: var(--surface-selected);
+}
+.lab-ask-made .ui-icon {
+  flex: none;
+  width: var(--control-line-height);
+  height: var(--control-line-height);
+}
+.lab-ask-made > span:not(.lab-ask-state) {
+  font-weight: var(--weight-strong);
+  white-space: nowrap;
+}
+.lab-ask-state {
+  min-width: 0;
+  font-size: var(--text-label-size);
+}
+/* The number that ties a sentence to its source. */
+.lab-ask-cite {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--control-line-height);
+  height: var(--control-line-height);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: var(--surface-selected);
+  color: inherit;
+  font: inherit;
+  font-size: var(--text-label-size);
+  font-weight: var(--weight-strong);
+  vertical-align: top;
+  cursor: pointer;
+}
+.lab-ask-asked[data-focus-visible],
+.lab-ask-made[data-focus-visible],
+.lab-ask-cite[data-focus-visible] {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: calc(var(--focus-width) * -1);
+}
+.lab-ask-thread .ui-pending {
+  min-height: var(--control-line-height);
+}
+/* The segment of the comparison stands on the card, directly above the well. */
+.lab-ask-above {
+  display: flex;
+  padding-inline-start: calc(var(--control-height) + var(--control-gap));
+  cursor: auto;
+}
+/* A chat in the Stage's list: its title, and where it belongs at the row's end. */
+.lab-ask-chat {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--control-gap);
+}
+
+/* Point (Lab): referring by pointing. One layer over the surface takes the pointer while the mode is held; what is meant, what is
+   in work and what is proposed are drawn over the thing's own box, so no surface has to know of it. */
+.lab-point-box {
+  position: relative;
+  min-height: 100%;
+}
+.lab-point-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.lab-point-catch {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  cursor: crosshair;
+  touch-action: none;
+}
+/* A thing in front: its box with the air of a control around it. A clip keeps its own box. */
+.lab-point-front {
+  position: absolute;
+  box-sizing: content-box;
+  margin: calc(var(--control-between) * -1);
+  padding: var(--control-between);
+  border-radius: var(--radius-inner);
+  transition: box-shadow var(--dur-state) var(--ease-std);
+}
+.lab-video .lab-point-front {
+  margin: 0;
+  padding: 0;
+}
+.lab-point-layer[data-feedback='forward'] .lab-point-front {
+  box-shadow: var(--shadow-raised-hover);
+}
+.lab-point-layer[data-feedback='inverted'] .lab-point-front {
+  backdrop-filter: invert(1);
+}
+/* Fresh: a line at the foot, no badge. In work: the working line in its place (LUN-17.28). */
+.lab-point-front[data-fresh] {
+  border-bottom: var(--progress-height) solid currentColor;
+}
+.lab-point-front[data-working]::before,
+.lab-point-front[data-working]::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: var(--progress-height);
+  background: currentColor;
+}
+.lab-point-front[data-working]::before {
+  right: 0;
+  opacity: 0.25;
+}
+.lab-point-front[data-working]::after {
+  width: 40%;
+  animation: ui-pending calc(var(--dur-panel) * 4) var(--ease-std) infinite alternate;
+}
+/* A mark: the number one says. Round for a thing, square for a place. */
+.lab-point-mark {
+  position: absolute;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: calc(var(--space-4) + var(--space-1) * 2);
+  height: calc(var(--space-4) + var(--space-1) * 2);
+  padding: 0;
+  border: 0;
+  border-radius: var(--space-4);
+  background: var(--control-on);
+  color: var(--control-on-ink);
+  font: inherit;
+  font-size: var(--text-label-size);
+  font-weight: var(--weight-strong);
+  pointer-events: auto;
+  cursor: pointer;
+}
+.lab-point-pointer .ui-icon {
+  color: inherit;
+}
+.lab-point-mark[data-place] {
+  border-radius: var(--radius-inner);
+}
+/* Beside a text a mark stands in the margin, clear of the words: a thing's at the right, a place's at the left. */
+.lab-point-box:not(.lab-video) .lab-point-mark {
+  translate: var(--control-between) -50%;
+}
+.lab-point-box:not(.lab-video) .lab-point-mark[data-place] {
+  translate: calc(-100% - var(--control-between)) -50%;
+}
+/* The grip of a proposal sits on its line, so it covers nothing below: pulled towards oneself it keeps. */
+.lab-point-grip {
+  position: absolute;
+  translate: -50% -50%;
+  display: grid;
+  align-content: center;
+  width: var(--space-7);
+  height: calc(var(--space-4) + var(--space-1) * 2);
+  margin-top: calc(var(--control-between) + var(--progress-height) / 2);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+}
+.lab-video .lab-point-grip {
+  margin-top: calc(var(--progress-height) / 2);
+}
+.lab-point-grip::before {
+  content: '';
+  height: calc(var(--progress-height) * 3);
+  border-radius: var(--progress-height);
+  background: currentColor;
+}
+:is(.lab-point-mark, .lab-point-grip):focus-visible {
+  outline: calc(var(--line-width) * 2) solid currentColor;
+  outline-offset: var(--line-air);
+}
+.lab-point-lasso {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--line-width);
+}
+/* The Lab's other answer to presence: a pointer with a name that travels to the thing in work. */
+.lab-point-pointer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--control-between);
+  padding: 0 var(--control-between);
+  border-radius: var(--radius-inner);
+  background: var(--control-on);
+  color: var(--control-on-ink);
+  font-size: var(--text-label-size);
+  transition: translate var(--dur-panel) var(--ease-std);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab-point-front[data-working]::after {
+    animation: none;
+  }
+  .lab-point-front,
+  .lab-point-pointer {
+    transition: none;
+  }
+}
+/* What is meant, on the card above the well: one chip to a mark. */
+.lab-point-above {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--control-between);
+}
+.lab-point-chip {
+  display: inline-flex;
+  gap: var(--control-gap);
+}
+.lab-point-chip b {
+  font-weight: var(--weight-strong);
+}
+/* The proposals in the Inspector: the thing's name, then both answers. */
+.lab-point-list {
+  display: grid;
+  gap: var(--control-between);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lab-point-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--control-between);
+}
+.lab-point-list span {
+  flex: 1;
+  min-width: 0;
+}
+/* The fluid form of the assistant's work (a proposal of the Lab): the ground stays straight; what the assistant proposes is drawn
+   by a soft contour until it is kept, then sets into the thing's straight box and goes. The added words wave beneath. */
+.lab-point-contour,
+.lab-point-wave {
+  position: absolute;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--progress-height);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lab-point-wave path:first-child {
+  opacity: 0.25;
+}
+/* The working line's piece, running along the wave as it runs along the straight line (LUN-17.28). */
+.lab-point-wave path:last-child {
+  stroke-dasharray: 40 100;
+  animation: lab-point-wave calc(var(--dur-panel) * 4) var(--ease-std) infinite alternate;
+}
+@keyframes lab-point-wave {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -60;
+  }
+}
+.lab-point-layer[data-form='fluid'] .lab-point-grip {
+  margin-top: calc(var(--control-between) + var(--progress-height) / 2);
+}
+.lab-point-box[data-form='fluid'] ins {
+  text-decoration: underline wavy;
+  text-decoration-thickness: var(--line-width);
+  text-underline-offset: calc(var(--line-air) * 2);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab-point-wave path:last-child {
+    animation: none;
+  }
+}
+/* The history in the Inspector: one line to a sentence, an answer or a change, newest first; a change carries its ways back. */
+.lab-point-history {
+  display: grid;
+  gap: var(--gap-group);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lab-ask-none + .lab-point-history {
+  margin-block-start: var(--gap-group);
+}
+.lab-point-history li {
+  display: grid;
+  gap: var(--control-between);
+}
+/* Free text stands on the Inspector's text edge, as the buttons do (LUN-12.16). */
+.lab-point-history p,
+.lab-point-list span {
+  margin: 0;
+  padding-inline: var(--control-inset);
+}
+.lab-point-history b {
+  font-weight: var(--weight-strong);
+}
+.lab-point-history div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--control-between);
+}
+/* The edge held by the other hand on touch: a strip at the middle of the work's start, where a thumb rests, its grip inside. */
+.lab-point-frame {
+  position: relative;
+}
+.lab-point-edge {
+  position: absolute;
+  z-index: var(--layer-rail);
+  top: 50%;
+  inset-inline-start: var(--workspace-inset);
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: var(--space-7);
+  height: calc(var(--space-7) * 5);
+  border-radius: var(--radius-inner);
+  touch-action: none;
+  cursor: grab;
+}
+.lab-point-edge::before {
+  content: '';
+  width: calc(var(--progress-height) * 3);
+  height: var(--space-7);
+  border-radius: var(--progress-height);
+  background: currentColor;
+}
+.lab-point-edge[data-held] {
+  background: var(--surface-selected);
+}

@@ -60,6 +60,49 @@ const TRACKS: readonly TimelineTrack[] = [
   },
 ];
 
+/** A recorded take: two valves that are on in stretches, and the speed of a fan as a curve a person can edit. */
+const TAKE: readonly TimelineTrack[] = [
+  {
+    id: 'valve1',
+    name: 'Valve 1',
+    kind: 'state',
+    clips: clips('s', [
+      [1, 4.5, 'open'],
+      [8, 9.5, 'open'],
+      [14, 20, 'open'],
+    ]),
+  },
+  {
+    id: 'valve2',
+    name: 'Valve 2',
+    kind: 'state',
+    clips: clips('t', [
+      [3, 12, 'open'],
+      [16, 18, 'open'],
+    ]),
+  },
+  {
+    id: 'fan',
+    name: 'Fan speed',
+    kind: 'value',
+    clips: [
+      {
+        id: 'fan0',
+        start: 0,
+        end: 22,
+        text: 'Speed',
+        points: [
+          { at: 0, value: 0.1 },
+          { at: 4, value: 0.8 },
+          { at: 9, value: 0.35 },
+          { at: 15, value: 0.9 },
+          { at: 22, value: 0.2 },
+        ],
+      },
+    ],
+  },
+];
+
 /** Many clips: a two-hour file with 10,000 lines of words, to show that only the clips in view are drawn. */
 const MANY: readonly TimelineTrack[] = [
   {
@@ -76,18 +119,26 @@ const MANY: readonly TimelineTrack[] = [
   },
 ];
 
-export function TimelineDemo({ many = false, zoom = 100 }: { many?: boolean; zoom?: number }) {
-  const [tracks, setTracks] = useState(many ? MANY : TRACKS);
+export function TimelineDemo({
+  many = false,
+  take = false,
+  zoom = 100,
+}: {
+  many?: boolean;
+  take?: boolean;
+  zoom?: number;
+}) {
+  const [tracks, setTracks] = useState(many ? MANY : take ? TAKE : TRACKS);
   const [time, setTime] = useState(13.4);
-  const [active, setActive] = useState(many ? 'many' : 'de');
-  const [selected, setSelected] = useState<string | null>(many ? null : 'de3');
+  const [active, setActive] = useState(many ? 'many' : take ? 'fan' : 'de');
+  const [selected, setSelected] = useState<string | null>(many || take ? null : 'de3');
   return (
     <div className="timeline-demo" style={{ height: many ? 160 : 360, display: 'flex' }}>
       <Timeline
-        label={many ? 'Timeline with 10,000 lines' : 'Timeline'}
+        label={many ? 'Timeline with 10,000 lines' : take ? 'Timeline of a take' : 'Timeline'}
         tracks={tracks}
         time={time}
-        duration={many ? 7200 : 64}
+        duration={many ? 7200 : take ? 24 : 64}
         zoom={zoom}
         fps={25}
         activeTrack={active}
@@ -103,6 +154,18 @@ export function TimelineDemo({ many = false, zoom = 100 }: { many?: boolean; zoo
             all.map((entry) =>
               entry.id === track
                 ? { ...entry, clips: entry.clips.map((old) => (old.id === clip.id ? clip : old)) }
+                : entry,
+            ),
+          )
+        }
+        onPoints={(track, clip, points) =>
+          setTracks((all) =>
+            all.map((entry) =>
+              entry.id === track
+                ? {
+                    ...entry,
+                    clips: entry.clips.map((old) => (old.id === clip ? { ...old, points } : old)),
+                  }
                 : entry,
             ),
           )

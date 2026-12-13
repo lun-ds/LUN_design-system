@@ -4,7 +4,7 @@
 
 Read this before you write a component: if one of these does the job, use it. Ask before adding one ([AGENTS.md](../AGENTS.md)). Rules are cited by id in `ai/`; the machine-readable form is [catalog.json](catalog.json).
 
-133 exports. Status: `stable` when the gallery proves it (axe, screenshot, keyboard), else `beta`. Props a component takes over from React or react-aria-components are not listed.
+135 exports. Status: `stable` when the gallery proves it (axe, screenshot, keyboard), else `beta`; `alpha` for a part built in the Lab for a product to try. Props a component takes over from React or react-aria-components are not listed.
 
 ## ActionList.tsx
 
@@ -97,6 +97,27 @@ An independent yes or no as a row, bare at rest: the box inverts, the row does n
 | `invalid` | `boolean` |  | The error state (LUN-11.80): the row is red and shows no message of its own; the system says what is wrong. |
 | `signSide` | `SignSide` |  |  |
 | `aria-describedby` | `string` |  | The id of the system's message about this choice. |
+
+## ColorField.tsx
+
+### `ColorField` (component, alpha)
+
+A colour chosen (LUN-11.104, LUN-11.1): the value as text in a recessed field with a swatch in front, and a picker that opens from the swatch as a floating layer (LUN-12.4). The text says the colour, so the swatch never does alone (LUN-4.6). A text that is no colour is taken back on leaving or Enter, and Escape takes back what was typed. Alpha: a part for a product to try (MD2).
+
+`import { ColorField } from '@lun-ds/ui';` · gallery page `color-field` · LUN-11.1, LUN-11.104, LUN-11.3, LUN-12.4, LUN-4.6
+
+| Prop | Type | Needed | Meaning |
+|---|---|---|---|
+| `label` | `string` | yes | The accessible name, and the name the field shows when `showLabel` is set (LUN-11.3). |
+| `description` | `string` |  | A quiet line under the field that says what is wanted. |
+| `showLabel` | `boolean` |  |  |
+| `value` | `string` | yes | The colour as text: `#RRGGBB`, or `#RRGGBBAA` where `alpha` is set. |
+| `onChange` | `(value: string) => void` | yes |  |
+| `alpha` | `boolean` |  | The colour has a transparency: the text gains two digits and the picker a slider for them (LUN-11.104). |
+| `labels` | `{ open: string; area: string; hue: string; transparency?: string; }` | yes | The words of the picker. The product supplies them. |
+| `isInvalid` | `boolean` |  |  |
+| `autoFocus` | `boolean` |  |  |
+| `aria-describedby` | `string` |  |  |
 
 ## DataTable.tsx
 
@@ -994,6 +1015,29 @@ A key combination as text: Cmd, Ctrl, Alt, Shift in that order, then the key in 
 
 `import { shortcutOf } from '@lun-ds/ui';` · gallery page `shortcut-field`
 
+## Slider.tsx
+
+### `Slider` (component, alpha)
+
+A continuous value set by hand (LUN-11.105, LUN-11.1): the name and the value in words above a recessed track with one thumb. The arrows move one step, Page Up and Page Down a tenth of the range, Home and End the ends; dragging is never the only way. In a widget a drag that starts on it never moves the widget (LUN-11.72). Alpha: a part for a product to try (MD2).
+
+`import { Slider } from '@lun-ds/ui';` · gallery page `slider` · LUN-11.1, LUN-11.105, LUN-11.72
+
+| Prop | Type | Needed | Meaning |
+|---|---|---|---|
+| `label` | `string` | yes | The name, shown above the track with the value in words (LUN-11.105). |
+| `description` | `string` |  | A quiet line under the track that says what is wanted. |
+| `value` | `number` | yes |  |
+| `onChange` | `(value: number) => void` | yes | Reported while the thumb moves. |
+| `onChangeEnd` | `((value: number) => void)` |  | Reported once, when the thumb is let go or a key step is done: the moment to save (LUN-11.105). |
+| `minValue` | `number` |  |  |
+| `maxValue` | `number` |  |  |
+| `step` | `number` |  | What an arrow key adds. Page Up and Page Down add a tenth of the range. |
+| `formatOptions` | `NumberFormatOptions` |  | How the number is written when `valueText` is not given. |
+| `valueText` | `((value: number) => string)` |  | The value in words, such as "40 %" or "warm". The product supplies them; a screen reader reads them too. |
+| `isInvalid` | `boolean` |  |  |
+| `aria-describedby` | `string` |  |  |
+
 ## split-words.ts
 
 ### `SplitWords` (component, beta)
@@ -1414,7 +1458,7 @@ A field a value is typed into. In error (`isInvalid`) its line is red until the 
 
 _No description yet._
 
-`import { Timeline } from '@lun-ds/ui';` · gallery page `timeline`
+`import { Timeline } from '@lun-ds/ui';` · gallery page `timeline` · LUN-12.35
 
 | Prop | Type | Needed | Meaning |
 |---|---|---|---|
@@ -1441,6 +1485,8 @@ _No description yet._
 | `onChoose` | `((clips: string[]) => void)` |  | With it, Shift or Cmd/Ctrl and a press on a clip add it to the chosen clips or take it away; a plain press leaves only one. |
 | `onChangeMany` | `((track: string, clips: TimelineClip[]) => void)` |  | VW9: called once when the hand lets go of a group (chosen clips moved together, or a ripple with Alt that moved the later clips of the track too), with every clip that moved. Without it, `onChange` is called for each. |
 | `range` | `{ start: number; end: number; } \| null` |  | VW10: an In/Out range in seconds, drawn on the ruler and as two lines over the tracks; the product plays and loops it. |
+| `onPoints` | `((track: string, clip: string, points: readonly TimelinePoint[]) => void)` |  | Alpha (LUN-12.35): with it, the points of a curve can be edited: dragged between their neighbours, moved with the arrows (up and down by 0.01, Shift 0.1; left and right by 0.1 s, Shift 1 s), taken away with Delete, set with a double press on the curve. It is called once, when the hand lets go or a key step is done, with the curve as it now is. |
+| `pointLabel` | `((clip: TimelineClip, point: TimelinePoint) => string)` |  | The accessible name of a point of a curve. |
 
 ## Toast.tsx
 

@@ -16,6 +16,8 @@ export type ShowId =
   | 'search'
   | 'tabs'
   | 'signs'
+  | 'colors'
+  | 'slider'
   | 'datatable'
   | 'anchor'
   | 'overlays'
@@ -25,7 +27,8 @@ export type ShowId =
   | 'widgets'
   | 'timelinepx'
   | 'playerpx';
-export type ViewId = 'write' | 'translate' | 'spatial' | 'video' | 'jobs' | 'settings';
+export type ViewId =
+  'write' | 'translate' | 'spatial' | 'video' | 'jobs' | 'settings' | 'ask' | 'point';
 export type WebId = 'components' | 'headers' | 'site' | 'contract';
 
 export type LabPage =
@@ -71,6 +74,8 @@ export const DESKTOP: readonly LabGroup[] = [
       show('search', 'Search'),
       show('tabs', 'Tabs'),
       show('signs', 'Signs'),
+      show('colors', 'ColorField'),
+      show('slider', 'Slider'),
     ],
   },
   {
@@ -107,6 +112,8 @@ export const DESKTOP: readonly LabGroup[] = [
       { kind: 'view', id: 'video', label: 'Video' },
       { kind: 'view', id: 'jobs', label: 'Jobs' },
       { kind: 'view', id: 'settings', label: 'Settings' },
+      { kind: 'view', id: 'ask', label: 'Ask' },
+      { kind: 'view', id: 'point', label: 'Point' },
     ],
   },
   {

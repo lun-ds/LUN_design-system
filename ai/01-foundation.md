@@ -59,3 +59,5 @@ Not every response needs representation. A response can be light, haptics, motio
 What may change without requiring the relationship to begin again? Scratches, replaced modules and new software abilities are allowed.
 
 **LUN-1.7** The mental model MUST stay stable.
+
+**LUN-1.8** What a person makes with a product's tools is their work, and LUN does not govern it: a picture drawn from nodes, a photograph, a video, a model, a map, a text set into their picture. A work looks and moves as its maker draws it, and a product may show it live. LUN governs the tools, the parts that frame the work (a widget, a card, a control over it) and every word its own parts set, even a word a person wrote. Whoever draws a thing is bound by the rules of that thing. (MD1)

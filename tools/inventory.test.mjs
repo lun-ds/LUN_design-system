@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { build, generate, statusOf } from './inventory.mjs';
+import { build, generate, isAlpha, statusOf } from './inventory.mjs';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const src = join(root, 'packages/ui/src');
@@ -82,4 +82,32 @@ test('a failing check turns a module back to beta in the table', () => {
   const bad = { pages: { button: { axe: 'pass', screenshot: 'fail', keyboard: 'pass' } } };
   assert.match(build({ ...input, status: ok }), /\| Button \| `Button` \| stable \|/);
   assert.match(build({ ...input, status: bad }), /\| Button \| `Button` \| beta \|/);
+});
+
+test('a part tagged @alpha stays alpha whatever the gate proves', () => {
+  const pass = { axe: 'pass', screenshot: 'pass', keyboard: 'pass' };
+  assert.equal(statusOf(pass, true), 'alpha');
+  assert.equal(statusOf(pass, false), 'stable');
+  assert.ok(isAlpha('/**\n * A colour.\n * @alpha\n */\nexport function ColorField() {}'));
+  // A tag on a prop, which is not an export, does not make the component alpha.
+  assert.ok(
+    !isAlpha(
+      'type P = {\n  /** @alpha */\n  a?: string;\n};\n/** A track. */\nexport function Timeline() {}',
+    ),
+  );
+});
+
+test('the gallery manifest marks exactly the modules that carry @alpha', () => {
+  const manifest = readFileSync(new URL('../gallery/src/manifest.ts', import.meta.url), 'utf8');
+  const marked = [...manifest.matchAll(/source: '(\w+)',[^}]*?alpha: true/g)]
+    .map((m) => m[1])
+    .sort();
+  const tagged = readdirSync(new URL('../packages/ui/src/', import.meta.url))
+    .filter((f) => f.endsWith('.tsx'))
+    .filter((f) =>
+      isAlpha(readFileSync(new URL(`../packages/ui/src/${f}`, import.meta.url), 'utf8')),
+    )
+    .map((f) => f.replace('.tsx', ''))
+    .sort();
+  assert.deepEqual(marked, tagged);
 });

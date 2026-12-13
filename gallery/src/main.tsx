@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { PAGES, statesOf, type PageDef } from './pages';
-import { SIZES, viewsOf, type Size } from './manifest';
+import { MANIFEST, SIZES, viewsOf, type Size } from './manifest';
 import statusFile from '../status.json';
 import './gallery.css';
 import './theme';
@@ -80,6 +80,7 @@ const LINKS: Record<string, { href: string; title: string; note: string }[]> = {
   ],
 };
 const status = (id: string) => {
+  if (MANIFEST.find((page) => page.id === id)?.alpha) return 'alpha';
   const checks = (statusFile.pages as Record<string, Record<string, string> | undefined>)[id];
   return ['axe', 'screenshot', 'keyboard'].every((check) => checks?.[check] === 'pass')
     ? 'stable'
@@ -100,7 +101,8 @@ function Overview() {
       <h1>LUN gallery</h1>
       <p className="gallery-note">
         What @lun-ds/ui holds today, light, at sizes XS, S, M and L. Each page names its status:
-        stable when the gate proves it, otherwise beta.
+        stable when the gate proves it, otherwise beta; alpha for a part built in the Lab for a
+        product to try.
       </p>
       {groups.map((group) => (
         <section key={group.title} aria-labelledby={`group-${group.title}`}>

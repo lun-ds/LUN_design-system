@@ -103,6 +103,21 @@ const PAGES = [
     place: '`lab.html?view=jobs`, `settings`',
     files: ['gallery/src/lab-patterns.tsx', 'gallery/src/lab-shell.tsx'],
   },
+  {
+    name: 'Lab: Ask',
+    place: '`lab.html?view=ask`',
+    files: ['gallery/src/lab-ask.tsx', 'gallery/src/lab-ask-bar.tsx', 'gallery/src/lab-shell.tsx'],
+  },
+  {
+    name: 'Lab: Point',
+    place: '`lab.html?view=point`',
+    files: [
+      'gallery/src/lab-point.tsx',
+      'gallery/src/lab-point-layer.tsx',
+      'gallery/src/lab-ask-bar.tsx',
+      'gallery/src/lab-shell.tsx',
+    ],
+  },
 ];
 
 /** The package's components a file of the gallery uses, from its import of `@lun-ds/ui`. */

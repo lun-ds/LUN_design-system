@@ -299,3 +299,31 @@ test.describe('data views', () => {
     expect(await drawn()).toBeGreaterThan(5);
   });
 });
+
+test('a drag that starts on a slider in a widget sets the value and does not move the widget (LUN-11.105)', async ({
+  page,
+}) => {
+  await page.goto('/?page=slider&size=m&view=all');
+  const area = grid(page, 'Screen with a slider');
+  await area.scrollIntoViewIfNeeded();
+  const widget = item(page, 'Level', 'Screen with a slider');
+  const value = widget.locator('.ui-slider-thumb input');
+  // Measure with the font in: it sets the track's width.
+  await page.evaluate(() => document.fonts.ready.then(() => true));
+  const track = (await widget.locator('.ui-slider-track').boundingBox())!;
+  const thumb = (await widget.locator('.ui-slider-thumb').boundingBox())!;
+  const y = track.y + track.height / 2;
+  // From the thumb, and then from the track beside it: the value follows and the widget stays where it is.
+  await page.mouse.move(thumb.x + thumb.width / 2, y);
+  await page.mouse.down();
+  await page.mouse.move(track.x + track.width * 0.9, y, { steps: 6 });
+  await page.mouse.up();
+  await expect(value).toHaveValue(/^(8[6-9]|9[0-4])$/);
+  await expect(widget).toHaveCSS('grid-column-start', '1');
+  await page.mouse.move(track.x + track.width * 0.3, y);
+  await page.mouse.down();
+  await page.mouse.move(track.x + track.width * 0.2, y, { steps: 6 });
+  await page.mouse.up();
+  await expect(value).toHaveValue(/^(1[6-9]|2[0-4])$/);
+  await expect(widget).toHaveCSS('grid-column-start', '1');
+});

@@ -286,13 +286,13 @@
   margin-right: calc(var(--graph-grid) / -2 - var(--graph-grid));
 }
 /* The page shows through behind an open port, so its outline stays readable on the node's edge. */
-.ui-graph-port :is(rect, path)[fill='none'] {
+.ui-graph-port :is(rect, path, circle)[fill='none'] {
   fill: var(--surface-page);
 }
 .ui-graph-node[data-selected] .ui-graph-port {
   color: var(--control-on);
 }
-.ui-graph-node[data-selected] .ui-graph-port :is(rect, path) {
+.ui-graph-node[data-selected] .ui-graph-port :is(rect, path, circle) {
   stroke: var(--control-on-ink);
   paint-order: stroke;
 }
@@ -372,8 +372,10 @@
   text-decoration: underline;
 }
 
-/* Far away a node is its name: ports keep their shape, their words rest. */
+/* Far away a node is its name: ports keep their shape, their words rest. A node set back is drawn so at every zoom (LUN-11.106). */
 .ui-graph[data-far]
+  :is(.ui-graph-label, .ui-graph-kind, .ui-graph-live, .ui-graph-field, .ui-graph-note),
+.ui-graph-node[data-back]
   :is(.ui-graph-label, .ui-graph-kind, .ui-graph-live, .ui-graph-field, .ui-graph-note) {
   visibility: hidden;
 }

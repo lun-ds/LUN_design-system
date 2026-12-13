@@ -6,6 +6,8 @@ export * from './Switch';
 export * from './Select';
 export * from './TextField';
 export * from './NumberField';
+export * from './ColorField';
+export * from './Slider';
 export * from './SearchField';
 export * from './Alert';
 export * from './Toast';

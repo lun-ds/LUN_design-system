@@ -31,6 +31,7 @@ export function LabShell({
   stage,
   closeStage,
   anchor,
+  bar,
   feedback,
   reach = 'inset',
 }: {
@@ -46,6 +47,15 @@ export function LabShell({
   stage?: ReactNode;
   closeStage?: () => void;
   anchor?: React.ComponentProps<typeof AnchorBar> & { show: () => void };
+  /** A bar of the Lab's own in the Anchor's place (the Ask prototype). `overStage` keeps it over a Stage. */
+  bar?: {
+    node: ReactNode;
+    label: string;
+    open: boolean;
+    show: () => void;
+    dismiss: () => void;
+    overStage?: boolean;
+  };
   feedback?: ReactNode;
   /** LUN-12.33: `edge` lets the working surface reach the window's edges under Rail, Peek and Anchor (a 3D canvas). */
   reach?: 'inset' | 'edge';
@@ -65,11 +75,17 @@ export function LabShell({
             run: () => location.assign('/lab.html'),
           },
         };
+  const search = bar
+    ? { ...bar, shown: !stage || Boolean(bar.overStage) }
+    : anchor && {
+        label: 'Search document',
+        open: anchor.open,
+        show: anchor.show,
+        dismiss: () => anchor.onOpenChange(false, true),
+        shown: !stage,
+      };
   useShellEsc({
-    search: anchor && {
-      active: () => anchor.open && !stage,
-      dismiss: () => anchor.onOpenChange(false, true),
-    },
+    search: search && { active: () => search.open && search.shown, dismiss: search.dismiss },
     inspector: !stage ? pane?.esc : undefined,
     stage: closeStage && { active: () => Boolean(stage), dismiss: closeStage },
   });
@@ -96,7 +112,7 @@ export function LabShell({
             flow={false}
             steps={steps ?? []}
             foot={foot}
-            search={anchor && !stage ? { label: 'Search document', run: anchor.show } : undefined}
+            search={search?.shown ? { label: search.label, run: search.show } : undefined}
           />
           {railOverlay}
         </>
@@ -146,7 +162,7 @@ export function LabShell({
         !slots.commit &&
         !slots.remove
       }
-      anchor={anchor && <AnchorBar {...anchor} hidden={Boolean(stage)} />}
+      anchor={bar ? bar.node : anchor && <AnchorBar {...anchor} hidden={Boolean(stage)} />}
     >
       {feedback && <div className="lab-feedback">{feedback}</div>}
     </ShellFrame>

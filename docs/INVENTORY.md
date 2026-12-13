@@ -6,9 +6,9 @@ Every component the repository holds and what the gate proves about it.
 
 - **stable**: the gallery page of the module passes axe, a screenshot baseline and the keyboard path in every view at sizes XS, S, M and L.
 - **beta**: in `@lun-ds/ui`, but one of those checks fails, is known to fail (axe, listed in `gallery/test-support/known.ts`) or has not run.
-- **alpha**: in `@lun-ds/web`: written on the markup contract and parity-checked, not yet released as beta.
+- **alpha**: in `@lun-ds/web`: written on the markup contract and parity-checked, not yet released as beta. Also a part of `@lun-ds/ui` that carries the `@alpha` tag: built in the Lab for a product to try, checked by the gate in full, and kept alpha until the owner lifts the tag.
 
-## @lun-ds/ui controls (45 modules)
+## @lun-ds/ui controls (47 modules)
 
 | Module | Exports | Status | axe | screenshot | keyboard |
 |---|---|---|---|---|---|
@@ -17,6 +17,7 @@ Every component the repository holds and what the gate proves about it.
 | Button | `Button`, `IconButton` | stable | pass | pass | pass |
 | CategoryDot | `CategoryDot` | stable | pass | pass | pass |
 | Checkbox | `Checkbox` | stable | pass | pass | pass |
+| ColorField | `ColorField` | alpha | pass | pass | pass |
 | DataTable | `DataTable` | stable | pass | pass | pass |
 | EmptyState | `EmptyState` | stable | pass | pass | pass |
 | feedback | `SectionHeading` | stable | pass | pass | pass |
@@ -43,6 +44,7 @@ Every component the repository holds and what the gate proves about it.
 | SegmentText | `SegmentText` | stable | pass | pass | pass |
 | Select | `placeOf`, `Head`, `Options`, `Select` | stable | pass | pass | pass |
 | ShortcutField | `shortcutOf`, `ShortcutField` | stable | pass | pass | pass |
+| Slider | `Slider` | alpha | pass | pass | pass |
 | Splitter | `Splitter` | stable | pass | pass | pass |
 | StateLine | `StateLine` | stable | pass | pass | pass |
 | StatusList | `StatusRow`, `StatusGroup`, `StatusList` | stable | pass | pass | pass |

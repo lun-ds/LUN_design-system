@@ -2,7 +2,7 @@
 // components of the alpha package, each with a status.
 //   stable    gallery page passes axe, screenshot and keyboard checks in every view and size
 //   beta      in @lun-ds/ui, but a check fails, is known to fail or has not run
-//   alpha     in @lun-ds/web
+//   alpha     in @lun-ds/web, or a part of @lun-ds/ui whose component carries the `@alpha` tag (decision MD2)
 // The check results come from gallery/status.json, which the Playwright run writes.
 // node tools/inventory.mjs [--check]   (root: npm run inventory, npm run inventory:check)
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -13,11 +13,19 @@ const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const read = (file) => readFileSync(join(root, file), 'utf8');
 const kebab = (name) => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
 
-/** `stable` only when every check passed; anything else, including no result, is `beta`. */
-export function statusOf(checks) {
+/** `stable` only when every check passed; anything else, including no result, is `beta`. A part tagged `@alpha` stays alpha whatever the gate proves. */
+export function statusOf(checks, alpha = false) {
+  if (alpha) return 'alpha';
   return ['axe', 'screenshot', 'keyboard'].every((check) => checks?.[check] === 'pass')
     ? 'stable'
     : 'beta';
+}
+
+/** A component is alpha when the comment right above one of its exports carries `@alpha`. */
+export function isAlpha(source) {
+  return /\/\*\*(?:(?!\*\/)[\s\S])*?@alpha\b(?:(?!\*\/)[\s\S])*?\*\/\s*export (?:function|const) \w+/.test(
+    source,
+  );
 }
 
 function exportsOf(file) {
@@ -25,10 +33,10 @@ function exportsOf(file) {
 }
 
 export function build({ ui, templates, shell = [], status, alpha }) {
-  const row = (name, parts, page) => {
+  const row = (name, parts, page, tagged) => {
     const checks = status.pages[page];
     const cell = (check) => checks?.[check] ?? 'not run';
-    return `| ${name} | ${parts} | ${statusOf(checks)} | ${cell('axe')} | ${cell('screenshot')} | ${cell('keyboard')} |`;
+    return `| ${name} | ${parts} | ${statusOf(checks, tagged)} | ${cell('axe')} | ${cell('screenshot')} | ${cell('keyboard')} |`;
   };
   const head =
     '| Module | Exports | Status | axe | screenshot | keyboard |\n|---|---|---|---|---|---|';
@@ -41,12 +49,14 @@ export function build({ ui, templates, shell = [], status, alpha }) {
     '',
     '- **stable**: the gallery page of the module passes axe, a screenshot baseline and the keyboard path in every view at sizes XS, S, M and L.',
     '- **beta**: in `@lun-ds/ui`, but one of those checks fails, is known to fail (axe, listed in `gallery/test-support/known.ts`) or has not run.',
-    '- **alpha**: in `@lun-ds/web`: written on the markup contract and parity-checked, not yet released as beta.',
+    '- **alpha**: in `@lun-ds/web`: written on the markup contract and parity-checked, not yet released as beta. Also a part of `@lun-ds/ui` that carries the `@alpha` tag: built in the Lab for a product to try, checked by the gate in full, and kept alpha until the owner lifts the tag.',
     '',
     `## @lun-ds/ui controls (${ui.length} modules)`,
     '',
     head,
-    ...ui.map((m) => row(m.name, m.exports.map((e) => `\`${e}\``).join(', '), kebab(m.name))),
+    ...ui.map((m) =>
+      row(m.name, m.exports.map((e) => `\`${e}\``).join(', '), kebab(m.name), m.alpha),
+    ),
     '',
     `## @lun-ds/ui Stage templates (${templates.length})`,
     '',
@@ -74,7 +84,11 @@ export function generate() {
   const ui = readdirSync(join(root, 'packages/ui/src'))
     .filter((f) => f.endsWith('.tsx'))
     .sort((a, b) => a.localeCompare(b))
-    .map((f) => ({ name: f.replace('.tsx', ''), exports: exportsOf(`packages/ui/src/${f}`) }));
+    .map((f) => ({
+      name: f.replace('.tsx', ''),
+      exports: exportsOf(`packages/ui/src/${f}`),
+      alpha: isAlpha(read(`packages/ui/src/${f}`)),
+    }));
   const templates = readdirSync(join(root, 'packages/ui/src/templates'))
     .filter((f) => f.endsWith('.tsx'))
     .sort()

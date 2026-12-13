@@ -5,6 +5,8 @@ export type PageMeta = {
   /** The source file of packages/ui/src the page shows, without extension. */
   source: string;
   kind: 'component' | 'template' | 'shell';
+  /** The component carries `@alpha` (decision MD2): the index says so whatever the gate proves. */
+  alpha?: boolean;
   /** The page has a control the keyboard can reach. */
   interactive: boolean;
   /** States that cover the page when shown (an open overlay): own view, left out of the overview. */
@@ -112,6 +114,22 @@ export const MANIFEST: PageMeta[] = [
     title: 'NumberField',
     source: 'NumberField',
     kind: 'component',
+    interactive: true,
+  },
+  {
+    id: 'color-field',
+    title: 'ColorField',
+    source: 'ColorField',
+    kind: 'component',
+    alpha: true,
+    interactive: true,
+  },
+  {
+    id: 'slider',
+    title: 'Slider',
+    source: 'Slider',
+    kind: 'component',
+    alpha: true,
     interactive: true,
   },
   { id: 'alert', title: 'Alert', source: 'Alert', kind: 'component', interactive: true },

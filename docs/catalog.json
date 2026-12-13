@@ -245,6 +245,83 @@
     ]
   },
   {
+    "name": "ColorField",
+    "kind": "component",
+    "module": "ColorField.tsx",
+    "status": "alpha",
+    "gallery": "color-field",
+    "purpose": "A colour chosen (LUN-11.104, LUN-11.1): the value as text in a recessed field with a swatch in front, and a picker that opens from the swatch as a floating layer (LUN-12.4). The text says the colour, so the swatch never does alone (LUN-4.6). A text that is no colour is taken back on leaving or Enter, and Escape takes back what was typed. Alpha: a part for a product to try (MD2).",
+    "rules": [
+      "LUN-11.1",
+      "LUN-11.104",
+      "LUN-11.3",
+      "LUN-12.4",
+      "LUN-4.6"
+    ],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": "The accessible name, and the name the field shows when `showLabel` is set (LUN-11.3)."
+      },
+      {
+        "name": "description",
+        "required": false,
+        "type": "string",
+        "doc": "A quiet line under the field that says what is wanted."
+      },
+      {
+        "name": "showLabel",
+        "required": false,
+        "type": "boolean",
+        "doc": ""
+      },
+      {
+        "name": "value",
+        "required": true,
+        "type": "string",
+        "doc": "The colour as text: `#RRGGBB`, or `#RRGGBBAA` where `alpha` is set."
+      },
+      {
+        "name": "onChange",
+        "required": true,
+        "type": "(value: string) => void",
+        "doc": ""
+      },
+      {
+        "name": "alpha",
+        "required": false,
+        "type": "boolean",
+        "doc": "The colour has a transparency: the text gains two digits and the picker a slider for them (LUN-11.104)."
+      },
+      {
+        "name": "labels",
+        "required": true,
+        "type": "{ open: string; area: string; hue: string; transparency?: string; }",
+        "doc": "The words of the picker. The product supplies them."
+      },
+      {
+        "name": "isInvalid",
+        "required": false,
+        "type": "boolean",
+        "doc": ""
+      },
+      {
+        "name": "autoFocus",
+        "required": false,
+        "type": "boolean",
+        "doc": ""
+      },
+      {
+        "name": "aria-describedby",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      }
+    ]
+  },
+  {
     "name": "DataTable",
     "kind": "component",
     "module": "DataTable.tsx",
@@ -2892,6 +2969,93 @@
     "props": []
   },
   {
+    "name": "Slider",
+    "kind": "component",
+    "module": "Slider.tsx",
+    "status": "alpha",
+    "gallery": "slider",
+    "purpose": "A continuous value set by hand (LUN-11.105, LUN-11.1): the name and the value in words above a recessed track with one thumb. The arrows move one step, Page Up and Page Down a tenth of the range, Home and End the ends; dragging is never the only way. In a widget a drag that starts on it never moves the widget (LUN-11.72). Alpha: a part for a product to try (MD2).",
+    "rules": [
+      "LUN-11.1",
+      "LUN-11.105",
+      "LUN-11.72"
+    ],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": "The name, shown above the track with the value in words (LUN-11.105)."
+      },
+      {
+        "name": "description",
+        "required": false,
+        "type": "string",
+        "doc": "A quiet line under the track that says what is wanted."
+      },
+      {
+        "name": "value",
+        "required": true,
+        "type": "number",
+        "doc": ""
+      },
+      {
+        "name": "onChange",
+        "required": true,
+        "type": "(value: number) => void",
+        "doc": "Reported while the thumb moves."
+      },
+      {
+        "name": "onChangeEnd",
+        "required": false,
+        "type": "((value: number) => void)",
+        "doc": "Reported once, when the thumb is let go or a key step is done: the moment to save (LUN-11.105)."
+      },
+      {
+        "name": "minValue",
+        "required": false,
+        "type": "number",
+        "doc": ""
+      },
+      {
+        "name": "maxValue",
+        "required": false,
+        "type": "number",
+        "doc": ""
+      },
+      {
+        "name": "step",
+        "required": false,
+        "type": "number",
+        "doc": "What an arrow key adds. Page Up and Page Down add a tenth of the range."
+      },
+      {
+        "name": "formatOptions",
+        "required": false,
+        "type": "NumberFormatOptions",
+        "doc": "How the number is written when `valueText` is not given."
+      },
+      {
+        "name": "valueText",
+        "required": false,
+        "type": "((value: number) => string)",
+        "doc": "The value in words, such as \"40 %\" or \"warm\". The product supplies them; a screen reader reads them too."
+      },
+      {
+        "name": "isInvalid",
+        "required": false,
+        "type": "boolean",
+        "doc": ""
+      },
+      {
+        "name": "aria-describedby",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      }
+    ]
+  },
+  {
     "name": "SplitWords",
     "kind": "component",
     "module": "split-words.ts",
@@ -3941,7 +4105,9 @@
     "status": "stable",
     "gallery": "timeline",
     "purpose": "",
-    "rules": [],
+    "rules": [
+      "LUN-12.35"
+    ],
     "props": [
       {
         "name": "label",
@@ -4080,6 +4246,18 @@
         "required": false,
         "type": "{ start: number; end: number; } | null",
         "doc": "VW10: an In/Out range in seconds, drawn on the ruler and as two lines over the tracks; the product plays and loops it."
+      },
+      {
+        "name": "onPoints",
+        "required": false,
+        "type": "((track: string, clip: string, points: readonly TimelinePoint[]) => void)",
+        "doc": "Alpha (LUN-12.35): with it, the points of a curve can be edited: dragged between their neighbours, moved with the arrows (up and down by 0.01, Shift 0.1; left and right by 0.1 s, Shift 1 s), taken away with Delete, set with a double press on the curve. It is called once, when the hand lets go or a key step is done, with the curve as it now is."
+      },
+      {
+        "name": "pointLabel",
+        "required": false,
+        "type": "((clip: TimelineClip, point: TimelinePoint) => string)",
+        "doc": "The accessible name of a point of a curve."
       }
     ]
   },

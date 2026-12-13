@@ -83,7 +83,7 @@ test('the index groups its pages, names a status for each and every page it link
   ).toHaveAttribute('href', '/stages.html');
   const statuses = await page.locator('.gallery-index [data-status]').allTextContents();
   expect(statuses.length).toBe(MANIFEST.length);
-  expect(statuses.every((s) => s === 'stable' || s === 'beta')).toBe(true);
+  expect(statuses.every((s) => s === 'stable' || s === 'beta' || s === 'alpha')).toBe(true);
   // One link per page and window loads without a page error or a console error.
   const hrefs = await page
     .locator('.gallery-index li a')

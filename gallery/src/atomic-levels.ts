@@ -58,6 +58,14 @@ export const LEVELS: Record<Level, Record<string, Entry>> = {
       theme: 'Input',
       purpose: 'A number to type, step with the arrows or drag, with its unit.',
     },
+    ColorField: {
+      theme: 'Input',
+      purpose: 'A colour as text with its swatch; a picker opens from the swatch. Alpha.',
+    },
+    Slider: {
+      theme: 'Input',
+      purpose: 'A continuous value set by hand, on a recessed track. Alpha.',
+    },
     FieldEnds: {
       theme: 'Input',
       purpose: 'What a field carries besides its value: icon, unit, cross, eye; not exported.',

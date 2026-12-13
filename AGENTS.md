@@ -20,7 +20,7 @@ For everyone who changes this repository, people and AI agents alike. Read this 
 Stop and ask (open an issue) when a change needs one of these:
 
 1. **The design language.** Any rule, any token value, any look or behavior of a component or pattern.
-2. **What enters or leaves LUN.** A new component, pattern or package. A component enters only after a product has used and proven it.
+2. **What enters or leaves LUN.** A new component, pattern or package. A product asks for it in an issue; the owner decides, and a part enters through the Lab as an alpha part that the product tries (MD2).
 3. **A public contract.** Exported names, props, token names, the markup fixtures of `@lun-ds/web`, the shape of the catalog.
 4. **Legal.** Fonts, icons, images, licences.
 5. **A new runtime dependency.**

@@ -5,7 +5,7 @@ LUN is a design language with a small set of packages. It stays coherent because
 ## Before you write code
 
 - **A defect** (something does not do what its rule or its documentation says): open an issue with what you did, what you expected and what happened. A small fix may come as a pull request directly.
-- **A change of the design language, a new component, a new prop or token:** open an issue first. These are the maintainer's decisions ([AGENTS.md](../AGENTS.md), "What the maintainer decides"), and a component enters only after a product has used and proven it. A pull request without that decision will wait.
+- **A change of the design language, a new component, a new prop or token:** open an issue first. These are the maintainer's decisions ([AGENTS.md](../AGENTS.md), "What the maintainer decides"), and a part LUN lacks is built in the Lab and enters `@lun-ds/ui` as alpha, for the product to try. A pull request without that decision will wait.
 - **A question about a rule:** the [decision list](../docs/decisions/LIST.md) holds the reason; if it does not answer it, ask in an issue.
 
 ## A pull request

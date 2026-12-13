@@ -82,11 +82,12 @@ export function entries(status) {
       .split('/')
       .at(-1);
     const checks = status.pages[kebab(base)];
+    const alpha = symbol.getJsDocTags(checker).some((tag) => tag.name === 'alpha');
     out.push({
       name,
       kind,
       module: file,
-      status: checks ? statusOf(checks) : 'beta',
+      status: statusOf(checks, alpha),
       gallery: checks ? kebab(base) : null,
       purpose: first(doc(symbol)),
       rules: [...new Set(text.match(/LUN-\d+\.\d+/g) ?? [])].sort(),
@@ -104,7 +105,7 @@ export function markdown(list) {
     '',
     'Read this before you write a component: if one of these does the job, use it. Ask before adding one ([AGENTS.md](../AGENTS.md)). Rules are cited by id in `ai/`; the machine-readable form is [catalog.json](catalog.json).',
     '',
-    `${list.length} exports. Status: \`stable\` when the gallery proves it (axe, screenshot, keyboard), else \`beta\`. Props a component takes over from React or react-aria-components are not listed.`,
+    `${list.length} exports. Status: \`stable\` when the gallery proves it (axe, screenshot, keyboard), else \`beta\`; \`alpha\` for a part built in the Lab for a product to try. Props a component takes over from React or react-aria-components are not listed.`,
   ];
   let module = '';
   for (const e of list) {

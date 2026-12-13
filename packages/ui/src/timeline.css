@@ -152,6 +152,18 @@
   --timeline-tint: var(--category-field-subtle);
   --timeline-dot: var(--dot-field);
 }
+/* A state is a stretch that is on: no colour of its own, because the category left for it is the action's hue (LUN-4.2). A value is a
+   curve and takes the last category (alpha, LUN-12.36). */
+.ui-timeline-track[data-kind='state'] {
+  --timeline-ink: var(--text-primary);
+  --timeline-tint: var(--surface-selected);
+  --timeline-dot: var(--line-control);
+}
+.ui-timeline-track[data-kind='value'] {
+  --timeline-ink: var(--category-workshop);
+  --timeline-tint: var(--category-workshop-subtle);
+  --timeline-dot: var(--dot-workshop);
+}
 /* The kind of a track is a 2 px line in its colour along the left edge of its name, as high as the track (as WS2). */
 .ui-timeline-kind {
   position: absolute;
@@ -167,6 +179,10 @@
 }
 .ui-timeline-track[data-kind='video'] .ui-timeline-lane {
   height: var(--timeline-picture);
+}
+/* A curve is read and drawn by its height: two picture tracks. */
+.ui-timeline-track[data-kind='value'] .ui-timeline-lane {
+  height: calc(var(--timeline-picture) * 2);
 }
 .ui-timeline-clip {
   position: absolute;
@@ -214,6 +230,57 @@
 /* Clips that touch (a cut) stay two clips to the eye: a line of the page between them. */
 .ui-timeline-track:not([data-kind='text']) .ui-timeline-clip {
   border-right: var(--line-width) solid var(--surface-page);
+}
+/* A value shows its curve under its name, one thin line; its points are handles a control wide to hit, drawn small. */
+.ui-timeline-curve {
+  position: absolute;
+  /* Below the name, with half a handle of room at the foot so that a point at 0 is not cut. */
+  inset: calc(var(--text-label-size) + var(--space-1) * 2) 0 calc(var(--space-1) * 3);
+}
+.ui-timeline-curve svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ui-timeline-curve polyline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.ui-timeline-curve-add {
+  position: absolute;
+  inset: 0;
+}
+.ui-timeline-point {
+  position: absolute;
+  width: var(--target-floor);
+  height: var(--target-floor);
+  margin: calc(var(--target-floor) / -2) 0 0 calc(var(--target-floor) / -2);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: grab;
+  outline: none;
+  touch-action: none;
+}
+.ui-timeline-point::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--target-floor) / 2 - var(--space-1));
+  translate: var(--off) 0;
+  border-radius: var(--radius-inner);
+  background: currentColor;
+}
+.ui-timeline-point[data-focus-visible],
+.ui-timeline-point:focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: calc(var(--focus-offset) * -1);
+}
+.ui-timeline-track[data-kind='value'] .ui-timeline-clip {
+  align-items: flex-start;
+  padding-top: var(--space-1);
 }
 /* Sound shows its wave under its name. */
 .ui-timeline-wave {

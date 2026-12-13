@@ -8,6 +8,8 @@ import { Splitter } from './Splitter';
  * is moved by its body and drawn by its edges; the change is shown while the hand moves and given to the product once, when
  * the hand lets go. It knows nothing of media: the product gives the time and takes the changes.
  */
+/** A point of a curve: the time in seconds from the start of its clip, and a value from 0 to 1. */
+export type TimelinePoint = { at: number; value: number };
 export type TimelineClip = {
   id: string;
   start: number;
@@ -17,13 +19,18 @@ export type TimelineClip = {
   finding?: string;
   /** The loudness of a sound clip, 0 to 1, evenly over the clip. Without it a sound clip has no wave. */
   peaks?: readonly number[];
+  /** The curve of a value track, by time. Alpha (LUN-12.35). */
+  points?: readonly TimelinePoint[];
 };
 export type TimelineTrack = {
   id: string;
   name: string;
   note?: string;
-  /** What the track holds: picture, sound or words. It decides how its clips are drawn and which colour marks it. */
-  kind: 'video' | 'audio' | 'text';
+  /**
+   * What the track holds: picture, sound, words, or (alpha, LUN-12.35) a state, whose clips are the stretches that are on, or a
+   * value, whose clips carry a curve. It decides how its clips are drawn and which colour marks it.
+   */
+  kind: 'video' | 'audio' | 'text' | 'state' | 'value';
   clips: readonly TimelineClip[];
 };
 
@@ -44,6 +51,108 @@ function wave(peaks: readonly number[]) {
 }
 
 type Grip = 'body' | 'start' | 'end';
+
+const round = (value: number) => Math.round(value * 100) / 100;
+/** Half of what a point's handle is to hit, in px; the same value as half the token `--target-floor`. */
+const REACH = 12;
+
+/**
+ * The curve of a value clip: a line through its points, and, where the product takes the changes, a handle on each point. Pointer,
+ * arrows and Delete edit it; a double press on the curve sets a point. The handles stop what they take from the clip under them, so a
+ * press on a point never moves the clip.
+ */
+function Curve({
+  clip,
+  points,
+  per,
+  editable,
+  label,
+  onMove,
+  onDone,
+}: {
+  clip: TimelineClip;
+  points: readonly TimelinePoint[];
+  per: number;
+  editable: boolean;
+  label: (clip: TimelineClip, point: TimelinePoint) => string;
+  onMove: (points: readonly TimelinePoint[]) => void;
+  onDone: (points: readonly TimelinePoint[]) => void;
+}) {
+  const length = clip.end - clip.start;
+  const held = (x: number) => clamp(x, REACH, Math.max(REACH, length * per - REACH));
+  const set = (index: number, next: TimelinePoint) => {
+    const low = points[index - 1]?.at ?? 0;
+    const high = points[index + 1]?.at ?? length;
+    const placed = { at: round(clamp(next.at, low, high)), value: round(clamp(next.value, 0, 1)) };
+    return points.map((point, i) => (i === index ? placed : point));
+  };
+  return (
+    <div className="ui-timeline-curve">
+      <svg viewBox={`0 0 ${length} 100`} preserveAspectRatio="none" aria-hidden="true">
+        <polyline points={points.map((p) => `${p.at},${100 - p.value * 100}`).join(' ')} />
+      </svg>
+      {editable && (
+        <>
+          <i className="ui-timeline-curve-add" />
+          {points.map((point, index) => (
+            <button
+              key={index}
+              type="button"
+              className="ui-timeline-point"
+              aria-label={label(clip, point)}
+              style={
+                {
+                  // The handle stays wholly inside the clip; its dot stays where the point is (`--off`).
+                  left: held(point.at * per),
+                  top: `${100 - point.value * 100}%`,
+                  '--off': `${point.at * per - held(point.at * per)}px`,
+                } as CSSProperties
+              }
+              onPointerDown={(event) => {
+                event.stopPropagation();
+                event.currentTarget.setPointerCapture(event.pointerId);
+              }}
+              onPointerMove={(event) => {
+                if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
+                const box = event.currentTarget.parentElement!.getBoundingClientRect();
+                onMove(
+                  set(index, {
+                    at: (event.clientX - box.left) / per,
+                    value: 1 - (event.clientY - box.top) / box.height,
+                  }),
+                );
+              }}
+              onPointerUp={(event) => {
+                if (event.currentTarget.hasPointerCapture(event.pointerId))
+                  event.currentTarget.releasePointerCapture(event.pointerId);
+                onDone(points);
+              }}
+              onKeyDown={(event) => {
+                const fine = event.shiftKey ? 10 : 1;
+                const by: Record<string, [number, number]> = {
+                  ArrowUp: [0, 0.01 * fine],
+                  ArrowDown: [0, -0.01 * fine],
+                  ArrowLeft: [-0.1 * fine, 0],
+                  ArrowRight: [0.1 * fine, 0],
+                };
+                const key = by[event.key];
+                if (key) {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  onDone(set(index, { at: point.at + key[0], value: point.value + key[1] }));
+                } else if (event.key === 'Delete' || event.key === 'Backspace') {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  onDone(points.filter((_, i) => i !== index));
+                }
+              }}
+            />
+          ))}
+        </>
+      )}
+    </div>
+  );
+}
 
 export function Timeline({
   label,
@@ -69,6 +178,9 @@ export function Timeline({
   onChoose,
   onChangeMany,
   range = null,
+  onPoints,
+  pointLabel = (clip, point) =>
+    `${clip.text}: ${point.at.toFixed(2)} s, ${Math.round(point.value * 100)} %`,
 }: {
   label: string;
   tracks: readonly TimelineTrack[];
@@ -110,6 +222,14 @@ export function Timeline({
   onChangeMany?: (track: string, clips: TimelineClip[]) => void;
   /** VW10: an In/Out range in seconds, drawn on the ruler and as two lines over the tracks; the product plays and loops it. */
   range?: { start: number; end: number } | null;
+  /**
+   * Alpha (LUN-12.35): with it, the points of a curve can be edited: dragged between their neighbours, moved with the arrows (up and
+   * down by 0.01, Shift 0.1; left and right by 0.1 s, Shift 1 s), taken away with Delete, set with a double press on the curve. It is
+   * called once, when the hand lets go or a key step is done, with the curve as it now is.
+   */
+  onPoints?: (track: string, clip: string, points: readonly TimelinePoint[]) => void;
+  /** The accessible name of a point of a curve. */
+  pointLabel?: (clip: TimelineClip, point: TimelinePoint) => string;
 }) {
   const box = useRef<HTMLElement>(null);
   /** The height of a lane of each kind in px, as the stylesheet gives it: the start of a drawn height of a track of that kind. */
@@ -128,6 +248,10 @@ export function Timeline({
   const per = (PER_SECOND * zoom) / 100;
   /** The clips as they are while the hand moves them, by id. */
   const [preview, setPreview] = useState<Readonly<Record<string, TimelineClip>>>({});
+  /** The curve of one clip as the hand moves its points, until it is let go. */
+  const [curve, setCurve] = useState<{ clip: string; points: readonly TimelinePoint[] } | null>(
+    null,
+  );
   const [view, setView] = useState({ left: 0, width: 0 });
   const drag = useRef<{
     x: number;
@@ -278,6 +402,29 @@ export function Timeline({
                 className="ui-timeline-lane"
                 style={heights[track.id] ? { height: heights[track.id] } : undefined}
                 onDoubleClick={(event) => {
+                  // A double press on a curve sets a point. The lane holds the pointer of a press on a clip, so the curve is found by place.
+                  const hit =
+                    onPoints && track.kind === 'value'
+                      ? document
+                          .elementsFromPoint(event.clientX, event.clientY)
+                          .find((element) => element.classList.contains('ui-timeline-curve-add'))
+                      : undefined;
+                  const clip = track.clips.find(
+                    (entry) => entry.id === hit?.closest<HTMLElement>('[data-clip]')?.dataset.clip,
+                  );
+                  if (hit && clip) {
+                    const box = hit.getBoundingClientRect();
+                    const point = {
+                      at: round(clamp((event.clientX - box.left) / per, 0, clip.end - clip.start)),
+                      value: round(clamp(1 - (event.clientY - box.top) / box.height, 0, 1)),
+                    };
+                    onPoints!(
+                      track.id,
+                      clip.id,
+                      [...(clip.points ?? []), point].sort((a, b) => a.at - b.at),
+                    );
+                    return;
+                  }
                   if (event.target === event.currentTarget) onAdd(track.id, fit(at(event)));
                 }}
                 onPointerDown={(event) => {
@@ -396,6 +543,20 @@ export function Timeline({
                         >
                           <path d={wave(clip.peaks)} />
                         </svg>
+                      )}
+                      {track.kind === 'value' && (
+                        <Curve
+                          clip={clip}
+                          points={curve?.clip === clip.id ? curve.points : (clip.points ?? [])}
+                          per={per}
+                          editable={Boolean(onPoints)}
+                          label={pointLabel}
+                          onMove={(points) => setCurve({ clip: clip.id, points })}
+                          onDone={(points) => {
+                            setCurve(null);
+                            onPoints?.(track.id, clip.id, points);
+                          }}
+                        />
                       )}
                       <span>{clip.text}</span>
                       {clip.finding && <i className="ui-timeline-finding" />}

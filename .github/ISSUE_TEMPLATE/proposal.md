@@ -9,4 +9,4 @@ about: A change of a rule, a new component, prop or token
 
 **Which rules it touches** (ids from `ai/`)
 
-A component enters LUN only after a product has used and proven it. Say where it is in use.
+A part that LUN lacks is built in the Lab and enters `@lun-ds/ui` as alpha, for the product to try (decision MD2). Say where the product needs it.

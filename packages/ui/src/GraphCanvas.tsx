@@ -88,6 +88,7 @@ export function GraphPortShape({ type, on }: { type: GraphPortType; on: boolean 
         </>
       )}
       {type === 'flow' && <path d="M1.5 1L9 5L1.5 9Z" {...common} />}
+      {type === 'image' && <circle cx="5" cy="5" r="4" {...common} />}
     </svg>
   );
 }
@@ -172,6 +173,7 @@ function NodeView({
       data-selected={selected || undefined}
       data-drop={dropping || undefined}
       data-holds={node.holds ? '' : undefined}
+      data-back={node.back || undefined}
       data-keeps-inspector=""
       style={{
         left: at.x,
@@ -211,7 +213,7 @@ function NodeView({
           return (
             <div className="ui-graph-row" key={index}>
               {left && (
-                <span className="ui-graph-in" title={labels.type[left.type]}>
+                <span className="ui-graph-in" title={left.typeLabel ?? labels.type[left.type]}>
                   {input(left)}
                   <span className="ui-graph-label">{left.label}</span>
                   {left.field && !on(left) && renderField && renderField(node, left)}
@@ -229,7 +231,7 @@ function NodeView({
                 </span>
               )}
               {right && (
-                <span className="ui-graph-out" title={labels.type[right.type]}>
+                <span className="ui-graph-out" title={right.typeLabel ?? labels.type[right.type]}>
                   {right.value && (
                     <span className="ui-graph-live">
                       {right.value}
@@ -1000,6 +1002,7 @@ export function GraphCanvas({
               data-movable={(frame.nodes?.length && !readOnly) || undefined}
             >
               {frame.label}
+              {frame.status && <small>{` · ${frame.status}`}</small>}
             </span>
           </div>
         ))}

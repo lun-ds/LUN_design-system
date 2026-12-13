@@ -5,8 +5,13 @@ import {
   Button,
   CategoryDot,
   Checkbox,
+  ColorField,
   NumberField,
+  Slider,
   StateLine,
+  Widget,
+  WidgetGrid,
+  type WidgetGridItem,
   Switch,
   WorkspacePath,
   Dialog,
@@ -371,6 +376,61 @@ function NumberLive({ start = 1280, label = 'Width', ...props }: NumberLiveProps
     />
   );
 }
+const COLOUR_WORDS = {
+  open: 'Choose a colour',
+  area: 'Saturation and brightness',
+  hue: 'Hue',
+  transparency: 'Transparency',
+};
+function ColourLive({
+  start = '#F2A65A',
+  ...props
+}: {
+  start?: string;
+  alpha?: boolean;
+  showLabel?: boolean;
+  isInvalid?: boolean;
+}) {
+  const [value, setValue] = useState(start);
+  return (
+    <ColorField
+      label="Colour when calm"
+      labels={COLOUR_WORDS}
+      {...props}
+      value={value}
+      onChange={setValue}
+    />
+  );
+}
+function SliderLive({
+  start = 40,
+  ...props
+}: {
+  start?: number;
+  valueText?: (value: number) => string;
+  isInvalid?: boolean;
+}) {
+  const [value, setValue] = useState(start);
+  return <Slider label="Intensity" {...props} value={value} onChange={setValue} />;
+}
+/** A slider in a widget on a grid: a drag that starts on the slider sets the value and never moves the widget (LUN-11.105). */
+function SliderInWidget() {
+  const [items, setItems] = useState<WidgetGridItem[]>([{ id: 'level', x: 0, y: 0, w: 6, h: 2 }]);
+  return (
+    <WidgetGrid
+      label="Screen with a slider"
+      items={items}
+      ratio={[16, 9]}
+      itemLabel={() => 'Level'}
+      renderItem={() => (
+        <Widget title="Level">
+          <SliderLive />
+        </Widget>
+      )}
+      onLayout={setItems}
+    />
+  );
+}
 /** A search field with what it sent and how often Escape went on to the layer around it: the field takes the first. */
 function SearchLive({ start = '' }: { start?: string }) {
   const [value, setValue] = useState(start);
@@ -694,6 +754,12 @@ const SPECIMENS: { id: string; specimens: Specimen[] }[] = [
       { label: 'tree', wide: true, cells: { rest: () => <GraphDemo scene="tree" /> } },
       {
         label:
+          'a picture: a circle for a picture, records that name colour and points, the sensor set back, a frame with its state',
+        wide: true,
+        cells: { rest: () => <GraphDemo scene="picture" /> },
+      },
+      {
+        label:
           'editing: connect by drag or by Enter and arrows, Shift draws a marquee, a wire or a frame is chosen, content in a node, undo and redo by the page',
         wide: true,
         cells: { rest: () => <GraphEditDemo /> },
@@ -752,6 +818,12 @@ const SPECIMENS: { id: string; specimens: Specimen[] }[] = [
           'picture, sound and words; the words of German being worked on, one line chosen with a finding',
         wide: true,
         cells: { rest: () => <TimelineDemo /> },
+      },
+      {
+        label:
+          'a take: two states that are on in stretches, and a curve whose points are dragged, moved with the arrows and taken away with Delete',
+        wide: true,
+        cells: { rest: () => <TimelineDemo take /> },
       },
       {
         label: 'a two-hour file with 10,000 lines: only the lines in view are drawn',
@@ -1072,6 +1144,54 @@ const SPECIMENS: { id: string; specimens: Specimen[] }[] = [
             />
           ),
         },
+      },
+    ],
+  },
+  {
+    id: 'color-field',
+    specimens: [
+      {
+        label: 'A colour, and with its name shown and a transparency',
+        cells: {
+          rest: () => (
+            <>
+              <ColourLive />
+              <ColourLive showLabel alpha start="#3A6FD8CC" />
+            </>
+          ),
+          'focus-visible': () => (
+            <Force state="focus-visible">
+              <ColourLive showLabel />
+            </Force>
+          ),
+          invalid: () => <ColourLive showLabel isInvalid />,
+        },
+      },
+    ],
+  },
+  {
+    id: 'slider',
+    specimens: [
+      {
+        label: 'A value as a number, and in words',
+        cells: {
+          rest: () => (
+            <>
+              <SliderLive />
+              <SliderLive valueText={(n) => (n < 34 ? 'low' : n < 67 ? 'middle' : 'high')} />
+            </>
+          ),
+          'focus-visible': () => (
+            <Force state="focus-visible" target=".ui-slider-thumb">
+              <SliderLive />
+            </Force>
+          ),
+          invalid: () => <SliderLive isInvalid />,
+        },
+      },
+      {
+        label: 'In a widget: a drag on the slider sets the value, the widget stays',
+        cells: { rest: () => <SliderInWidget /> },
       },
     ],
   },
