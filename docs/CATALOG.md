@@ -514,7 +514,7 @@ The queue of background jobs (LP2, LUN-12.47): one row per job on the block surf
 
 A key combination: each key is a small surface, one text line high, and the combination never breaks across lines (LUN-11.107). `keys` are the symbols or names as the product writes them ("⌘", "Shift", "S"); the order is the order of pressing. Read as the keys it shows, or by `label` ("Command S") where the symbols are not read well.
 
-`import { Keys } from '@lun-ds/ui';` · gallery page `keys` · LUN-11.107
+`import { Keys } from '@lun-ds/ui';` · LUN-11.107
 
 | Prop | Type | Needed | Meaning |
 |---|---|---|---|
@@ -1871,7 +1871,7 @@ the widgets a person can add, as a list with a small preview each (as packages a
 
 ### `WidgetPlot` (component, beta)
 
-A line of values, still and never animated (LUN-9). `points` are drawn left to right over the widget's width; `min` and `max` fix the scale, otherwise the values set it. `label` names the line for a screen reader.
+A line of values, still and never animated (LUN-9). `points` are drawn left to right over the widget's width; `min` and `max` fix the scale, otherwise the values set it. `step` draws a value as held until the next one, for what changes by steps (a state, a setting). `label` names the line for a screen reader.
 
 `import { WidgetPlot } from '@lun-ds/ui';`
 
@@ -1881,6 +1881,7 @@ A line of values, still and never animated (LUN-9). `points` are drawn left to r
 | `label` | `string` | yes |  |
 | `min` | `number` |  |  |
 | `max` | `number` |  |  |
+| `step` | `boolean` |  |  |
 
 ### `WidgetState` (component, beta)
 

@@ -4,6 +4,7 @@ Every package of LUN (`@lun-ds/*`) has one version. A 0.x version may break on a
 
 ## 0.12.0 (unreleased)
 
+- **`step` on `WidgetPlot` (MD16, owner 2026-12-14; MAIND A13):** a stepped line, each value held up to the next one.
 - **`Keys`, alpha (MD15, owner 2026-12-14; MAIND A3, A17):** a key combination, each key a small surface, never broken across lines. `Button` takes `keys` (at its end, not part of its name); `StatusRow`'s `value` may be a node.
 - **`href` on `Button` and `IconButton` (MD14, owner 2026-12-14; MAIND A6):** with `href` (and `target`, `rel`, `download`) they render a link drawn as the button is; a link never submits and takes no `isPending`. Without `href` nothing changes.
 - **The shell in a small window (MD13, owner 2026-12-14; MAIND A14):** `useInspectorPane` answers with the mode that acts: where the window is too narrow for Fixed mode the Inspector acts as in Peek mode (`pane.mode`, which products already pass to `ShellFrame`) and is fixed again beyond; the user's choice is untouched. The Peek's icons and actions scroll in a low window, with the Rail's fading edges, and the commit and the trash keep their place.

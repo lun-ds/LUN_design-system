@@ -30,7 +30,7 @@ Every component the repository holds and what the gate proves about it.
 | GraphList | `GraphList` | stable | pass | pass | pass |
 | Icon | `ICON_STROKE`, `iconUrl`, `isIconName`, `Icon` | stable | pass | pass | pass |
 | JobQueue | `JobQueue` | stable | pass | pass | pass |
-| Keys | `Keys` | alpha | pass | not run | pass |
+| Keys | `Keys` | alpha | not run | not run | not run |
 | MultiLine | `MultiLine` | beta | not run | not run | not run |
 | NumberField | `NumberField` | stable | pass | pass | pass |
 | OrientationCube | `OrientationCube` | stable | pass | pass | pass |

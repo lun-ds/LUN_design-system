@@ -69,30 +69,37 @@ export function WidgetText({ children }: { children: ReactNode }) {
 
 /**
  * A line of values, still and never animated (LUN-9). `points` are drawn left to right over the widget's width; `min` and `max` fix
- * the scale, otherwise the values set it. `label` names the line for a screen reader.
+ * the scale, otherwise the values set it. `step` draws a value as held until the next one, for what changes by steps (a state, a
+ * setting). `label` names the line for a screen reader.
  */
 export function WidgetPlot({
   points,
   label,
   min,
   max,
+  step = false,
 }: {
   points: readonly number[];
   label: string;
   min?: number;
   max?: number;
+  step?: boolean;
 }) {
   const finite = points.filter(Number.isFinite);
   const low = min ?? Math.min(...finite);
   const high = max ?? Math.max(...finite);
   const span = high - low || 1;
+  const at = (index: number, value: number) =>
+    `${(index / Math.max(1, points.length - 1)) * 100},${100 - ((value - low) / span) * 100}`;
+  let held: number | undefined;
   const line = points
-    .map((value, index) =>
-      Number.isFinite(value)
-        ? `${(index / Math.max(1, points.length - 1)) * 100},${100 - ((value - low) / span) * 100}`
-        : null,
-    )
-    .filter(Boolean)
+    .flatMap((value, index) => {
+      if (!Number.isFinite(value)) return [];
+      // A step holds the value before it up to this one's place, then rises or falls at once.
+      const before = step ? held : undefined;
+      held = value;
+      return before === undefined ? [at(index, value)] : [at(index, before), at(index, value)];
+    })
     .join(' ');
   return (
     <svg
