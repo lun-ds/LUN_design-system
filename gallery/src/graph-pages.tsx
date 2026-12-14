@@ -1,5 +1,13 @@
 import { useState } from 'react';
-import { Button, GraphCanvas, GraphList, type GraphView } from '../../packages/ui/src';
+import {
+  Button,
+  GraphCanvas,
+  GraphList,
+  StatusGroup,
+  StatusRow,
+  graphErrors,
+  type GraphView,
+} from '../../packages/ui/src';
 import { SCENES, TYPE_WORDS, type SceneId } from './graph-scenes';
 
 // the gallery's graph pages, drawn from the package alone. The three scenes are sample data.
@@ -132,6 +140,26 @@ export function GraphEditDemo({ readOnly = false }: { readOnly?: boolean }) {
   const [frame, setFrame] = useState('');
   const [view, setView] = useState<GraphView>();
   const [said, setSaid] = useState('');
+  // The field at the clamp node: the product keeps the value, and says what is wrong with it.
+  const [max, setMax] = useState('20');
+  const [commits, setCommits] = useState(0);
+  const nodes = EDIT_NODES.map((node) =>
+    node.id === 'clamp'
+      ? {
+          ...node,
+          ins: (node.ins ?? []).map((port) =>
+            port.id === 'max'
+              ? {
+                  ...port,
+                  value: max,
+                  error:
+                    max.trim() !== '' && Number.isFinite(Number(max)) ? undefined : 'Not a number',
+                }
+              : port,
+          ),
+        }
+      : node,
+  );
   const [arranged, setArranged] = useState({ request: 0, mode: 'grid' as 'grid' | 'tree' });
   const change = (next: Edge[]) => {
     setPast((now) => [...now, edges]);
@@ -144,7 +172,11 @@ export function GraphEditDemo({ readOnly = false }: { readOnly?: boolean }) {
       <GraphCanvas
         label={readOnly ? 'Read only' : 'Editing'}
         readOnly={readOnly}
-        nodes={EDIT_NODES}
+        nodes={nodes}
+        onField={(_, __, value) => {
+          setMax(value);
+          setCommits((now) => now + 1);
+        }}
         edges={edges}
         // the frame follows its node; a drag on its name moves both.
         frames={[
@@ -231,6 +263,20 @@ export function GraphEditDemo({ readOnly = false }: { readOnly?: boolean }) {
           </Button>
         </div>
       )}
+      {/* What the Inspector shows as a section of its own while a value is wrong, and only then (LUN-11.44). */}
+      {graphErrors(nodes).length > 0 && (
+        <div style={{ position: 'absolute', left: 0, bottom: 0 }}>
+          <StatusGroup title="Errors">
+            {graphErrors(nodes).map((entry) => (
+              <StatusRow
+                key={`${entry.node}:${entry.port}`}
+                label={`${entry.nodeName}: ${entry.label}`}
+                value={entry.error}
+              />
+            ))}
+          </StatusGroup>
+        </div>
+      )}
       <p
         className="graph-demo-state"
         style={{ position: 'absolute', right: 0, bottom: 0, margin: 0 }}
@@ -238,6 +284,7 @@ export function GraphEditDemo({ readOnly = false }: { readOnly?: boolean }) {
         <span data-edges={edges.length}>{edges.length} wires</span>,{' '}
         <span data-past={past.length}>{past.length} to undo</span>
         {said && <span data-said={said}>, {said}</span>}
+        <span data-commits={commits} />
         {view && <span data-view-k={view.k.toFixed(2)} />}
         {frame && <span data-frame-chosen={frame}>, frame {frame}</span>}
       </p>

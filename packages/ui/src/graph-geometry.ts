@@ -16,6 +16,8 @@ export type GraphPort = {
   value?: string;
   /** An input that is written at the node while no wire arrives. */
   field?: boolean;
+  /** What is wrong with the value of a field, in words: the field shows it (a line in the danger colour, the words as its tooltip and its description). */
+  error?: string;
   /** How many values travel: one, a list, or a tree of lists. */
   access?: 'list' | 'tree';
 };
@@ -70,6 +72,32 @@ export type GraphFrame = {
 };
 
 /** The canvas's own measures; the same values as the tokens `--graph-grid`, `--graph-node-width`, `--graph-row`. */
+/** A port's value that the product found wrong, with where it stands, for a section of the Inspector that exists while there is one (LUN-11.44). */
+export type GraphError = {
+  node: string;
+  nodeName: string;
+  port: string;
+  label: string;
+  error: string;
+};
+export function graphErrors(nodes: readonly GraphNode[]): GraphError[] {
+  return nodes.flatMap((node) =>
+    [...(node.ins ?? []), ...(node.outs ?? [])].flatMap((port) =>
+      port.error
+        ? [
+            {
+              node: node.id,
+              nodeName: node.name,
+              port: port.id,
+              label: port.label,
+              error: port.error,
+            },
+          ]
+        : [],
+    ),
+  );
+}
+
 export const GRAPH_GRID = 10;
 const WIDTH = 200;
 const HEAD = 60; // The first port's centre below a node's top edge.

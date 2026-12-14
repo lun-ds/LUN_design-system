@@ -4,7 +4,7 @@
 
 Read this before you write a component: if one of these does the job, use it. Ask before adding one ([AGENTS.md](../AGENTS.md)). Rules are cited by id in `ai/`; the machine-readable form is [catalog.json](catalog.json).
 
-153 exports. Status: `stable` when the gallery proves it (axe, screenshot, keyboard), else `beta`; `alpha` for a part built in the Lab for a product to try. Props a component takes over from React or react-aria-components are not listed.
+154 exports. Status: `stable` when the gallery proves it (axe, screenshot, keyboard), else `beta`; `alpha` for a part built in the Lab for a product to try. Props a component takes over from React or react-aria-components are not listed.
 
 ## ActionList.tsx
 
@@ -425,6 +425,14 @@ Files are dropped on a recessed surface, or chosen through the browser's dialog 
 | `accept` | `readonly string[]` |  |  |
 | `multiple` | `boolean` |  |  |
 | `isDisabled` | `boolean` |  |  |
+
+## graph-geometry.ts
+
+### `graphErrors` (function, beta)
+
+_No description yet._
+
+`import { graphErrors } from '@lun-ds/ui';`
 
 ## GraphCanvas.tsx
 

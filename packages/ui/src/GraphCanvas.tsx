@@ -1,4 +1,13 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import {
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
+import { Focusable, Tooltip, TooltipTrigger } from 'react-aria-components';
 import { Icon } from './Icon';
 import {
   GRAPH_GRID,
@@ -23,7 +32,9 @@ import {
   type GraphPortType,
 } from './graph-geometry';
 
+export { graphErrors } from './graph-geometry';
 export type {
+  GraphError,
   GraphEdge,
   GraphFrame,
   GraphLook,
@@ -221,11 +232,11 @@ function NodeView({
                     <span className="ui-graph-live">{left.value}</span>
                   )}
                   {left.field && !on(left) && !renderField && !readOnly && (
-                    <input
-                      className="ui-graph-field"
-                      aria-label={labels.field(left.label, node.name)}
-                      defaultValue={left.value}
-                      onChange={(event) => onField?.(node.id, left.id, event.target.value)}
+                    <NodeField
+                      label={labels.field(left.label, node.name)}
+                      value={left.value}
+                      error={left.error}
+                      onCommit={(value) => onField?.(node.id, left.id, value)}
                     />
                   )}
                 </span>
@@ -1088,5 +1099,59 @@ export function GraphCanvas({
         {targetName}
       </span>
     </div>
+  );
+}
+
+/** The field at an open input: the value is the port's, what is typed is kept until Enter or blur commits it, Esc gives it up. */
+function NodeField({
+  label,
+  value,
+  error,
+  onCommit,
+}: {
+  label: string;
+  value?: string;
+  error?: string;
+  onCommit: (value: string) => void;
+}) {
+  const [draft, setDraft] = useState<string | null>(null);
+  const said = useId();
+  const commit = () => {
+    if (draft !== null && draft !== (value ?? '')) onCommit(draft);
+    setDraft(null);
+  };
+  const input = (
+    <input
+      className="ui-graph-field"
+      aria-label={label}
+      aria-invalid={error ? true : undefined}
+      aria-describedby={error ? said : undefined}
+      value={draft ?? value ?? ''}
+      onChange={(event) => setDraft(event.target.value)}
+      onBlur={commit}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          commit();
+        } else if (event.key === 'Escape' && draft !== null) {
+          event.stopPropagation();
+          setDraft(null);
+        }
+      }}
+    />
+  );
+  // One tree with or without an error, so that the field keeps its focus when an error comes (Enter commits, the product answers).
+  return (
+    <>
+      <TooltipTrigger isDisabled={!error}>
+        <Focusable>{input}</Focusable>
+        <Tooltip className="ui-tooltip">{error}</Tooltip>
+      </TooltipTrigger>
+      {error && (
+        <span id={said} className="ui-visually-hidden">
+          {error}
+        </span>
+      )}
+    </>
   );
 }

@@ -288,3 +288,52 @@ test('wires are curved by default, and Alt with the arrows goes to the end of a 
     .first()
     .evaluate(() => 0);
 });
+
+test('a field at a node commits on Enter or blur, never per keystroke, and Esc gives it up (MAIND A1)', async ({
+  page,
+}) => {
+  const field = canvas(page).getByRole('textbox', { name: /Maximum/ });
+  const commits = state(page).locator('[data-commits]');
+  await expect(field).toHaveValue('20');
+  await expect(commits).toHaveAttribute('data-commits', '0');
+  await field.click();
+  await field.selectText();
+  await page.keyboard.type('35');
+  await expect(commits).toHaveAttribute('data-commits', '0');
+  await page.keyboard.press('Enter');
+  await expect(commits).toHaveAttribute('data-commits', '1');
+  await expect(field).toHaveValue('35');
+  // Esc gives up what was typed; leaving the field commits it.
+  await page.keyboard.type('9');
+  await expect(field).toHaveValue('359');
+  await page.keyboard.press('Escape');
+  await expect(field).toHaveValue('35');
+  await page.keyboard.type('4');
+  await page.getByRole('heading', { level: 1 }).first().click();
+  await expect(commits).toHaveAttribute('data-commits', '2');
+  await expect(field).toHaveValue('354');
+});
+
+test('a value the product finds wrong shows a line, says why in words and is read as invalid', async ({
+  page,
+}) => {
+  const field = canvas(page).getByRole('textbox', { name: /Maximum/ });
+  await expect(field).not.toHaveAttribute('aria-invalid');
+  await field.click();
+  await field.selectText();
+  await page.keyboard.type('9x');
+  await page.keyboard.press('Enter');
+  await expect(field).toHaveAttribute('aria-invalid', 'true');
+  await expect(field).toHaveAccessibleDescription(/Not a number/);
+  // The words stand as its tooltip at once under the keyboard focus.
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Shift+Tab');
+  await expect(field).toBeFocused();
+  await expect(page.locator('.ui-tooltip')).toHaveText('Not a number');
+  // The Inspector's section of errors exists while there is one: the product lists them from `graphErrors`.
+  await expect(page.getByRole('heading', { name: 'Errors' })).toBeVisible();
+  await field.fill('12');
+  await page.keyboard.press('Enter');
+  await expect(field).not.toHaveAttribute('aria-invalid');
+  await expect(page.getByRole('heading', { name: 'Errors' })).toBeHidden();
+});

@@ -1285,6 +1285,16 @@
     ]
   },
   {
+    "name": "graphErrors",
+    "kind": "function",
+    "module": "graph-geometry.ts",
+    "status": "beta",
+    "gallery": null,
+    "purpose": "",
+    "rules": [],
+    "props": []
+  },
+  {
     "name": "GraphCanvas",
     "kind": "component",
     "module": "GraphCanvas.tsx",

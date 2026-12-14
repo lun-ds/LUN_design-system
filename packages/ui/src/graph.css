@@ -328,6 +328,11 @@
   font-variant-numeric: tabular-nums;
   cursor: text;
 }
+.ui-graph-field[aria-invalid='true'] {
+  box-shadow:
+    var(--shadow-field-inset),
+    inset 0 calc(var(--line-width) * -2) 0 var(--text-danger);
+}
 .ui-graph-field:focus-visible {
   outline: var(--focus-width) solid var(--focus-ring);
   outline-offset: var(--line-width);
