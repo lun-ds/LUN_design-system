@@ -2,7 +2,7 @@
 
 Every package of LUN (`@lun-ds/*`) has one version. A 0.x version may break on a minor step and keeps no aliases for old names (brief 07). The archives and their SHA-256 are added to a version when it is released.
 
-## 0.10.1 (2026-12-09)
+## 0.11.0 (2026-12-14)
 
 - **Fixed: a `SegmentedControl` in a row that scrolls** could move the card or pane around it when a segment past the edge was pressed: the hidden radio stood outside its segment. The segment now holds it, as `Checkbox`, `Radio` and `Switch` do.
 - **MAIND's requests (MD1 to MD10, owner 2026-12-12):** what a person makes with a product's tools is their work and LUN does not govern it (LUN-1.8). New alpha parts in `@lun-ds/ui`, built in the Lab and marked `alpha` in the inventory, catalog and gallery: `ColorField` (LUN-11.104) and `Slider` (LUN-11.105), and a widget may carry one control (LUN-11.71). In the graph: the port type `image` (a circle), a port's own word (`typeLabel`), a node set back (`back`, LUN-11.106) and a frame's state in words (`status`, LUN-11.74). In the Timeline: the track kinds `state` and `value`, with an editable curve (`onPoints`, LUN-12.35, LUN-12.36). Controls over a work at full screen hide as the Player's do (LUN-12.54; no component). Chapters 01, 11 and 12, decks 01, 11 and 12, `AGENTS.md`, `CONTRIBUTING.md` and the proposal template. In `@lun-ds/rules` from the next version on.
