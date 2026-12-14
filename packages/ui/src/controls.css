@@ -997,6 +997,98 @@
   outline: var(--focus-width) solid var(--focus-ring);
   outline-offset: calc(var(--focus-offset) * -1);
 }
+/* A field for code (LUN-11.115): the recessed box of a field in the mono face. At rest every token is in the text colour; only while the
+   field has the focus do keywords, strings, numbers and names take the colours of the categories (the 800 steps, all above 8:1). */
+.ui-code {
+  display: flex;
+  flex-direction: column;
+  gap: var(--label-gap);
+  width: 100%;
+}
+.ui-code-label {
+  padding-inline: var(--control-inset);
+  line-height: var(--control-line-height);
+}
+.ui-code-box {
+  position: relative;
+  box-sizing: border-box;
+  border-radius: var(--radius-inner);
+  background: var(--surface-page);
+  box-shadow: var(--shadow-field-inset);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-app-body-size);
+  line-height: var(--control-line-height);
+}
+.ui-code[data-invalid] .ui-code-box {
+  box-shadow:
+    var(--shadow-field-inset),
+    inset 0 calc(var(--line-width) * -2) 0 var(--text-danger);
+}
+.ui-code-box:has(.cm-content:focus-visible) {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+.ui-code-box .cm-editor {
+  outline: none;
+  background: transparent;
+}
+.ui-code-box .cm-scroller {
+  min-height: calc(var(--code-rows) * var(--control-line-height) + var(--control-pad) * 2);
+  max-height: calc(var(--code-rows) * var(--control-line-height) * 3);
+  font: inherit;
+  line-height: inherit;
+}
+.ui-code-box .cm-content {
+  padding: var(--control-pad) var(--control-inset);
+  caret-color: var(--text-primary);
+}
+.ui-code-box .cm-line {
+  padding: 0;
+}
+.ui-code-box .cm-cursor {
+  border-left-color: var(--text-primary);
+}
+.ui-code-box .cm-selectionBackground,
+.ui-code-box .cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground {
+  background: var(--surface-selected);
+}
+.ui-code-box .cm-matchingBracket {
+  background: var(--surface-selected);
+  font-weight: var(--weight-strong);
+}
+.ui-code-plain {
+  margin: 0;
+  padding: var(--control-pad) var(--control-inset);
+  min-height: calc(var(--code-rows) * var(--control-line-height) + var(--control-pad) * 2);
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ui-code-box:focus-within .ui-code-keyword {
+  color: var(--category-work);
+}
+.ui-code-box:focus-within .ui-code-string {
+  color: var(--category-media);
+}
+.ui-code-box:focus-within .ui-code-number {
+  color: var(--category-workshop);
+}
+.ui-code-box:focus-within .ui-code-name {
+  color: var(--category-field);
+}
+.ui-code-box:focus-within .ui-code-comment {
+  font-style: italic;
+}
+.ui-code-hint {
+  margin: 0;
+  padding-inline: var(--control-inset);
+}
+@media (forced-colors: active) {
+  .ui-code-box:focus-within :is(.ui-code-keyword, .ui-code-string, .ui-code-number, .ui-code-name) {
+    color: inherit;
+  }
+}
 /* Files dropped or chosen (LUN-11.111): a recessed surface that is one button, the files under it as rows with a cross each. */
 .ui-upload {
   display: flex;

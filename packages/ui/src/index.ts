@@ -19,6 +19,7 @@ export * from './RadioGroup';
 export * from './SegmentedControl';
 export * from './RowGroup';
 export * from './FieldRow';
+export * from './CodeField';
 export type { SignSide } from './choice';
 export * from './ActionList';
 export * from './PickList';

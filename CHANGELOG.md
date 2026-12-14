@@ -4,6 +4,7 @@ Every package of LUN (`@lun-ds/*`) has one version. A 0.x version may break on a
 
 ## 0.12.0 (unreleased)
 
+- **`CodeField`, alpha (MD25, owner 2026-12-14; MAIND A10):** a field for code on CodeMirror 6: indentation, brackets, undo, calm at rest and in the category colours while it has the focus. **New optional peer dependencies** `@codemirror/*` and `@lezer/highlight` (and one package per language you use); a product that never shows a `CodeField` installs nothing and loads nothing.
 - **`FieldRow`, alpha (MD24, owner 2026-12-14; MAIND A12):** a container for fields beside each other (a width and a height), as wide as each other and `--control-between` apart.
 - **`StatusTable`, alpha (MD23, owner 2026-12-14; MAIND A9):** a small read-only table of words for a note or a node, in the StatusList's grammar (head in the names' weight, no lines, `grey`). `DataTable` is unchanged.
 - **Breaking: the field at a node commits (MD22, owner 2026-12-14; MAIND A1):** `GraphCanvas`'s `onField` is called on Enter or when the field loses focus, no longer per keystroke, and Esc gives up what was typed. The field shows the port's `value`, so that undo sets it back. A port takes `error` (a danger line, the words as tooltip and description); `graphErrors(nodes)` lists the errors for an Inspector section that exists only while there is one.

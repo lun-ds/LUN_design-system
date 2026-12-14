@@ -151,6 +151,17 @@ const interactive: Record<string, (page: Page) => Promise<void>> = {
     await page.keyboard.press('ArrowDown');
     await expect(options.nth(1)).toBeFocused();
   },
+  async 'code-field'(page) {
+    // Tab reaches the editor once and Tab leaves it again: it is no keyboard trap (WCAG 2.1.2).
+    await startInFigures(page);
+    const editor = page.getByRole('textbox', { name: 'Script' });
+    // The editor is loaded when the field shows; it is a stop of Tab once it is there.
+    await expect(editor).toBeVisible();
+    await page.keyboard.press('Tab');
+    await expect(editor).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(editor).not.toBeFocused();
+  },
   async 'field-row'(page) {
     // Tab goes from the first field to the second, in reading order.
     await startInFigures(page);

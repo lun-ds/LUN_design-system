@@ -4,7 +4,7 @@
 
 Read this before you write a component: if one of these does the job, use it. Ask before adding one ([AGENTS.md](../AGENTS.md)). Rules are cited by id in `ai/`; the machine-readable form is [catalog.json](catalog.json).
 
-156 exports. Status: `stable` when the gallery proves it (axe, screenshot, keyboard), else `beta`; `alpha` for a part built in the Lab for a product to try. Props a component takes over from React or react-aria-components are not listed.
+157 exports. Status: `stable` when the gallery proves it (axe, screenshot, keyboard), else `beta`; `alpha` for a part built in the Lab for a product to try. Props a component takes over from React or react-aria-components are not listed.
 
 ## ActionList.tsx
 
@@ -195,6 +195,26 @@ An independent yes or no as a row, bare at rest: the box inverts, the row does n
 | `invalid` | `boolean` |  | The error state (LUN-11.80): the row is red and shows no message of its own; the system says what is wrong. |
 | `signSide` | `SignSide` |  |  |
 | `aria-describedby` | `string` |  | The id of the system's message about this choice. |
+
+## CodeField.tsx
+
+### `CodeField` (component, alpha)
+
+A field for code (alpha, LUN-11.115): the editor does what code needs (indentation that follows the line before, brackets that close, undo) on the field's recessed box in the mono face, and stays calm: the text is in the text colour, and only while the field has the focus do keywords, strings, numbers and names take the colours of the categories. Tab is NOT taken: it leaves the field, and Mod+] and Mod+[ indent (a keyboard trap fails WCAG 2.1.2). Controlled by `value` and `onChange`. The editor (`@codemirror/*`, optional peer packages) is loaded when the field shows; the text is readable at once.
+
+`import { CodeField } from '@lun-ds/ui';` · gallery page `code-field` · LUN-11.115, LUN-11.4
+
+| Prop | Type | Needed | Meaning |
+|---|---|---|---|
+| `label` | `string` | yes |  |
+| `value` | `string` | yes |  |
+| `onChange` | `(value: string) => void` | yes |  |
+| `language` | `CodeLanguage` |  |  |
+| `description` | `string` |  | A quiet line under the field that says what is wanted (LUN-11.4). |
+| `rows` | `number` |  | The lines the box shows before it scrolls. |
+| `isInvalid` | `boolean` |  |  |
+| `isReadOnly` | `boolean` |  |  |
+| `aria-describedby` | `string` |  | The system's message that says what is wrong, linked to the field (LUN-11.4). |
 
 ## ColorField.tsx
 

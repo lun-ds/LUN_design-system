@@ -44,6 +44,7 @@ import {
   StatusRow,
   StatusTable,
   FieldRow,
+  CodeField,
   Stepper,
   TabPanel,
   WorkspaceSplit,
@@ -556,6 +557,25 @@ function templateSpecimens(name: string, content: (empty: boolean) => ReactNode)
   return [
     { label: name, wide: true, cells: { rest: () => content(false), empty: () => content(true) } },
   ];
+}
+
+function CodeDemo() {
+  const [code, setCode] = useState(
+    '// Scale a value\nfunction scale(value, factor) {\n  return value * factor + 1;\n}\n',
+  );
+  return (
+    <div style={{ width: 420 }}>
+      <CodeField
+        label="Script"
+        description="Tab leaves the field; Mod+] indents."
+        language="javascript"
+        rows={6}
+        value={code}
+        onChange={setCode}
+        isInvalid={code.includes('TODO')}
+      />
+    </div>
+  );
 }
 
 function UploadDemo() {
@@ -1950,6 +1970,16 @@ const SPECIMENS: { id: string; specimens: Specimen[] }[] = [
         ),
       },
     })),
+  },
+  {
+    id: 'code-field',
+    specimens: [
+      {
+        label:
+          'Calm at rest; keywords, strings and numbers take the category colours while it has the focus',
+        cells: { rest: () => <CodeDemo /> },
+      },
+    ],
   },
   {
     id: 'field-row',

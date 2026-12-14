@@ -47,6 +47,10 @@
       "axe": "known",
       "screenshot": "pass"
     },
+    "code-field": {
+      "axe": "pass",
+      "keyboard": "pass"
+    },
     "color-field": {
       "axe": "pass",
       "screenshot": "pass",

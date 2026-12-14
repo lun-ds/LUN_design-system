@@ -24,7 +24,13 @@ export default defineConfig({
     emptyOutDir: false,
     lib: { entry: 'src/index.ts', formats: ['es'], fileName: 'lun-ui', cssFileName: 'lun-ui' },
     rollupOptions: {
-      external: [/^react(?:\/|$)/, /^react-dom(?:\/|$)/, /^react-aria-components(?:\/|$)/],
+      external: [
+        /^react(?:\/|$)/,
+        /^react-dom(?:\/|$)/,
+        /^react-aria-components(?:\/|$)/,
+        /^@codemirror\//,
+        /^@lezer\//,
+      ],
     },
   },
 });

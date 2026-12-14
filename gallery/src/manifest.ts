@@ -325,6 +325,14 @@ export const MANIFEST: PageMeta[] = [
     interactive: false,
   },
   {
+    id: 'code-field',
+    title: 'CodeField',
+    source: 'CodeField',
+    kind: 'component',
+    alpha: true,
+    interactive: true,
+  },
+  {
     id: 'field-row',
     title: 'FieldRow',
     source: 'FieldRow',

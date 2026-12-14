@@ -648,6 +648,74 @@
     ]
   },
   {
+    "name": "CodeField",
+    "kind": "component",
+    "module": "CodeField.tsx",
+    "status": "alpha",
+    "gallery": "code-field",
+    "purpose": "A field for code (alpha, LUN-11.115): the editor does what code needs (indentation that follows the line before, brackets that close, undo) on the field's recessed box in the mono face, and stays calm: the text is in the text colour, and only while the field has the focus do keywords, strings, numbers and names take the colours of the categories. Tab is NOT taken: it leaves the field, and Mod+] and Mod+[ indent (a keyboard trap fails WCAG 2.1.2). Controlled by `value` and `onChange`. The editor (`@codemirror/*`, optional peer packages) is loaded when the field shows; the text is readable at once.",
+    "rules": [
+      "LUN-11.115",
+      "LUN-11.4"
+    ],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "value",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "onChange",
+        "required": true,
+        "type": "(value: string) => void",
+        "doc": ""
+      },
+      {
+        "name": "language",
+        "required": false,
+        "type": "CodeLanguage",
+        "doc": ""
+      },
+      {
+        "name": "description",
+        "required": false,
+        "type": "string",
+        "doc": "A quiet line under the field that says what is wanted (LUN-11.4)."
+      },
+      {
+        "name": "rows",
+        "required": false,
+        "type": "number",
+        "doc": "The lines the box shows before it scrolls."
+      },
+      {
+        "name": "isInvalid",
+        "required": false,
+        "type": "boolean",
+        "doc": ""
+      },
+      {
+        "name": "isReadOnly",
+        "required": false,
+        "type": "boolean",
+        "doc": ""
+      },
+      {
+        "name": "aria-describedby",
+        "required": false,
+        "type": "string",
+        "doc": "The system's message that says what is wrong, linked to the field (LUN-11.4)."
+      }
+    ]
+  },
+  {
     "name": "ColorField",
     "kind": "component",
     "module": "ColorField.tsx",
