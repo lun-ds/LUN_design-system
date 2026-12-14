@@ -4,7 +4,7 @@
 
 Read this before you write a component: if one of these does the job, use it. Ask before adding one ([AGENTS.md](../AGENTS.md)). Rules are cited by id in `ai/`; the machine-readable form is [catalog.json](catalog.json).
 
-154 exports. Status: `stable` when the gallery proves it (axe, screenshot, keyboard), else `beta`; `alpha` for a part built in the Lab for a product to try. Props a component takes over from React or react-aria-components are not listed.
+155 exports. Status: `stable` when the gallery proves it (axe, screenshot, keyboard), else `beta`; `alpha` for a part built in the Lab for a product to try. Props a component takes over from React or react-aria-components are not listed.
 
 ## ActionList.tsx
 
@@ -1392,6 +1392,21 @@ One value at its object, read only (LUN chapter 11, StatusRow). A value is never
 |---|---|---|---|
 | `label` | `string` | yes |  |
 | `value` | `ReactNode` | yes |  |
+
+## StatusTable.tsx
+
+### `StatusTable` (component, alpha)
+
+Facts in more than two columns, read only and small, as a note or a node holds them (alpha, LUN-11.113): the cells of a StatusList's rows, a control high with their words an inset in, the head in the names' weight, no line between rows (LUN-11.85). A column of figures sets `align="end"`. `grey` says what lies on grey as the StatusList's does: nothing (the default), the `head`, or `all`. `label` names the table. A table to work in is a `DataTable`; this one is not chosen, sorted or edited.
+
+`import { StatusTable } from '@lun-ds/ui';` · gallery page `status-table` · LUN-11.113, LUN-11.85
+
+| Prop | Type | Needed | Meaning |
+|---|---|---|---|
+| `label` | `string` | yes |  |
+| `columns` | `readonly StatusColumn[]` | yes |  |
+| `rows` | `readonly StatusTableRow[]` | yes |  |
+| `grey` | `"none" \| "all" \| "head"` |  |  |
 
 ## Stepper.tsx
 

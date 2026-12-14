@@ -26,6 +26,7 @@ export * from './Tabs';
 export { Stepper } from './Stepper';
 export * from './CategoryDot';
 export * from './StatusList';
+export * from './StatusTable';
 export * from './WorkspacePath';
 export * from './StateLine';
 export * from './feedback';

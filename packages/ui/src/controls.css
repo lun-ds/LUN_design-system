@@ -836,6 +836,38 @@
 .ui-status-row dd {
   text-align: end;
 }
+.ui-status-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-app-body-size);
+  line-height: var(--control-line-height);
+}
+.ui-status-table :is(th, td) {
+  min-width: 0;
+  padding: var(--control-pad) var(--control-inset);
+  text-align: start;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.ui-status-table th {
+  font-weight: var(--weight-strong);
+}
+.ui-status-table :is(th, td)[data-align='end'] {
+  text-align: end;
+}
+.ui-status-table[data-grey='head'] th {
+  background: var(--surface-block);
+}
+.ui-status-table[data-grey='head'] th:first-child {
+  border-start-start-radius: var(--radius-inner);
+}
+.ui-status-table[data-grey='head'] th:last-child {
+  border-start-end-radius: var(--radius-inner);
+}
+.ui-status-table[data-grey='all'] {
+  border-radius: var(--radius-inner);
+  background: var(--surface-block);
+}
 .ui-status-list[data-values='column'] dd {
   text-align: start;
 }

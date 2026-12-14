@@ -4089,6 +4089,44 @@
     ]
   },
   {
+    "name": "StatusTable",
+    "kind": "component",
+    "module": "StatusTable.tsx",
+    "status": "alpha",
+    "gallery": "status-table",
+    "purpose": "Facts in more than two columns, read only and small, as a note or a node holds them (alpha, LUN-11.113): the cells of a StatusList's rows, a control high with their words an inset in, the head in the names' weight, no line between rows (LUN-11.85). A column of figures sets `align=\"end\"`. `grey` says what lies on grey as the StatusList's does: nothing (the default), the `head`, or `all`. `label` names the table. A table to work in is a `DataTable`; this one is not chosen, sorted or edited.",
+    "rules": [
+      "LUN-11.113",
+      "LUN-11.85"
+    ],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "columns",
+        "required": true,
+        "type": "readonly StatusColumn[]",
+        "doc": ""
+      },
+      {
+        "name": "rows",
+        "required": true,
+        "type": "readonly StatusTableRow[]",
+        "doc": ""
+      },
+      {
+        "name": "grey",
+        "required": false,
+        "type": "\"none\" | \"all\" | \"head\"",
+        "doc": ""
+      }
+    ]
+  },
+  {
     "name": "Stepper",
     "kind": "component",
     "module": "Stepper.tsx",

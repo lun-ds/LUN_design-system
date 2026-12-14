@@ -42,6 +42,7 @@ import {
   StatusGroup,
   StatusList,
   StatusRow,
+  StatusTable,
   Stepper,
   TabPanel,
   WorkspaceSplit,
@@ -1945,6 +1946,32 @@ const SPECIMENS: { id: string; specimens: Specimen[] }[] = [
           <p className="gallery-line">
             <CategoryDot category={category} /> {category}
           </p>
+        ),
+      },
+    })),
+  },
+  {
+    id: 'status-table',
+    specimens: (['none', 'head', 'all'] as const).map((grey) => ({
+      label: grey === 'none' ? 'on nothing' : `on grey: ${grey}`,
+      cells: {
+        rest: () => (
+          <div style={{ width: 320 }}>
+            <StatusTable
+              label={`Berths, grey ${grey}`}
+              grey={grey}
+              columns={[
+                { id: 'berth', label: 'Berth' },
+                { id: 'length', label: 'Length (m)', align: 'end' },
+                { id: 'state', label: 'State' },
+              ]}
+              rows={[
+                { id: 'a', cells: { berth: 'North 1', length: '180', state: 'Free' } },
+                { id: 'b', cells: { berth: 'North 2', length: '95', state: 'Taken' } },
+                { id: 'c', cells: { berth: 'Quay', length: '1 240', state: 'Closed' } },
+              ]}
+            />
+          </div>
         ),
       },
     })),

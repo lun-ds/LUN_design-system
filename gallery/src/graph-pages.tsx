@@ -5,6 +5,7 @@ import {
   GraphList,
   StatusGroup,
   StatusRow,
+  StatusTable,
   graphErrors,
   type GraphView,
 } from '../../packages/ui/src';
@@ -235,14 +236,14 @@ export function GraphEditDemo({ readOnly = false }: { readOnly?: boolean }) {
         }}
         renderBody={(node) =>
           node.id === 'notes' ? (
-            <table className="graph-demo-notes">
-              <tbody>
-                <tr>
-                  <th scope="row">Last</th>
-                  <td>14</td>
-                </tr>
-              </tbody>
-            </table>
+            <StatusTable
+              label="Last values"
+              columns={[
+                { id: 'name', label: 'Name' },
+                { id: 'value', label: 'Value', align: 'end' },
+              ]}
+              rows={[{ id: 'last', cells: { name: 'Last', value: '14' } }]}
+            />
           ) : null
         }
         labels={{

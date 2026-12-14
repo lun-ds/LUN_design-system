@@ -92,6 +92,10 @@ export const LEVELS: Record<Level, Record<string, Entry>> = {
       theme: 'Structure',
       purpose: 'Facts to read: name and value on one line or two, with or without grey.',
     },
+    StatusTable: {
+      theme: 'Structure',
+      purpose: 'Facts in more than two columns, small and read only, for a note or a node. Alpha.',
+    },
     ScrollBar: {
       theme: 'Structure',
       purpose: 'The slim scrollbar of a field and an open list; not exported.',

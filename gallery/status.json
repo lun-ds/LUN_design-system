@@ -306,6 +306,10 @@
       "screenshot": "pass",
       "keyboard": "pass"
     },
+    "status-table": {
+      "axe": "pass",
+      "keyboard": "pass"
+    },
     "stepper": {
       "axe": "pass",
       "screenshot": "pass",
