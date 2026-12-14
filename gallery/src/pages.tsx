@@ -4,6 +4,7 @@ import {
   Alert,
   Button,
   CategoryDot,
+  Keys,
   Checkbox,
   ColorField,
   NumberField,
@@ -1724,6 +1725,47 @@ const SPECIMENS: { id: string; specimens: Specimen[] }[] = [
             <div className="gallery-entry">
               <StateLine state="done" standing />
               <span>An entry that is done</span>
+            </div>
+          ),
+        },
+      },
+    ],
+  },
+  {
+    id: 'keys',
+    specimens: [
+      {
+        label: 'In a list of facts: the combination stays whole, where the row is narrow too',
+        cells: {
+          rest: () => (
+            <div style={{ width: 220 }}>
+              <StatusList>
+                <StatusRow label="Save" value={<Keys keys={['⌘', 'S']} label="Command S" />} />
+                <StatusRow label="Save as" value={<Keys keys={['⌘', '⇧', 'S']} />} />
+                <StatusRow
+                  label="Show all panels"
+                  value={<Keys keys={['Ctrl', 'Alt', 'Shift', 'P']} />}
+                />
+              </StatusList>
+            </div>
+          ),
+        },
+      },
+      {
+        label: 'In a button, at its end, on each ground',
+        cells: {
+          rest: () => (
+            <div className="ui-actions">
+              <Button keys={['⌥', 'R']}>Run</Button>
+              <Button variant="primary" keys={['⌘', '↵']}>
+                Start
+              </Button>
+              <Button variant="solid" keys={['⌘', 'S']}>
+                Save
+              </Button>
+              <Button variant="text" keys={['Esc']}>
+                Cancel
+              </Button>
             </div>
           ),
         },

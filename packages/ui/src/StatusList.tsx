@@ -4,7 +4,7 @@ import { Children, isValidElement, type ReactNode } from 'react';
  * One value at its object, read only (LUN chapter 11, StatusRow). A value is never left empty: where there is none, pass the
  * product's word for that ("Not set").
  */
-export function StatusRow({ label, value }: { label: string; value: string }) {
+export function StatusRow({ label, value }: { label: string; value: ReactNode }) {
   return (
     <div className="ui-status-row">
       <dt>{label}</dt>

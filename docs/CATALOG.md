@@ -4,7 +4,7 @@
 
 Read this before you write a component: if one of these does the job, use it. Ask before adding one ([AGENTS.md](../AGENTS.md)). Rules are cited by id in `ai/`; the machine-readable form is [catalog.json](catalog.json).
 
-147 exports. Status: `stable` when the gallery proves it (axe, screenshot, keyboard), else `beta`; `alpha` for a part built in the Lab for a product to try. Props a component takes over from React or react-aria-components are not listed.
+148 exports. Status: `stable` when the gallery proves it (axe, screenshot, keyboard), else `beta`; `alpha` for a part built in the Lab for a product to try. Props a component takes over from React or react-aria-components are not listed.
 
 ## ActionList.tsx
 
@@ -107,7 +107,7 @@ The line directly above the field of an asking `AskBar` (decision AK4): what goe
 
 _No description yet._
 
-`import { Button } from '@lun-ds/ui';` · gallery page `button` · LUN-11.15, LUN-11.77
+`import { Button } from '@lun-ds/ui';` · gallery page `button` · LUN-11.107, LUN-11.15, LUN-11.77
 
 | Prop | Type | Needed | Meaning |
 |---|---|---|---|
@@ -116,6 +116,7 @@ _No description yet._
 | `icon` | `IconName` |  | An icon before the text. |
 | `iconEnd` | `IconName` |  | An icon after the text. |
 | `truncate` | `boolean` |  | A text longer than the button's maximum width is cut with an ellipsis instead of wrapping. |
+| `keys` | `readonly string[]` |  | The keys that do the same (alpha, LUN-11.107): drawn after the name, at the button's end. They are not part of its name; a product that wants them announced passes `aria-keyshortcuts`. |
 | `href` | `string` |  | Where it leads: it is then a link, drawn as the button is (LUN-11.15) and read as a link; it navigates and never submits. `target`, `rel` and `download` are the link's own. A link has no `isPending`. |
 | `target` | `string` |  |  |
 | `rel` | `string` |  |  |
@@ -125,7 +126,7 @@ _No description yet._
 
 _No description yet._
 
-`import { IconButton } from '@lun-ds/ui';` · gallery page `button` · LUN-11.15, LUN-11.77
+`import { IconButton } from '@lun-ds/ui';` · gallery page `button` · LUN-11.107, LUN-11.15, LUN-11.77
 
 | Prop | Type | Needed | Meaning |
 |---|---|---|---|
@@ -135,6 +136,7 @@ _No description yet._
 | `rel` | `string` |  |  |
 | `download` | `string \| boolean` |  |  |
 | `variant` | `"ghost" \| "primary" \| "solid" \| "danger" \| "text" \| "floating"` |  | How important the action is (`primary`, `solid`, `danger`) or, for a quiet one, where it stands (LUN-11.77). |
+| `keys` | `readonly string[]` |  | The keys that do the same (alpha, LUN-11.107): drawn after the name, at the button's end. They are not part of its name; a product that wants them announced passes `aria-keyshortcuts`. |
 | `label` | `string` | yes |  |
 | `icon` | `IconName` | yes |  |
 
@@ -505,6 +507,19 @@ The queue of background jobs (LP2, LUN-12.47): one row per job on the block surf
 | `jobs` | `readonly JobItem[]` | yes |  |
 | `renderAction` | `((job: JobItem) => ReactNode)` |  | The action at the end of a row: a button whose words and effect the host gives. |
 | `progressLabel` | `(job: JobItem) => string` | yes | The name of a row's progress bar, for example `${name} progress`. |
+
+## Keys.tsx
+
+### `Keys` (component, alpha)
+
+A key combination: each key is a small surface, one text line high, and the combination never breaks across lines (LUN-11.107). `keys` are the symbols or names as the product writes them ("⌘", "Shift", "S"); the order is the order of pressing. Read as the keys it shows, or by `label` ("Command S") where the symbols are not read well.
+
+`import { Keys } from '@lun-ds/ui';` · gallery page `keys` · LUN-11.107
+
+| Prop | Type | Needed | Meaning |
+|---|---|---|---|
+| `keys` | `readonly string[]` | yes |  |
+| `label` | `string` |  |  |
 
 ## NumberField.tsx
 
@@ -1317,7 +1332,7 @@ One value at its object, read only (LUN chapter 11, StatusRow). A value is never
 | Prop | Type | Needed | Meaning |
 |---|---|---|---|
 | `label` | `string` | yes |  |
-| `value` | `string` | yes |  |
+| `value` | `ReactNode` | yes |  |
 
 ## Stepper.tsx
 

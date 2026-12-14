@@ -7,6 +7,7 @@ import {
   type ButtonProps as AriaButtonProps,
 } from 'react-aria-components';
 import { Icon, type IconName } from './Icon';
+import { Keys } from './Keys';
 
 export type ButtonProps = Omit<AriaButtonProps, 'className'> & {
   /** How important the action is (`primary`, `solid`, `danger`) or, for a quiet one, where it stands (LUN-11.77). */
@@ -18,6 +19,11 @@ export type ButtonProps = Omit<AriaButtonProps, 'className'> & {
   iconEnd?: IconName;
   /** A text longer than the button's maximum width is cut with an ellipsis instead of wrapping. */
   truncate?: boolean;
+  /**
+   * The keys that do the same (alpha, LUN-11.107): drawn after the name, at the button's end. They are not part of its name; a
+   * product that wants them announced passes `aria-keyshortcuts`.
+   */
+  keys?: readonly string[];
   /**
    * Where it leads: it is then a link, drawn as the button is (LUN-11.15) and read as a link; it navigates and never submits.
    * `target`, `rel` and `download` are the link's own. A link has no `isPending`.
@@ -48,16 +54,22 @@ export function Button({
   icon,
   iconEnd,
   truncate = false,
+  keys,
   children,
   ...props
 }: ButtonProps) {
   // A text of its own gets a place of its own, so that it can wrap or be cut; anything else is drawn as it is given.
-  const labelled = typeof children !== 'function' && (icon || iconEnd || isText(children));
+  const labelled = typeof children !== 'function' && (icon || iconEnd || keys || isText(children));
   const content = labelled ? (
     <>
       {icon && <Icon name={icon} />}
       <span className="ui-button-label">{children}</span>
       {iconEnd && <Icon name={iconEnd} />}
+      {keys && (
+        <span className="ui-button-keys" aria-hidden="true">
+          <Keys keys={keys} />
+        </span>
+      )}
     </>
   ) : (
     children

@@ -151,6 +151,16 @@ const interactive: Record<string, (page: Page) => Promise<void>> = {
     await page.keyboard.press('ArrowDown');
     await expect(options.nth(1)).toBeFocused();
   },
+  async keys(page) {
+    // The keys are not a stop of their own: Tab goes from button to button, and a button's name does not carry its keys.
+    await startInFigures(page);
+    for (const name of ['Run', 'Start', 'Save', 'Cancel']) {
+      await page.keyboard.press('Tab');
+      await expect(page.getByRole('button', { name, exact: true })).toBeFocused();
+    }
+    await page.keyboard.press('Tab');
+    await expect(page.locator('kbd:focus')).toHaveCount(0);
+  },
   async 'ask-bar'(page) {
     await startInFigures(page);
     // Tab reaches the field and takes the bar; the rows list, an arrow marks one, Escape clears the text and a second one lets go.

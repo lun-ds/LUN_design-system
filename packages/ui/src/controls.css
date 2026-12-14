@@ -21,6 +21,39 @@
   white-space: nowrap;
   transition: box-shadow var(--dur-state) var(--ease-std);
 }
+/* LUN-11.107: a key combination. Each key is a surface, one text line high; the combination never breaks. */
+.ui-keys {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  white-space: nowrap;
+}
+.ui-key {
+  min-width: var(--control-line-height);
+  padding: 0 var(--space-1);
+  box-sizing: border-box;
+  border-radius: var(--radius-inner);
+  background: var(--surface-block);
+  color: var(--text-primary);
+  font: inherit;
+  font-weight: var(--weight-medium);
+  line-height: var(--control-line-height);
+  text-align: center;
+}
+/* In a button the keys stand at its end, set off from its own surface. */
+.ui-button-keys {
+  margin-inline-start: auto;
+  padding-inline-start: var(--control-gap);
+  display: inline-flex;
+}
+.ui-button[data-variant='ghost'] .ui-key,
+.ui-button[data-variant='text'][data-hovered] .ui-key {
+  background: var(--surface-selected);
+}
+.ui-button:is([data-variant='primary'], [data-variant='solid'], [data-variant='danger']) .ui-key {
+  background: color-mix(in srgb, currentColor 24%, transparent);
+  color: inherit;
+}
 /* A button with a text grows with it up to its maximum, then wraps, or cuts it where it is told to (LUN-17.27). */
 .ui-button:has(> .ui-button-label) {
   max-width: min(var(--button-max-width), 100%);

@@ -337,6 +337,7 @@
     "gallery": "button",
     "purpose": "",
     "rules": [
+      "LUN-11.107",
       "LUN-11.15",
       "LUN-11.77"
     ],
@@ -372,6 +373,12 @@
         "doc": "A text longer than the button's maximum width is cut with an ellipsis instead of wrapping."
       },
       {
+        "name": "keys",
+        "required": false,
+        "type": "readonly string[]",
+        "doc": "The keys that do the same (alpha, LUN-11.107): drawn after the name, at the button's end. They are not part of its name; a product that wants them announced passes `aria-keyshortcuts`."
+      },
+      {
         "name": "href",
         "required": false,
         "type": "string",
@@ -405,6 +412,7 @@
     "gallery": "button",
     "purpose": "",
     "rules": [
+      "LUN-11.107",
       "LUN-11.15",
       "LUN-11.77"
     ],
@@ -444,6 +452,12 @@
         "required": false,
         "type": "\"ghost\" | \"primary\" | \"solid\" | \"danger\" | \"text\" | \"floating\"",
         "doc": "How important the action is (`primary`, `solid`, `danger`) or, for a quiet one, where it stands (LUN-11.77)."
+      },
+      {
+        "name": "keys",
+        "required": false,
+        "type": "readonly string[]",
+        "doc": "The keys that do the same (alpha, LUN-11.107): drawn after the name, at the button's end. They are not part of its name; a product that wants them announced passes `aria-keyshortcuts`."
       },
       {
         "name": "label",
@@ -1529,6 +1543,31 @@
         "required": true,
         "type": "(job: JobItem) => string",
         "doc": "The name of a row's progress bar, for example `${name} progress`."
+      }
+    ]
+  },
+  {
+    "name": "Keys",
+    "kind": "component",
+    "module": "Keys.tsx",
+    "status": "alpha",
+    "gallery": "keys",
+    "purpose": "A key combination: each key is a small surface, one text line high, and the combination never breaks across lines (LUN-11.107). `keys` are the symbols or names as the product writes them (\"⌘\", \"Shift\", \"S\"); the order is the order of pressing. Read as the keys it shows, or by `label` (\"Command S\") where the symbols are not read well.",
+    "rules": [
+      "LUN-11.107"
+    ],
+    "props": [
+      {
+        "name": "keys",
+        "required": true,
+        "type": "readonly string[]",
+        "doc": ""
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "doc": ""
       }
     ]
   },
@@ -3886,7 +3925,7 @@
       {
         "name": "value",
         "required": true,
-        "type": "string",
+        "type": "ReactNode",
         "doc": ""
       }
     ]
