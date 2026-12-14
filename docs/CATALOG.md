@@ -4,7 +4,7 @@
 
 Read this before you write a component: if one of these does the job, use it. Ask before adding one ([AGENTS.md](../AGENTS.md)). Rules are cited by id in `ai/`; the machine-readable form is [catalog.json](catalog.json).
 
-155 exports. Status: `stable` when the gallery proves it (axe, screenshot, keyboard), else `beta`; `alpha` for a part built in the Lab for a product to try. Props a component takes over from React or react-aria-components are not listed.
+156 exports. Status: `stable` when the gallery proves it (axe, screenshot, keyboard), else `beta`; `alpha` for a part built in the Lab for a product to try. Props a component takes over from React or react-aria-components are not listed.
 
 ## ActionList.tsx
 
@@ -406,6 +406,19 @@ Nothing here yet: what is missing and the one next step.
 _No description yet._
 
 `import { SectionHeading } from '@lun-ds/ui';` · gallery page `feedback`
+
+## FieldRow.tsx
+
+### `FieldRow` (component, alpha)
+
+Fields beside each other in one row, a block of the form (alpha, LUN-11.114): two numbers that belong together (a width and a height, an aspect ratio), a from and a to. They are as wide as each other and `--control-between` apart, as buttons are; the container brings the distance (LUN-11.79). `label` names the pair for a screen reader.
+
+`import { FieldRow } from '@lun-ds/ui';` · gallery page `field-row` · LUN-11.114, LUN-11.79
+
+| Prop | Type | Needed | Meaning |
+|---|---|---|---|
+| `label` | `string` | yes |  |
+| `children` | `ReactNode` | yes |  |
 
 ## FileUpload.tsx
 

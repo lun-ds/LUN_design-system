@@ -151,6 +151,14 @@ const interactive: Record<string, (page: Page) => Promise<void>> = {
     await page.keyboard.press('ArrowDown');
     await expect(options.nth(1)).toBeFocused();
   },
+  async 'field-row'(page) {
+    // Tab goes from the first field to the second, in reading order.
+    await startInFigures(page);
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('textbox', { name: 'Width' })).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('textbox', { name: 'Height' })).toBeFocused();
+  },
   async 'file-upload'(page) {
     // The surface is one stop of Tab; Enter and Space open the file dialog; each row's cross is a stop after it.
     await startInFigures(page);

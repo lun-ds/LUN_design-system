@@ -43,6 +43,7 @@ import {
   StatusList,
   StatusRow,
   StatusTable,
+  FieldRow,
   Stepper,
   TabPanel,
   WorkspaceSplit,
@@ -1949,6 +1950,24 @@ const SPECIMENS: { id: string; specimens: Specimen[] }[] = [
         ),
       },
     })),
+  },
+  {
+    id: 'field-row',
+    specimens: [
+      {
+        label: 'Two numbers that belong together, as wide as each other',
+        cells: {
+          rest: () => (
+            <div style={{ width: 320 }}>
+              <FieldRow label="Aspect ratio">
+                <NumberLive label="Width" start={16} />
+                <NumberLive label="Height" start={9} />
+              </FieldRow>
+            </div>
+          ),
+        },
+      },
+    ],
   },
   {
     id: 'status-table',

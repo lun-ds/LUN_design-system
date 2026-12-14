@@ -39,7 +39,7 @@ The single components. Each does one thing and is built from nothing else of LUN
 | Structure | `TabPanel`, `Tabs` | Views of one thing side by side, one shown. |
 | Structure | `Splitter` | The handle between two panes: drag, arrows, a double press resets. |
 
-## Molecules (18)
+## Molecules (19)
 
 Small assemblies: a few atoms that work as one part.
 
@@ -55,6 +55,7 @@ Small assemblies: a few atoms that work as one part.
 | Actions and steps | `Stepper`, `FlowLine` | The steps of one task, joined by one line. | `Button`, `Icon` |
 | Layers | `Dialog`, `Popover`, `Menu`, `MenuItem` | Dialog, popover and menu: what opens over the view. | `Button` |
 | Parts of a Workspace | `WorkspacePath` | Where the work is: the path at the top of a Workspace. | — |
+| Containers | `FieldRow` | Fields beside each other in one row, as wide as each other. Alpha. | — |
 | Containers | `RowGroup`, `Stack` | Bring the distance: rows of a block, blocks of a form. No atom has a margin. | — |
 | Parts of a Workspace | `Player` | The picture and one transport line of a video. | `Button`, `IconButton` |
 | Conversation | `Marker`, `Turn`, `TurnNote`, `TurnHead`, `Gist`, `Exchange`, `Made`, `Conversation` | A chat or a comment thread as a flow: marker, line, what was said; earlier steps folded. Alpha. | `Icon` |
@@ -125,7 +126,7 @@ Built in the Lab and approved as the first state on 2026-11-27 (LA1): products b
 
 | Page | Where | Uses |
 |---|---|---|
-| Gallery: components | `gallery/index.html` | Organisms: AnchorBar, DataTable, DialogHost, GraphCanvas, GraphList, InspectorFrame, PeekFrame, RailFrame, Timeline, Widget, WidgetBars, WidgetClock, WidgetColumns, WidgetDistribution, WidgetGauge, WidgetGrid, WidgetHeat, WidgetList, WidgetPicker, WidgetPlot, WidgetScatter, WidgetShare, WidgetStack, WidgetState, WidgetText, WidgetTrend, WidgetValue, WidgetWaffle, WorkspaceSplit; Templates: StageBoard, StageBoardColumn, StageCanvas, StageDetail, StageFocus, StageFrame, StageGroup, StageOverview, StagePreview, StageSection, StageSections, StageSingle, StageSplit, StageSteps, StageTable, StageTile, StageTiles; Molecules: ActionList, Alert, Dialog, Disclosure, EmptyState, Menu, MenuItem, PickList, Player, Popover, RowGroup, Stack, Stepper, Toast, ToastRegion, WorkspacePath; Atoms: Button, CategoryDot, Checkbox, ColorField, FileUpload, Icon, IconButton, Keys, NumberField, Pending, RadioGroup, SearchField, SectionHeading, SegmentedControl, Select, Slider, Splitter, StateLine, StatusGroup, StatusList, StatusRow, StatusTable, Switch, TabPanel, Tabs, TextField |
+| Gallery: components | `gallery/index.html` | Organisms: AnchorBar, DataTable, DialogHost, GraphCanvas, GraphList, InspectorFrame, PeekFrame, RailFrame, Timeline, Widget, WidgetBars, WidgetClock, WidgetColumns, WidgetDistribution, WidgetGauge, WidgetGrid, WidgetHeat, WidgetList, WidgetPicker, WidgetPlot, WidgetScatter, WidgetShare, WidgetStack, WidgetState, WidgetText, WidgetTrend, WidgetValue, WidgetWaffle, WorkspaceSplit; Templates: StageBoard, StageBoardColumn, StageCanvas, StageDetail, StageFocus, StageFrame, StageGroup, StageOverview, StagePreview, StageSection, StageSections, StageSingle, StageSplit, StageSteps, StageTable, StageTile, StageTiles; Molecules: ActionList, Alert, Dialog, Disclosure, EmptyState, FieldRow, Menu, MenuItem, PickList, Player, Popover, RowGroup, Stack, Stepper, Toast, ToastRegion, WorkspacePath; Atoms: Button, CategoryDot, Checkbox, ColorField, FileUpload, Icon, IconButton, Keys, NumberField, Pending, RadioGroup, SearchField, SectionHeading, SegmentedControl, Select, Slider, Splitter, StateLine, StatusGroup, StatusList, StatusRow, StatusTable, Switch, TabPanel, Tabs, TextField |
 | Gallery: shell | `gallery/shell.html` | Organisms: AnchorBar, DialogHost, InspectorFrame, PeekFrame, RailFrame, ShellFrame; Templates: StageFrame, StageSingle; Atoms: Button, StatusList, StatusRow |
 | Gallery: Stage layouts | `gallery/stages.html` | Organisms: AnchorBar, DialogHost, PeekFrame, RailFrame, ShellFrame; Templates: StageBoard, StageBoardColumn, StageCanvas, StageDetail, StageFocus, StageFrame, StageGroup, StageOverview, StagePreview, StageSection, StageSections, StageSingle, StageSplit, StageSteps, StageTable, StageTile, StageTiles; Molecules: ActionList, EmptyState; Atoms: Button, Checkbox, IconButton, Select, StatusList, StatusRow, Switch, TextField |
 | Gallery: table workspace | `gallery/table.html` | Organisms: AnchorBar, DataTable, DialogHost, InspectorFrame, PeekFrame, RailFrame, ShellFrame; Molecules: WorkspacePath; Atoms: Icon, StateLine |

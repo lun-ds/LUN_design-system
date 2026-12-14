@@ -1608,6 +1608,14 @@
   display: flex;
   flex-direction: column;
 }
+.ui-field-row {
+  display: flex;
+  gap: var(--control-between);
+}
+.ui-field-row > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
 .ui-stack {
   display: flex;
   flex-direction: column;

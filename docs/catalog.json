@@ -1224,6 +1224,32 @@
     "props": []
   },
   {
+    "name": "FieldRow",
+    "kind": "component",
+    "module": "FieldRow.tsx",
+    "status": "alpha",
+    "gallery": "field-row",
+    "purpose": "Fields beside each other in one row, a block of the form (alpha, LUN-11.114): two numbers that belong together (a width and a height, an aspect ratio), a from and a to. They are as wide as each other and `--control-between` apart, as buttons are; the container brings the distance (LUN-11.79). `label` names the pair for a screen reader.",
+    "rules": [
+      "LUN-11.114",
+      "LUN-11.79"
+    ],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactNode",
+        "doc": ""
+      }
+    ]
+  },
+  {
     "name": "FileUpload",
     "kind": "component",
     "module": "FileUpload.tsx",

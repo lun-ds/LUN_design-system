@@ -8,7 +8,7 @@ Every component the repository holds and what the gate proves about it.
 - **beta**: in `@lun-ds/ui`, but one of those checks fails, is known to fail (axe, listed in `gallery/test-support/known.ts`) or has not run.
 - **alpha**: in `@lun-ds/web`: written on the markup contract and parity-checked, not yet released as beta. Also a part of `@lun-ds/ui` that carries the `@alpha` tag: built in the Lab for a product to try, checked by the gate in full, and kept alpha until the owner lifts the tag.
 
-## @lun-ds/ui controls (57 modules)
+## @lun-ds/ui controls (58 modules)
 
 | Module | Exports | Status | axe | screenshot | keyboard |
 |---|---|---|---|---|---|
@@ -27,6 +27,7 @@ Every component the repository holds and what the gate proves about it.
 | EmptyState | `EmptyState` | stable | pass | pass | pass |
 | feedback | `SectionHeading` | stable | pass | pass | pass |
 | FieldEnds | `ClearButton`, `RevealButton`, `StepButton`, `FieldSign`, `Unit`, `useScrub`, `UnitSelect` | beta | not run | not run | not run |
+| FieldRow | `FieldRow` | alpha | pass | not run | pass |
 | FileUpload | `FileUpload` | alpha | pass | not run | pass |
 | GraphCanvas | `GraphPortShape`, `GraphCanvas` | stable | pass | pass | pass |
 | GraphList | `GraphList` | stable | pass | pass | pass |

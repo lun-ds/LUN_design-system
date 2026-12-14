@@ -85,6 +85,10 @@
       "axe": "pass",
       "screenshot": "pass"
     },
+    "field-row": {
+      "axe": "pass",
+      "keyboard": "pass"
+    },
     "file-upload": {
       "axe": "pass",
       "keyboard": "pass"

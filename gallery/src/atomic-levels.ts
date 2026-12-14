@@ -130,6 +130,10 @@ export const LEVELS: Record<Level, Record<string, Entry>> = {
       theme: 'Parts of a Workspace',
       purpose: 'Where the work is: the path at the top of a Workspace.',
     },
+    FieldRow: {
+      theme: 'Containers',
+      purpose: 'Fields beside each other in one row, as wide as each other. Alpha.',
+    },
     RowGroup: {
       theme: 'Containers',
       purpose: 'Bring the distance: rows of a block, blocks of a form. No atom has a margin.',
