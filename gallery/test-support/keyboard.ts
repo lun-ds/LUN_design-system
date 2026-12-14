@@ -151,6 +151,20 @@ const interactive: Record<string, (page: Page) => Promise<void>> = {
     await page.keyboard.press('ArrowDown');
     await expect(options.nth(1)).toBeFocused();
   },
+  async 'ask-bar'(page) {
+    await startInFigures(page);
+    // Tab reaches the field and takes the bar; the rows list, an arrow marks one, Escape clears the text and a second one lets go.
+    const field = page.getByRole('textbox', { name: 'Search' });
+    await tabTo(page, field);
+    const list = page.getByRole('listbox');
+    await expect(list).toBeVisible();
+    await page.keyboard.type('berth');
+    await page.keyboard.press('ArrowDown');
+    await expect(field).toHaveAttribute('aria-activedescendant', /.+/);
+    await page.keyboard.press('Escape');
+    await page.keyboard.press('Escape');
+    await expect(list).toBeHidden();
+  },
   async 'stage-canvas'(page) {
     await noTabStops(page);
   },

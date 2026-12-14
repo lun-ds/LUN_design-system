@@ -44,7 +44,7 @@ const GROUPS: AskGroup[] = [
         label: 'Atlas',
         detail: 'The harbor has eleven berths',
         aside: 'Document',
-        category: 'system',
+        category: 'work',
         sign: { icon: 'file-text' },
       },
       {
@@ -117,6 +117,7 @@ function AskBox({
   tune?: boolean;
 }) {
   const [text, setText] = useState(open && !asking ? 'berth' : '');
+  const [taken, setTaken] = useState(open);
   const [tab, setTab] = useState('berths');
   const [height, setHeight] = useState(240);
   const [how, setHow] = useState<{ level: string; model: string }>({
@@ -151,12 +152,13 @@ function AskBox({
         firstActive={false}
         stay={open}
         value={text}
-        open={open}
+        open={taken}
+        category="work"
         inputRef={field}
         moreLabel="More"
         emptyLabel="No matches"
         onChange={setText}
-        onOpenChange={() => {}}
+        onOpenChange={setTaken}
         onChoose={() => true}
         onSend={() => setText('')}
         onBack={() => false}

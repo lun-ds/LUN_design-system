@@ -536,6 +536,8 @@ test('3D comments read as a conversation: a mark jumps to its group, a comment u
   await filterComments(page, 'People', 'Maya Laurent');
   await expect(page.getByText('Resolved threads · Maya Laurent')).toBeVisible();
   await expect(page.getByRole('listitem', { name: /^Thread by/ })).toHaveCount(1);
+  // A resolved comment rests as one quiet row; pressing it unfolds it, and there it reopens.
+  await thread.getByRole('button', { name: /Check clearance/ }).click();
   await thread.getByRole('button', { name: 'Reopen thread' }).click();
   await expect(thread).toHaveCount(0);
   await filterComments(page, 'Show', 'All threads');
