@@ -4,7 +4,7 @@
 
 Read this before you write a component: if one of these does the job, use it. Ask before adding one ([AGENTS.md](../AGENTS.md)). Rules are cited by id in `ai/`; the machine-readable form is [catalog.json](catalog.json).
 
-135 exports. Status: `stable` when the gallery proves it (axe, screenshot, keyboard), else `beta`; `alpha` for a part built in the Lab for a product to try. Props a component takes over from React or react-aria-components are not listed.
+147 exports. Status: `stable` when the gallery proves it (axe, screenshot, keyboard), else `beta`; `alpha` for a part built in the Lab for a product to try. Props a component takes over from React or react-aria-components are not listed.
 
 ## ActionList.tsx
 
@@ -37,6 +37,69 @@ A message that stays until it is dealt with; the title says what happened. For a
 | `onAction` | `(() => void)` |  |  |
 | `dismissLabel` | `string` |  |  |
 | `onDismiss` | `(() => void)` |  |  |
+
+## AskBar.tsx
+
+### `AskBar` (component, alpha)
+
+The Anchor that can also ask.
+
+`import { AskBar } from '@lun-ds/ui';` · LUN-17.28
+
+| Prop | Type | Needed | Meaning |
+|---|---|---|---|
+| `hidden` | `boolean` |  |  |
+| `label` | `string` | yes | The field's name and placeholder: it changes with who receives. |
+| `context` | `string` |  | What is searched, or where a comment goes. Without it the bar ends with the field. |
+| `category` | `Category` |  |  |
+| `to` | `Sign` | yes |  |
+| `sendLabel` | `string` |  | With it a button at the end sends what is written; it is there only while there is something to send. |
+| `sendVariant` | `"primary" \| "solid"` |  | Volcano where sending is the view's commit, else solid. |
+| `onCell` | `(() => void)` |  | With it the cell of a taken bar is a button that changes who receives. |
+| `onCellHold` | `((held: boolean) => void)` |  | The cell is held down, or let go: a control held in place of a key (the Point prototype). |
+| `cellLabel` | `string` |  | The name of the cell as a button. |
+| `placeholder` | `string` |  | What stands in the empty well in place of the field's name: the sentence that is running. |
+| `above` | `ReactNode` |  | A control on the card above the well, shown while the bar is taken. |
+| `groups` | `readonly AskGroup[]` | yes |  |
+| `firstActive` | `boolean` |  | Commands and addressees: the first row is active without an arrow key. |
+| `thread` | `ReactNode` |  | The conversation, on the card above the well where the results stand. Rows take its place while there are any. |
+| `working` | `boolean` |  | An answer is on its way: the working line runs at the foot of the well (LUN-17.28). |
+| `stay` | `boolean` |  | The bar stays taken when focus leaves it; Escape closes it. |
+| `value` | `string` | yes |  |
+| `open` | `boolean` | yes |  |
+| `inputRef` | `Ref<HTMLTextAreaElement>` |  |  |
+| `moreLabel` | `string` | yes |  |
+| `emptyLabel` | `string` |  | The words for a search that found nothing. |
+| `onChange` | `(text: string) => void` | yes |  |
+| `onOpenChange` | `(open: boolean, restoreFocus?: boolean) => void` | yes |  |
+| `onChoose` | `(id: string) => boolean` | yes | A row was chosen. True keeps the bar taken with the field in focus. |
+| `onSend` | `() => void` | yes | Enter with no active row. |
+| `onBack` | `() => boolean` | yes | Escape or Backspace in an empty field: true when the host let go of who receives. |
+
+### `parse` (function, beta)
+
+What the first character of the field asks for.
+
+`import { parse } from '@lun-ds/ui';`
+
+## AskContext.tsx
+
+### `AskContext` (component, alpha)
+
+The line directly above the field of an asking `AskBar` (decision AK4): what goes with the question as chips, and how it is answered. The one icon at its end opens the choices in the card, on a ground of its own, taking their room from the conversation so that the card keeps its height; the first choice unfolds above the line, the second takes the place of the chips while it is open. The line is one line high, whatever the number of chips.
+
+`import { AskContext } from '@lun-ds/ui';`
+
+| Prop | Type | Needed | Meaning |
+|---|---|---|---|
+| `chips` | `readonly { id: string; icon: IconName; label: string; removeLabel: string; onRemove: () =>` | yes |  |
+| `chipsLabel` | `string` | yes |  |
+| `choices` | `readonly [AskChoice, (AskChoice)?]` | yes | The first choice stands above the line, the second in the chips' place. |
+| `tuneIcon` | `IconName` | yes | The icon of the one that is chosen now. |
+| `tuneLabel` | `string` | yes |  |
+| `open` | `boolean` | yes |  |
+| `onOpenChange` | `(open: boolean) => void` | yes |  |
+| `onField` | `() => void` | yes | The pointer goes back to the field. |
 
 ## Button.tsx
 
@@ -79,6 +142,31 @@ Marks a category beside its label; the label carries the meaning, so the dot is 
 |---|---|---|---|
 | `category` | `Category` | yes |  |
 
+## ChatTabs.tsx
+
+### `ChatTabs` (component, alpha)
+
+The open chats as folder tabs on the card of an `AskBar` (decision AK3): the chosen tab is a tongue of the card's ground that runs out into its conversation, set off by the card's shadow. The chosen one can be closed; an arrow stands at a side only while more tabs lie there; the plus for a new chat keeps its place at the end; a handle in the card's top edge changes the height of the conversation, the same for every chat, so that the tabs stay where they are. Closing a tab does not delete the chat.
+
+`import { ChatTabs } from '@lun-ds/ui';`
+
+| Prop | Type | Needed | Meaning |
+|---|---|---|---|
+| `options` | `readonly { id: string; label: string; }[]` | yes |  |
+| `value` | `string` | yes |  |
+| `height` | `number` | yes | The conversation's height in px. |
+| `minHeight` | `number` |  |  |
+| `maxHeight` | `number` |  |  |
+| `defaultHeight` | `number` |  | What a double press on the handle goes back to; without it the double press does nothing. |
+| `quietPlus` | `boolean` |  | The plus shows only under the pointer or with focus in the tabs. |
+| `onChange` | `(id: string) => void` | yes |  |
+| `onClose` | `(id: string) => void` | yes |  |
+| `onNew` | `() => void` | yes |  |
+| `onHeight` | `(height: number) => void` | yes |  |
+| `onField` | `() => void` | yes | A press with the pointer goes back to the field. |
+| `labels` | `{ tabs: string; close: string; height: string; earlier: string; later: string; add: string` | yes |  |
+| `children` | `ReactNode` | yes | The conversation of the chosen chat. |
+
 ## Checkbox.tsx
 
 ### `Checkbox` (component, stable)
@@ -118,6 +206,106 @@ A colour chosen (LUN-11.104, LUN-11.1): the value as text in a recessed field wi
 | `isInvalid` | `boolean` |  |  |
 | `autoFocus` | `boolean` |  |  |
 | `aria-describedby` | `string` |  |  |
+
+## Conversation.tsx
+
+### `Conversation` (component, alpha)
+
+The scrolling conversation of a chat (decision AK5): a log that keeps what is new at its foot, next to the field, and keeps its foot where it was when the card takes room from it. `follow` changes when something new arrives.
+
+`import { Conversation } from '@lun-ds/ui';`
+
+| Prop | Type | Needed | Meaning |
+|---|---|---|---|
+| `label` | `string` | yes |  |
+| `follow` | `string` | yes |  |
+| `children` | `ReactNode` | yes |  |
+
+### `Exchange` (component, beta)
+
+Steps that belong together. Folding or unfolding it grows or shrinks it as a disclosure does (LUN-9.9).
+
+`import { Exchange } from '@lun-ds/ui';` · LUN-9.9
+
+| Prop | Type | Needed | Meaning |
+|---|---|---|---|
+| `folded` | `boolean` |  |  |
+| `children` | `ReactNode` | yes |  |
+
+### `Gist` (component, beta)
+
+A folded step's words in one line, under its question; a press on it opens the exchange too (the question is the button for the keyboard).
+
+`import { Gist } from '@lun-ds/ui';`
+
+| Prop | Type | Needed | Meaning |
+|---|---|---|---|
+| `children` | `ReactNode` | yes |  |
+| `onPress` | `() => void` | yes |  |
+
+### `Made` (component, beta)
+
+What the assistant or a person made or changed: one row that names it and says where it stands. The thing itself is elsewhere.
+
+`import { Made } from '@lun-ds/ui';`
+
+| Prop | Type | Needed | Meaning |
+|---|---|---|---|
+| `icon` | `IconName` | yes |  |
+| `name` | `string` | yes |  |
+| `state` | `string` | yes |  |
+| `onPress` | `(() => void)` |  |  |
+
+### `Marker` (component, beta)
+
+Who said it: a person's initials or the assistant's sign. `current` is inverted, `quiet` is on the selected surface, none is bare.
+
+`import { Marker } from '@lun-ds/ui';`
+
+| Prop | Type | Needed | Meaning |
+|---|---|---|---|
+| `sign` | `{ initials: string; } \| { icon: IconName; }` | yes |  |
+| `tone` | `"quiet" \| "current"` |  |  |
+
+### `Turn` (component, beta)
+
+One step: its marker, the line to the next step (`filled` once that one is done) and what was said.
+
+`import { Turn } from '@lun-ds/ui';`
+
+| Prop | Type | Needed | Meaning |
+|---|---|---|---|
+| `marker` | `ReactNode` | yes |  |
+| `line` | `"open" \| "filled"` |  |  |
+| `answer` | `boolean` |  | The reply to the step before, in the same exchange. |
+| `children` | `ReactNode` | yes |  |
+
+### `TurnHead` (component, beta)
+
+What leads a step: the words, strong (`plain` for what follows, which is read), and the time as a footnote. With `onPress` it is the button that folds and unfolds the exchange (`expanded`), with a chevron unless `chevron` is false; the times stand under one another with or without it. `actions` (a menu, a check) stand at the line's end, outside the button.
+
+`import { TurnHead } from '@lun-ds/ui';`
+
+| Prop | Type | Needed | Meaning |
+|---|---|---|---|
+| `speaker` | `string` | yes | Who said it, for a screen reader. |
+| `children` | `ReactNode` | yes |  |
+| `time` | `ReactNode` |  |  |
+| `onPress` | `(() => void)` |  |  |
+| `expanded` | `boolean` |  |  |
+| `chevron` | `boolean` |  |  |
+| `plain` | `boolean` |  |  |
+| `actions` | `ReactNode` |  |  |
+
+### `TurnNote` (component, beta)
+
+A footnote of a conversation: a time, a name, who made it.
+
+`import { TurnNote } from '@lun-ds/ui';`
+
+| Prop | Type | Needed | Meaning |
+|---|---|---|---|
+| `children` | `ReactNode` | yes |  |
 
 ## DataTable.tsx
 
@@ -576,14 +764,14 @@ The comments as an Inspector section (LUN-12.48): a head that stays at the top (
 
 ### `CommentThread` (component, stable)
 
-One comment and its replies (LUN-12.48): a card with a tail to the side it stands on (everyone else's on the left in the page colour, yours on the right in the selected grey). Pressing it unfolds it in place: inverted while open (LUN-12.12), its replies joined by the still line of a flow (LUN-11.64), a field to answer, and the actions beyond replying. The check at its corner resolves it: flat on the block surface, one line. The host owns the thread and which one is open; `onOpen` and `onClose` ask for it.
+One comment and its replies (LUN-12.48, decision AK6): a thread drawn as a conversation is (`Conversation`): who wrote stands at the left as a marker, yours inverted and everyone else's on the selected surface; the comment leads and the replies follow, joined by the still line of a flow (LUN-11.64). No bubble, no tail, no side. Folded it takes two lines, the comment and its last reply; a resolved one is one quiet row with a check in the marker's place. Pressing it unfolds it in place, a field to answer under it and the actions beyond replying (the menu and the check at the comment's line). The host owns the thread and which one is open; `onOpen` and `onClose` ask for it.
 
-`import { CommentThread } from '@lun-ds/ui';` · gallery page `review` · LUN-11.64, LUN-12.12, LUN-12.48
+`import { CommentThread } from '@lun-ds/ui';` · gallery page `review` · LUN-11.64, LUN-12.48
 
 | Prop | Type | Needed | Meaning |
 |---|---|---|---|
 | `thread` | `ReviewThread` | yes |  |
-| `me` | `string` | yes | The person signed in: their comments stand on the right and are called "You". |
+| `me` | `string` | yes | The person signed in: their comments are called "You". |
 | `name` | `(author: string) => string` | yes | The words for an author. |
 | `open` | `boolean` | yes |  |
 | `onOpen` | `() => void` | yes |  |

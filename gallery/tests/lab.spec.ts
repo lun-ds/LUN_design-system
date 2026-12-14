@@ -495,14 +495,18 @@ test('3D comments read as a conversation: a mark jumps to its group, a comment u
   const thread = page.getByRole('listitem', { name: 'Thread by Maya Laurent' });
   // The mark opened its thread in the whole list: inverted, replies joined below, a field to answer.
   await expect(thread).toHaveAttribute('data-open', 'true');
-  await expect(thread).toHaveAttribute('data-side', 'mine');
+  // Who wrote stands at the left: one's own marker is inverted, everyone else's is quiet.
+  await expect(thread.locator('.ui-convo-author').first()).toHaveAttribute('data-tone', 'current');
   await expect(
-    page.getByRole('listitem', { name: 'Thread by Elliot Park' }).first(),
-  ).toHaveAttribute('data-side', 'theirs');
+    page
+      .getByRole('listitem', { name: 'Thread by Elliot Park' })
+      .first()
+      .locator('.ui-convo-author')
+      .first(),
+  ).toHaveAttribute('data-tone', 'quiet');
   const groups = page.locator('.ui-comment-group');
   await expect(groups.first()).toHaveAttribute('aria-label', 'Comments on Sensor mount');
-  const replies = thread.getByRole('list', { name: 'Replies' });
-  await expect(replies.getByText('Elliot Park')).toBeVisible();
+  await expect(thread.locator('small', { hasText: 'Elliot Park' })).toBeVisible();
   await expectAccessible(page);
   const field = page.getByRole('textbox', { name: 'Reply to your comment' });
   await field.click();
@@ -511,11 +515,13 @@ test('3D comments read as a conversation: a mark jumps to its group, a comment u
   await page.keyboard.type('confirmed.');
   await expect(field).toHaveValue('Clearance\nconfirmed.');
   await page.keyboard.press('Enter');
-  await expect(replies.getByText(/Clearance\s+confirmed\./)).toBeVisible();
+  await expect(
+    thread.locator('.ui-convo-question', { hasText: /Clearance\s+confirmed\./ }),
+  ).toBeVisible();
   // A press anywhere else folds the thread with its replies.
   await page.getByRole('heading', { name: 'Comments', exact: true }).click();
   await expect(thread).not.toHaveAttribute('data-open');
-  await expect(replies).toBeHidden();
+  await expect(thread.locator('.ui-convo-question', { hasText: /Clearance/ })).toHaveCount(0);
   await expect(thread).toContainText('2 replies');
   // Pressing the comment unfolds it again; Escape folds it.
   await thread.getByRole('button', { name: /Check clearance/ }).click();
@@ -555,8 +561,12 @@ test('3D comments read as a conversation: a mark jumps to its group, a comment u
   await page.keyboard.type('Check the connector.');
   await page.keyboard.press('Enter');
   await expect(
-    bracket.getByRole('listitem').filter({ hasText: 'Check the connector.' }),
-  ).toHaveAttribute('data-side', 'mine');
+    bracket
+      .getByRole('listitem')
+      .filter({ hasText: 'Check the connector.' })
+      .locator('.ui-convo-author')
+      .first(),
+  ).toHaveAttribute('data-tone', 'current');
 });
 
 test('3D transform locks the selected arrow or ring until release', async ({ page }) => {
@@ -1210,7 +1220,7 @@ for (const view of ['write', 'translate', 'spatial', 'video', 'jobs', 'settings'
 // Ask: the Anchor as the entry to work with an assistant, a proposal of the Lab.
 async function takeAskBar(page: Page) {
   await page.goto('/lab.html?view=ask');
-  const field = page.locator('.lab-ask-input');
+  const field = page.locator('.ui-ask-input');
   await field.click();
   return field;
 }
@@ -1254,7 +1264,7 @@ test('Lab Ask: a question is answered in the chat, and a change the answer prepa
   await expectAccessible(page);
   await page.getByRole('button', { name: 'Apply change' }).click();
   await expect(page.getByRole('status')).toContainText('Paragraph 2 changed');
-  await expect(page.locator('#lab-ask-para-1')).toHaveText(
+  await expect(page.locator('#ui-ask-para-1')).toHaveText(
     'The eastern quay was rebuilt in 2024. The work took fourteen months and closed two berths for most of that time.',
   );
 });
@@ -1265,7 +1275,7 @@ test('Lab Ask: a chat of another place goes there, and the asking bar names no c
   const field = await takeAskBar(page);
   await page.getByRole('option', { name: /Night shift quotes/ }).click();
   await expect(field).toHaveAttribute('aria-label', 'Ask Assistant');
-  await expect(page.locator('.lab-ask-bar .ui-command-context')).toHaveCount(0);
+  await expect(page.locator('.ui-ask-bar .ui-command-context')).toHaveCount(0);
   await expect(page.locator('.lab-workspace')).toContainText(
     'The controller has worked in the tower',
   );
@@ -1283,7 +1293,7 @@ test('Lab Ask: Escape clears the field, lets go of the assistant, then closes an
   await page.goto('/lab.html?view=ask');
   const from = page.getByRole('button', { name: 'Atlas', exact: true });
   await from.focus();
-  const field = page.locator('.lab-ask-input');
+  const field = page.locator('.ui-ask-input');
   await field.focus();
   await field.fill('@');
   await page.keyboard.press('Enter');
@@ -1293,9 +1303,9 @@ test('Lab Ask: Escape clears the field, lets go of the assistant, then closes an
   await expect(field).toHaveAttribute('aria-label', 'Ask Assistant');
   await page.keyboard.press('Escape');
   await expect(field).toHaveAttribute('aria-label', 'Search');
-  await expect(page.locator('.lab-ask-bar')).toHaveAttribute('data-open', 'true');
+  await expect(page.locator('.ui-ask-bar')).toHaveAttribute('data-open', 'true');
   await page.keyboard.press('Escape');
-  await expect(page.locator('.lab-ask-bar')).not.toHaveAttribute('data-open');
+  await expect(page.locator('.ui-ask-bar')).not.toHaveAttribute('data-open');
   await expect(from).toBeFocused();
 });
 
@@ -1306,7 +1316,7 @@ test('Lab Ask: the icon cell switches to asking, the chats stand as tabs, and wh
   // Nothing moves under the pointer on switching: the cell and the field's start stay where they are.
   const place = async () => {
     const [cell, input] = [
-      await page.locator('.lab-ask-cell').boundingBox(),
+      await page.locator('.ui-ask-cell').boundingBox(),
       await field.boundingBox(),
     ];
     return [cell!.x, cell!.y, input!.x, input!.y];
@@ -1320,7 +1330,7 @@ test('Lab Ask: the icon cell switches to asking, the chats stand as tabs, and wh
     'true',
   );
   // The card keeps its height from chat to chat, and the handle at its top changes it.
-  const bar = page.locator('.lab-ask-bar');
+  const bar = page.locator('.ui-ask-bar');
   await expect.poll(async () => (await bar.boundingBox())!.height).toBeGreaterThan(300);
   const before = (await bar.boundingBox())!.height;
   await page.getByRole('tab', { name: 'Quay works' }).click();
@@ -1357,7 +1367,7 @@ test('Lab Ask: the icon cell switches to asking, the chats stand as tabs, and wh
   await field.fill('Where is the tower?');
   await expectAccessible(page);
   await page.locator('.lab-header').click();
-  await expect(page.locator('.lab-ask-bar')).not.toHaveAttribute('data-open');
+  await expect(page.locator('.ui-ask-bar')).not.toHaveAttribute('data-open');
   await expect(field).toHaveValue('Where is the tower?');
   await field.click();
   await page.getByRole('button', { name: 'Send' }).click();
@@ -1373,7 +1383,7 @@ test('Lab Ask: what goes with a question stands above the field, and how thoroug
   await page.getByRole('button', { name: 'Searching: switch to asking' }).click();
   const sent = page.getByRole('group', { name: 'Goes with the question' });
   await expect(sent).toContainText('Atlas');
-  await page.locator('#lab-ask-para-1').click();
+  await page.locator('#ui-ask-para-1').click();
   await expect(sent).toContainText('Paragraph 2');
   await expect(field).toBeFocused();
   await page.getByRole('button', { name: 'Remove Atlas' }).click();
@@ -1383,7 +1393,7 @@ test('Lab Ask: what goes with a question stands above the field, and how thoroug
   await page.getByRole('option', { name: /Add paragraph 3/ }).click();
   await expect(sent).toContainText('Paragraph 3');
   // The choice unfolds in the card; the conversation gives up its room, so the card keeps its height.
-  const card = page.locator('.lab-ask-bar');
+  const card = page.locator('.ui-ask-bar');
   const tall = (await card.boundingBox())!.height;
   const thinking = page.getByRole('radiogroup', { name: 'Thinking' });
   await page.getByRole('button', { name: 'How thorough: Auto' }).click();
@@ -1402,7 +1412,7 @@ test('Lab Ask: what goes with a question stands above the field, and how thoroug
   await expect(page.getByRole('button', { name: 'Model: earlier options' })).toBeVisible();
   await expect(field).toBeFocused();
   // Choosing at the far end moves nothing but the row.
-  const line = page.locator('.lab-ask-context');
+  const line = page.locator('.ui-ask-context');
   const left = (await line.boundingBox())!.x;
   await page.getByRole('radiogroup', { name: 'Model' }).getByText('Stand-in E').click();
   await expect(field).toBeFocused();
@@ -1487,31 +1497,6 @@ async function openPoint(page: Page, wait = 'At once') {
   await select(page, 'Wait', wait);
 }
 
-test('Lab Comments: a thread drawn as a chat opens in place, takes a reply and resolves; the cards stay', async ({
-  page,
-}) => {
-  await page.goto('/lab.html?view=comments');
-  const thread = page.getByRole('listitem', { name: 'Thread by Jordan Lee' }).first();
-  const head = thread.getByRole('button', { name: /Can we publish/ });
-  await expect(thread).toContainText('1 reply · Yes, once the scale is named.');
-  await head.click();
-  await expect(head).toHaveAttribute('aria-expanded', 'true');
-  await expect(thread).toContainText('Jordan Lee · 08:50');
-  // Nothing to send, no button.
-  await expect(thread.getByRole('button', { name: 'Send' })).toBeHidden();
-  await thread.getByRole('textbox', { name: 'Reply to Jordan Lee' }).fill('The one on the wall.');
-  await thread.getByRole('button', { name: 'Send' }).click();
-  await expect(thread).toContainText('The one on the wall.');
-  await thread.getByRole('button', { name: 'Resolve thread' }).click();
-  await expect(thread).toHaveAttribute('data-resolved', 'true');
-  await expect(head).toHaveAttribute('aria-expanded', 'false');
-  // The same threads in today's drawing.
-  await page.getByRole('button', { name: /Drawn/ }).click();
-  await page.getByRole('option', { name: 'Cards (today)' }).click();
-  await expect(page.locator('.lab-flow')).toHaveCount(0);
-  await expect(page.locator('.ui-bubble').first()).toBeVisible();
-});
-
 test('Lab Point: while Option is held a press marks a thing and a press beside the things a place; letting go gives the field', async ({
   page,
 }) => {
@@ -1523,7 +1508,7 @@ test('Lab Point: while Option is held a press marks a thing and a press beside t
   await page.mouse.click(below.x - 16, below.y + below.height + 4);
   await expect(said(page)).toContainText('Marked: 1 Paragraph 2, 2 after Paragraph 4.');
   await page.keyboard.up('Alt');
-  const field = page.locator('.lab-ask-input');
+  const field = page.locator('.ui-ask-input');
   await expect(field).toBeFocused();
   await expect(field).toHaveAttribute('aria-label', 'Tell Assistant');
   await expectAccessible(page);
@@ -1575,7 +1560,7 @@ test('Lab Point: a drag marks what it covers; another key or leaving the window 
   await page.evaluate(() => window.dispatchEvent(new Event('blur')));
   await expect(page.locator('.lab-point-catch')).toHaveCount(0);
   await page.keyboard.up('Alt');
-  await expect(page.locator('.lab-ask-input')).not.toBeFocused();
+  await expect(page.locator('.ui-ask-input')).not.toBeFocused();
 });
 
 test('Lab Point: a sentence about a mark comes back as a proposal on the thing, kept in the Peek or by its grip, or dropped', async ({
@@ -1625,7 +1610,7 @@ test('Lab Point: a sentence about a mark comes back as a proposal on the thing, 
 
 test('Lab Point: the contours of neighbouring proposals never touch', async ({ page }) => {
   await openPoint(page);
-  const field = page.locator('.lab-ask-input');
+  const field = page.locator('.ui-ask-input');
   await field.click();
   await field.fill('shorten all');
   await page.keyboard.press('Enter');
@@ -1643,7 +1628,7 @@ test('Lab Point: a run goes thing by thing; the thing in work is taken back, a s
   page,
 }) => {
   await openPoint(page, '20 seconds');
-  const field = page.locator('.lab-ask-input');
+  const field = page.locator('.ui-ask-input');
   await field.click();
   await field.fill('shorten all');
   await page.keyboard.press('Enter');
@@ -1680,7 +1665,7 @@ test('Lab Point: the cell latches the mode, the bar marks a thing by name, and E
   await expect(page.locator('.lab-point-catch')).toHaveCount(1);
   await pressOn(page, meant(page, 'p2'));
   await expect(said(page)).toContainText('Marked: 1 Paragraph 2.');
-  const field = page.locator('.lab-ask-input');
+  const field = page.locator('.ui-ask-input');
   await field.fill('@paragraph 4');
   await expect(page.getByRole('option', { name: /Paragraph 4/ })).toHaveAttribute(
     'aria-selected',
@@ -1825,6 +1810,6 @@ test.describe('Lab Point on touch', () => {
     await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [tap] });
     await expect(said(page)).toContainText('Marked: 1 Paragraph 4.');
     await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [hold] });
-    await expect(page.locator('.lab-ask-input')).toBeFocused();
+    await expect(page.locator('.ui-ask-input')).toBeFocused();
   });
 });

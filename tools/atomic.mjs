@@ -106,7 +106,7 @@ const PAGES = [
   {
     name: 'Lab: Ask',
     place: '`lab.html?view=ask`',
-    files: ['gallery/src/lab-ask.tsx', 'gallery/src/lab-ask-bar.tsx', 'gallery/src/lab-shell.tsx'],
+    files: ['gallery/src/lab-ask.tsx', 'gallery/src/lab-shell.tsx'],
   },
   {
     name: 'Lab: Point',
@@ -114,7 +114,6 @@ const PAGES = [
     files: [
       'gallery/src/lab-point.tsx',
       'gallery/src/lab-point-layer.tsx',
-      'gallery/src/lab-ask-bar.tsx',
       'gallery/src/lab-shell.tsx',
     ],
   },

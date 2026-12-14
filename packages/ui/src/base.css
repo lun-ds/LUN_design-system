@@ -10,6 +10,7 @@
 @import './widget-data.css';
 @import './parts.css';
 @import './review.css';
+@import './ask.css';
 
 @font-face {
   font-family: 'DINish';

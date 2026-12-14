@@ -1,5 +1,6 @@
 import { useEffect, useState, type CSSProperties, type ReactNode, type Ref } from 'react';
-import { Button, IconButton } from './Button';
+import { IconButton } from './Button';
+import { Exchange, Gist, Marker, Turn, TurnHead, TurnNote } from './Conversation';
 import { Menu, MenuItem, MenuTrigger, Popover } from './overlays';
 import { RadioGroup } from './RadioGroup';
 import { Select } from './Select';
@@ -127,10 +128,12 @@ export function CommentComposer({
 }
 
 /**
- * One comment and its replies (LUN-12.48): a card with a tail to the side it stands on (everyone else's on the left in the page colour,
- * yours on the right in the selected grey). Pressing it unfolds it in place: inverted while open (LUN-12.12), its replies joined by the
- * still line of a flow (LUN-11.64), a field to answer, and the actions beyond replying. The check at its corner resolves it: flat on the
- * block surface, one line. The host owns the thread and which one is open; `onOpen` and `onClose` ask for it.
+ * One comment and its replies (LUN-12.48, decision AK6): a thread drawn as a conversation is (`Conversation`): who wrote stands at the
+ * left as a marker, yours inverted and everyone else's on the selected surface; the comment leads and the replies follow, joined by
+ * the still line of a flow (LUN-11.64). No bubble, no tail, no side. Folded it takes two lines, the comment and its last reply; a
+ * resolved one is one quiet row with a check in the marker's place. Pressing it unfolds it in place, a field to answer under it and the
+ * actions beyond replying (the menu and the check at the comment's line). The host owns the thread and which one is open; `onOpen`
+ * and `onClose` ask for it.
  */
 export function CommentThread({
   thread,
@@ -147,7 +150,7 @@ export function CommentThread({
   labels,
 }: {
   thread: ReviewThread;
-  /** The person signed in: their comments stand on the right and are called "You". */
+  /** The person signed in: their comments are called "You". */
   me: string;
   /** The words for an author. */
   name: (author: string) => string;
@@ -172,7 +175,6 @@ export function CommentThread({
     cancelMove: string;
     resolve: string;
     reopen: string;
-    replies: string;
     count: (replies: number) => string;
     /** The reply field's name: who is answered (`mine` for the person's own comment). */
     reply: (author: string, mine: boolean) => string;
@@ -187,14 +189,16 @@ export function CommentThread({
       setText('');
     }
   }, [open]);
-  const side = (who: string) => (who === me ? 'mine' : 'theirs');
-  const head = (entry: ReviewMessage, end?: ReactNode) => (
-    <span className="ui-bubble-head">
-      <strong>{entry.author === me ? labels.you : name(entry.author)}</strong>
-      {entry.at && <small>{entry.at}</small>}
-      {end}
-    </span>
-  );
+  const who = (author: string) => (author === me ? labels.you : name(author));
+  const initials = (author: string) =>
+    name(author)
+      .split(/\s+/)
+      .map((part) => part[0])
+      .join('')
+      .slice(0, 2);
+  const messages = open ? [thread, ...thread.replies] : [thread];
+  const last = thread.replies.at(-1);
+  const rest = thread.resolved && !open;
   const send = () => {
     const value = text.trim();
     if (!value) return;
@@ -206,100 +210,119 @@ export function CommentThread({
       role="listitem"
       className="ui-thread"
       data-thread={thread.id}
-      data-side={side(thread.author)}
       data-open={open || undefined}
+      data-replies={thread.replies.length || undefined}
       data-resolved={thread.resolved || undefined}
       aria-label={labels.thread(name(thread.author))}
       onKeyDown={(event) => {
         if (event.key === 'Escape' && open) onClose();
       }}
     >
-      <div className="ui-bubble" data-side={side(thread.author)}>
-        {head(
-          thread,
-          <>
-            {/* What a comment allows beyond replying shows once it is open. */}
-            {open && (onDelete || onMove) && (
-              <MenuTrigger>
-                <IconButton icon="dots" label={labels.actions} variant="text" />
-                <Popover placement="bottom end">
-                  <Menu
-                    aria-label={labels.actions}
-                    onAction={(key) => (key === 'delete' ? onDelete?.() : setMoving(true))}
-                  >
-                    {onMove && <MenuItem id="move">{labels.move}</MenuItem>}
-                    {onDelete && <MenuItem id="delete">{labels.delete}</MenuItem>}
-                  </Menu>
-                </Popover>
-              </MenuTrigger>
+      <Exchange folded={!open}>
+        {messages.map((message, index) => (
+          <Turn
+            key={message.id}
+            marker={
+              rest ? (
+                <Marker sign={{ icon: 'circle-check' }} />
+              ) : (
+                <Marker
+                  sign={{ initials: initials(message.author) }}
+                  tone={message.author === me ? 'current' : 'quiet'}
+                />
+              )
+            }
+            line={index < messages.length - 1 ? 'filled' : undefined}
+          >
+            <TurnHead
+              speaker={who(message.author)}
+              // Open, the first time goes under the words, which need the width.
+              time={open && index === 0 ? undefined : message.at}
+              plain={index > 0 || rest}
+              onPress={index === 0 ? (open ? onClose : onOpen) : undefined}
+              expanded={open}
+              chevron={false}
+              actions={
+                index === 0 && !rest ? (
+                  <>
+                    {/* What a comment allows beyond replying shows once it is open. */}
+                    {open && (onDelete || onMove) && (
+                      <MenuTrigger>
+                        <IconButton icon="dots" label={labels.actions} variant="text" />
+                        <Popover placement="bottom end">
+                          <Menu
+                            aria-label={labels.actions}
+                            onAction={(key) => (key === 'delete' ? onDelete?.() : setMoving(true))}
+                          >
+                            {onMove && <MenuItem id="move">{labels.move}</MenuItem>}
+                            {onDelete && <MenuItem id="delete">{labels.delete}</MenuItem>}
+                          </Menu>
+                        </Popover>
+                      </MenuTrigger>
+                    )}
+                    <IconButton
+                      icon={thread.resolved ? 'circle-check' : 'check'}
+                      label={thread.resolved ? labels.reopen : labels.resolve}
+                      variant="text"
+                      aria-pressed={thread.resolved}
+                      onPress={onResolve}
+                    />
+                  </>
+                ) : undefined
+              }
+            >
+              {message.text}
+            </TurnHead>
+            {/* Others are named, as in a chat. */}
+            {open && (index === 0 || message.author !== me) && (
+              <TurnNote>
+                {[message.author !== me && name(message.author), index === 0 && message.at]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </TurnNote>
             )}
-            <IconButton
-              icon={thread.resolved ? 'circle-check' : 'check'}
-              label={thread.resolved ? labels.reopen : labels.resolve}
-              variant="text"
-              aria-pressed={thread.resolved}
-              onPress={onResolve}
-            />
-          </>,
-        )}
-        <Button
-          variant="text"
-          className="ui-bubble-text"
-          aria-expanded={open}
-          onPress={() => (open ? onClose() : onOpen())}
-        >
-          {thread.text}
-        </Button>
-        {!open && thread.replies.length > 0 && (
-          <small className="ui-bubble-count">{labels.count(thread.replies.length)}</small>
-        )}
-      </div>
-      <div className="ui-fold" data-open={open || undefined}>
-        <div className="ui-thread-more" inert={!open}>
-          {open && moving && onMove && (
-            <div className="ui-composer">
-              <Select
-                label={labels.moveTo}
-                placeholder={labels.moveTo}
-                value=""
-                choices={moveTargets.filter(({ id }) => id !== thread.target)}
-                onChange={(id) => {
-                  setMoving(false);
-                  onMove(id);
-                }}
+            {!open && index === 0 && !thread.resolved && last && (
+              <Gist onPress={onOpen}>
+                {labels.count(thread.replies.length)} · {last.text}
+              </Gist>
+            )}
+          </Turn>
+        ))}
+        {open && (moving || (!thread.resolved && onReply)) && (
+          <div className="ui-convo-reply">
+            {moving && onMove && (
+              <div className="ui-composer">
+                <Select
+                  label={labels.moveTo}
+                  placeholder={labels.moveTo}
+                  value=""
+                  choices={moveTargets.filter(({ id }) => id !== thread.target)}
+                  onChange={(id) => {
+                    setMoving(false);
+                    onMove(id);
+                  }}
+                />
+                <IconButton
+                  icon="x"
+                  label={labels.cancelMove}
+                  variant="text"
+                  onPress={() => setMoving(false)}
+                />
+              </div>
+            )}
+            {!thread.resolved && onReply && (
+              <CommentComposer
+                label={labels.reply(name(thread.author), thread.author === me)}
+                value={text}
+                onChange={setText}
+                onSend={send}
+                onCancel={onClose}
+                sendLabel={labels.send}
               />
-              <IconButton
-                icon="x"
-                label={labels.cancelMove}
-                variant="text"
-                onPress={() => setMoving(false)}
-              />
-            </div>
-          )}
-          {thread.replies.length > 0 && (
-            <ol className="ui-thread-replies" aria-label={labels.replies}>
-              {thread.replies.map((entry) => (
-                <li key={entry.id} data-side={side(entry.author)}>
-                  <div className="ui-bubble" data-side={side(entry.author)}>
-                    {head(entry)}
-                    <p>{entry.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          )}
-          {open && !thread.resolved && onReply && (
-            <CommentComposer
-              label={labels.reply(name(thread.author), thread.author === me)}
-              value={text}
-              onChange={setText}
-              onSend={send}
-              onCancel={onClose}
-              sendLabel={labels.send}
-            />
-          )}
-        </div>
-      </div>
+            )}
+          </div>
+        )}
+      </Exchange>
     </article>
   );
 }

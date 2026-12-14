@@ -112,6 +112,21 @@ export const LEVELS: Record<Level, Record<string, Entry>> = {
       theme: 'Parts of a Workspace',
       purpose: 'The picture and one transport line of a video.',
     },
+    Conversation: {
+      theme: 'Conversation',
+      purpose:
+        'A chat or a comment thread as a flow: marker, line, what was said; earlier steps folded. Alpha.',
+    },
+    ChatTabs: {
+      theme: 'Conversation',
+      purpose:
+        'The open chats as folder tabs on the Anchor card, with arrows, plus and a handle for the height. Alpha.',
+    },
+    AskContext: {
+      theme: 'Conversation',
+      purpose:
+        'The line above the field: what goes with a question, and the choices of how it is answered. Alpha.',
+    },
     PersonRow: {
       theme: 'Lists',
       purpose: 'A person in a list: initials or picture, name and role, one pressable row.',
@@ -170,6 +185,11 @@ export const LEVELS: Record<Level, Record<string, Entry>> = {
     JobQueue: {
       theme: 'Workspaces',
       purpose: 'The queue of background jobs: a row each, the progress line along its edge.',
+    },
+    AskBar: {
+      theme: 'Workspaces',
+      purpose:
+        'The Anchor that also asks an assistant or a person: cell, field, rows and the card that unfolds. Alpha.',
     },
     Review: {
       theme: 'Workspaces',

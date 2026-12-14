@@ -8,16 +8,20 @@ Every component the repository holds and what the gate proves about it.
 - **beta**: in `@lun-ds/ui`, but one of those checks fails, is known to fail (axe, listed in `gallery/test-support/known.ts`) or has not run.
 - **alpha**: in `@lun-ds/web`: written on the markup contract and parity-checked, not yet released as beta. Also a part of `@lun-ds/ui` that carries the `@alpha` tag: built in the Lab for a product to try, checked by the gate in full, and kept alpha until the owner lifts the tag.
 
-## @lun-ds/ui controls (47 modules)
+## @lun-ds/ui controls (51 modules)
 
 | Module | Exports | Status | axe | screenshot | keyboard |
 |---|---|---|---|---|---|
 | ActionList | `ActionList` | stable | pass | pass | pass |
 | Alert | `Alert` | stable | pass | pass | pass |
+| AskBar | `parse`, `AskBar` | alpha | not run | not run | not run |
+| AskContext | `AskContext` | alpha | not run | not run | not run |
 | Button | `Button`, `IconButton` | stable | pass | pass | pass |
 | CategoryDot | `CategoryDot` | stable | pass | pass | pass |
+| ChatTabs | `ChatTabs` | alpha | not run | not run | not run |
 | Checkbox | `Checkbox` | stable | pass | pass | pass |
 | ColorField | `ColorField` | alpha | pass | pass | pass |
+| Conversation | `Marker`, `Turn`, `TurnNote`, `TurnHead`, `Gist`, `Exchange`, `Made`, `Conversation` | alpha | not run | not run | not run |
 | DataTable | `DataTable` | stable | pass | pass | pass |
 | EmptyState | `EmptyState` | stable | pass | pass | pass |
 | feedback | `SectionHeading` | stable | pass | pass | pass |

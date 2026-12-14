@@ -639,3 +639,16 @@ Owner, 2026-12-12: MAIND asked eleven questions (brief `maind-lun-requests`, MRG
 | MD8 | A frame's state | A frame names its state in words after its name (`status`); the area an agent may act in is such a frame. What the sandbox enforces is the product's, and the frame shows only what is true (LUN-2.6). LUN-11.74. **2026-12-12** |
 | MD9 | Tracks of a state and of a value | The Timeline has two more kinds: a state (stretches that are on, one clip each, no colour of its own: the `system` category has the action's hue and would break LUN-4.2) and a value (one curve of points, category `workshop`). A story with branches and a bank of pattern steps are not tracks: a branch belongs to the graph, a grid of steps to the product. LUN-12.35, LUN-12.36. **2026-12-12** |
 | MD10 | What is not LUN's | Owner, 2026-12-12, on MAIND's requests: the picture of a Screen and its place under the widgets are the person's work (MD1); a list of media with a small picture is `DataTable` with row images, already open, and an upload is a job of `JobQueue` (LUN-12.47); the editors of stories and pattern steps are MAIND's. **2026-12-12** |
+
+## 45. The Anchor that asks
+
+Owner, 2026-12-14: the Lab's Ask prototype enters `@lun-ds/ui` as alpha parts (MD2), on LUN's own radii and with comments drawn as the chats are. What a product answers, finds or lists is its own: the parts take content and callbacks.
+
+| No. | Topic | Owner decision |
+| --- | --- | --- |
+| AK1 | The Anchor that asks | `AskBar` is the Anchor's card with a cell that says who receives; the cell and the field never move on switching; asking has a growing well, Send only with text, no cross. LUN-12.55. **2026-12-14** |
+| AK2 | Motion and radii | The card grows and goes back as a disclosure (LUN-9.9); its corners are `--radius-surface`, the cell's `--anchor-corner`: there is no radius of 16 in LUN, the proposal's folder radius is 11. LUN-12.56. **2026-12-14** |
+| AK3 | Chats as folder tabs | `ChatTabs`: the strip on `--surface-block`, the chosen tab the card's own ground with `--shadow-card`, an exception to LUN-11.13 (owner's reference, 2026-12-12); closing a tab keeps the chat; the handle is the Splitter. LUN-12.57. **2026-12-14** |
+| AK4 | What goes with a question | `AskContext`: chips and the one icon that opens the choices on `--surface-selected`; the chosen option is raised, not inverted. LUN-12.58. **2026-12-14** |
+| AK5 | A conversation | `Conversation`, `Turn`, `TurnHead`, `Made`: a flow with markers and the filling line, no bubbles; earlier exchanges folded. LUN-12.59. **2026-12-14** |
+| AK6 | Comments as a conversation | `CommentThread` is drawn as AK5: marker, flow line, folded to two lines, resolved as one quiet row. **Breaking:** the tail, the sides and the bubble are gone, and `labels.replies` is gone. LUN-12.49. **2026-12-14** |

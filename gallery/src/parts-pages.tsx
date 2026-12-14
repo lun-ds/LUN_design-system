@@ -205,7 +205,6 @@ const THREAD_WORDS = {
   cancelMove: 'Cancel move',
   resolve: 'Resolve thread',
   reopen: 'Reopen thread',
-  replies: 'Replies',
   count: (n: number) => `${n} ${n === 1 ? 'reply' : 'replies'}`,
   reply: (author: string, mine: boolean) => `Reply to ${mine ? 'your comment' : author}`,
   send: 'Send',

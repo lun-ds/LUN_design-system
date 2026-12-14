@@ -1,0 +1,760 @@
+/* The Anchor that asks, its chats and its tray (decision AK1 to AK5). Alpha. */
+/* The well grows by lines with what is written, up to six (LUN-11.82), upwards: the cell stays at the last line.
+   shortcut: `field-sizing` is not in Firefox, where the field keeps one line and scrolls; measure in script if this leaves the Lab. */
+.ui-ask-bar .ui-command-search {
+  position: relative;
+  height: auto;
+  min-height: var(--control-height);
+}
+.ui-ask-input {
+  field-sizing: content;
+  height: auto;
+  max-height: calc(var(--control-line-height) * 6 + var(--control-pad) * 2);
+  padding-block: var(--control-pad);
+  overflow: auto;
+  resize: none;
+  scrollbar-width: none;
+}
+.ui-ask-cell {
+  align-self: flex-end;
+  font-size: var(--text-label-size);
+  font-weight: var(--weight-strong);
+}
+/* The cell as a button keeps the cell's box and inverts with it. */
+.ui-button.ui-ask-cell {
+  min-height: 0;
+  padding: 0;
+}
+.shell-anchor-frame[data-open] .ui-button.ui-ask-cell {
+  background: var(--control-on);
+  color: var(--control-on-ink);
+}
+/* At rest the bar is one line, however long what was left unsent. */
+.ui-ask-bar:not([data-open]) .ui-ask-input {
+  field-sizing: fixed;
+  height: var(--control-height);
+  overflow: hidden;
+  white-space: nowrap;
+}
+/* Send ends the well in the card's corner and takes back the field's inset. */
+.ui-button.ui-ask-send {
+  align-self: flex-end;
+  margin-inline-end: calc(var(--control-inset) * -1);
+  border-radius: var(--anchor-corner);
+}
+/* The line directly above the field: what goes with the question, and how thoroughly it is answered. One line, whatever its
+   number, so that the card keeps its height. */
+.ui-ask-context {
+  display: flex;
+  align-items: center;
+  gap: var(--control-gap);
+  height: var(--control-height);
+  cursor: auto;
+}
+.ui-ask-refs {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: var(--space-1);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ui-ask-ref {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: calc(var(--control-height) - var(--space-1) * 2);
+  padding-inline-start: calc(var(--space-1) * 2);
+  border-radius: var(--radius-inner);
+  background: var(--surface-selected);
+  font-size: var(--text-label-size);
+  white-space: nowrap;
+}
+.ui-ask-ref .ui-icon {
+  width: var(--space-4);
+  height: var(--space-4);
+}
+.ui-ask-ref button {
+  display: grid;
+  place-items: center;
+  width: calc(var(--control-height) - var(--space-1) * 2);
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.ui-ask-ref button[data-focus-visible] {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: calc(var(--focus-width) * -1);
+}
+/* How thoroughly: a part of the card, not a window over it, on a ground of its own so that it stands apart from the
+   conversation. It takes its room from the conversation, so the card keeps its height. */
+.ui-ask-bar {
+  --how-height: var(--control-height);
+}
+/* LUN-9.9: the card grows and goes back in `--dur-reveal`; what it holds resolves by opacity, starting `--dur-state` after
+   the card, and leaves first. No slide (LUN-9.4). */
+/* While the card's height moves, the field stays at its foot and nothing is squeezed. */
+.ui-ask-bar.shell-anchor-frame {
+  justify-content: flex-end;
+}
+.ui-ask-bar > * {
+  flex-shrink: 0;
+}
+.ui-ask-bar .ui-command-results-inner {
+  opacity: 0;
+  transition: opacity var(--dur-state) var(--ease-std);
+}
+.ui-ask-bar .ui-command-results[data-listed] .ui-command-results-inner {
+  opacity: 1;
+  transition: opacity var(--dur-reveal) var(--ease-std) var(--dur-state);
+}
+/* What goes with the question and the choice of model share one place: one leaves, then the other resolves. */
+.ui-ask-swap {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.ui-ask-swap > * {
+  grid-area: 1 / 1;
+  display: flex;
+  min-width: 0;
+}
+.ui-ask-swap > *,
+.ui-ask-how > * {
+  opacity: 1;
+  transition:
+    opacity var(--dur-reveal) var(--ease-std) var(--dur-state),
+    visibility 0s;
+}
+.ui-ask-swap > [inert],
+.ui-ask-how[inert] > * {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-state) var(--ease-std),
+    visibility 0s var(--dur-state);
+}
+.ui-ask-tune {
+  border-radius: var(--anchor-corner);
+  cursor: auto;
+  transition: background-color var(--dur-reveal) var(--ease-std);
+}
+.ui-ask-bar[data-open]:has(.ui-ask-chats) .ui-ask-tune {
+  margin-inline: var(--control-between);
+}
+.ui-ask-tune[data-open] {
+  background: var(--surface-selected);
+}
+.ui-ask-how {
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition:
+    height var(--dur-reveal) var(--ease-std),
+    visibility var(--dur-reveal);
+}
+.ui-ask-tune[data-open] .ui-ask-how {
+  height: var(--how-height);
+  visibility: visible;
+}
+.ui-ask-strip {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--control-between);
+  padding-inline-start: var(--control-between);
+  font-size: var(--text-label-size);
+}
+.ui-ask-strip > span {
+  flex: none;
+  width: var(--space-7);
+}
+.ui-ask-strip-run {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.ui-ask-strip-row {
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* As the tabs run out: soft where more lies, and gone under the arrow. */
+  mask-image: linear-gradient(
+    to right,
+    transparent var(--gone-left, 0%),
+    black var(--fade-left, 0%),
+    black calc(100% - var(--fade-right, 0%)),
+    transparent calc(100% - var(--gone-right, 0%))
+  );
+}
+.ui-ask-strip-run[data-more-left] .ui-ask-strip-row {
+  --gone-left: calc(var(--control-height) - var(--space-1) * 2);
+  --fade-left: calc(var(--control-height) + var(--space-4));
+}
+.ui-ask-strip-run[data-more-right] .ui-ask-strip-row {
+  --gone-right: calc(var(--control-height) - var(--space-1) * 2);
+  --fade-right: calc(var(--control-height) + var(--space-4));
+}
+/* The row takes its whole width and scrolls; the package's control would squeeze it. */
+.ui-ask-strip .ui-segmented,
+.ui-ask-strip .ui-segments {
+  width: max-content;
+  max-width: none;
+}
+/* As high as the chips they replace, so that the ground shows around the chosen one. */
+.ui-ask-strip .ui-segment,
+.ui-ask-strip-run > .ui-icon-button {
+  height: calc(var(--control-height) - var(--space-1) * 2);
+  min-height: 0;
+  padding-block: 0;
+}
+.ui-ask-strip .ui-segmented {
+  padding-block: var(--space-1);
+}
+.ui-ask-strip-run > .ui-icon-button {
+  position: absolute;
+  top: var(--space-1);
+}
+.ui-ask-strip-run > .ui-ask-earlier {
+  left: 0;
+}
+.ui-ask-strip-run > .ui-ask-later {
+  right: 0;
+}
+/* The chosen one as the chosen tab: raised on the ground, not inverted as the package's segments are. Forced colours keep
+   the package's own mark. */
+@media (forced-colors: none) {
+  .ui-ask-strip .ui-segment[data-selected] {
+    background: var(--surface-raised);
+    color: inherit;
+  }
+  .ui-ask-strip .ui-segment[data-selected] .ui-icon {
+    color: inherit;
+  }
+  .ui-ask-strip .ui-segment[data-hovered]:not([data-selected]),
+  .ui-ask-strip .ui-segment[data-pressed]:not([data-selected]) {
+    background: var(--surface-block);
+    box-shadow: none;
+  }
+}
+/* An answer on its way: the working line in the lane at the foot of the well (LUN-17.28), as a field's. */
+.ui-ask-bar[data-working] .ui-command-search::before,
+.ui-ask-bar[data-working] .ui-command-search::after {
+  content: '';
+  position: absolute;
+  bottom: var(--line-air);
+  left: var(--space-1);
+  height: var(--progress-height);
+  background: currentColor;
+  pointer-events: none;
+}
+.ui-ask-bar[data-working] .ui-command-search::before {
+  right: var(--space-1);
+  opacity: 0.25;
+}
+.ui-ask-bar[data-working] .ui-command-search::after {
+  width: calc((100% - var(--space-1) * 2) * 0.4);
+  animation: ui-pending calc(var(--dur-panel) * 4) var(--ease-std) infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-ask-bar[data-working] .ui-command-search::after {
+    animation: none;
+  }
+}
+/* A row: its sign under the cell, its text on the edge of the text typed, and where it belongs said once at its end. */
+/* A result in one line: its sign under the cell, the name, what is in it, and at the end where or when. */
+.ui-ask-row {
+  position: relative;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--control-gap);
+  white-space: nowrap;
+}
+/* Ten rows before the list scrolls: the groups stand apart, and the last row, the question to the assistant, stays in view. */
+.ui-ask-bar .ui-command-list {
+  max-height: calc(var(--control-height) * 10);
+}
+.ui-ask-bar .ui-command-list > [role='group'] + [role='group'] {
+  margin-top: var(--control-between);
+}
+/* The marker is the chat's and the Stepper's. The one that Enter takes is inverted. */
+.ui-ask-sign {
+  position: absolute;
+  top: calc((var(--control-height) - var(--control-line-height)) / 2 - var(--space-1));
+  left: calc((var(--control-height) - var(--control-line-height)) / 2 - var(--space-1));
+  width: calc(var(--control-line-height) + var(--space-1) * 2);
+  height: calc(var(--control-line-height) + var(--space-1) * 2);
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-inner);
+  font-size: var(--text-label-size);
+  font-weight: var(--weight-strong);
+}
+.ui-ask-sign[data-initials] {
+  background: var(--surface-selected);
+}
+.ui-ask-row[aria-selected='true'] .ui-ask-sign {
+  background: var(--control-on);
+  color: var(--control-on-ink);
+}
+.ui-ask-row[aria-selected='true'] .ui-ask-sign .ui-icon {
+  color: var(--control-on-ink);
+}
+.ui-ask-name,
+.ui-ask-detail {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* A name orders where something follows it; a command or a person alone is what acts (LUN-3.12). */
+.ui-ask-name {
+  flex: 0 1 auto;
+  font-weight: var(--weight-medium);
+}
+.ui-ask-name:has(~ .ui-ask-detail) {
+  font-weight: var(--weight-strong);
+}
+.ui-ask-detail {
+  flex: 1 1 0;
+}
+.ui-ask-detail mark {
+  background: none;
+  color: inherit;
+  font-weight: var(--weight-strong);
+}
+.ui-ask-aside {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--control-gap);
+  margin-inline-start: auto;
+  font-size: var(--text-label-size);
+  line-height: var(--label-line);
+}
+/* A footnote: grey type is for these only. */
+.ui-ask-aside[data-note] {
+  color: var(--text-secondary);
+}
+/* The chats as folder tabs, after the owner's reference (2026-12-12): a grey strip to the card's edges, the chosen tab a tongue of
+   the card's ground that runs out into its conversation. A proposal against the package's Tabs and
+   LUN-11.13 (inverted, no ground). */
+.ui-ask-bar[data-open]:has(.ui-ask-chats) {
+  --folder: var(--radius-surface);
+  --anchor-corner: var(--radius-inner);
+  padding: 0;
+  border-radius: var(--folder);
+}
+.ui-ask-bar[data-open]:has(.ui-ask-chats) .ui-command-search {
+  width: auto;
+  /* The field stands where the Anchor has it at rest and while searching, so that nothing moves on switching. */
+  margin: var(--control-gap) var(--control-between) var(--control-between);
+}
+.ui-ask-chats {
+  --tab-height: calc(var(--control-height) + calc(var(--space-1) * 2));
+  /* The air above the tabs: the shadow has room, and the handle does not lie on the whole tab. */
+  --tab-air: var(--control-inset);
+  --strip: var(--surface-block);
+  position: relative;
+  min-width: 0;
+  cursor: auto;
+}
+.ui-ask-chats::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--tab-height) + var(--tab-air));
+  background: var(--strip);
+}
+/* The handle lies in the card's top edge: the package's Splitter, its line clear of the round corners. */
+.ui-ask-chats > .ui-splitter {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: var(--grip-size);
+  align-items: flex-start;
+}
+.ui-ask-chats > .ui-splitter::after {
+  width: calc(100% - var(--folder) * 2);
+}
+.ui-ask-chats > .ui-splitter:focus-visible {
+  outline-offset: calc(var(--focus-width) * -1);
+}
+.ui-ask-chats .ui-tabs-row {
+  position: relative;
+  box-sizing: border-box;
+  /* The plus keeps its room; the arrow to the right takes its own only while it stands. */
+  max-width: calc(100% - var(--control-height) - var(--space-1));
+  margin: 0;
+  padding: var(--tab-air) var(--folder) 0 0;
+  scroll-padding-inline: calc(var(--control-height) * 2) var(--space-7);
+  scrollbar-width: none;
+  /* Where more tabs lie, the row runs out softly; under the left arrow it is gone. Nothing fades where nothing follows. */
+  mask-image: linear-gradient(
+    to right,
+    transparent var(--gone, 0%),
+    black var(--fade-left, 0%),
+    black calc(100% - var(--fade-right, 0%)),
+    transparent
+  );
+}
+.ui-ask-chats[data-more-left] .ui-tabs-row {
+  --gone: calc(var(--control-height) - var(--space-1) * 2);
+  --fade-left: calc(var(--control-height) * 2);
+}
+.ui-ask-chats[data-more-right] .ui-tabs-row {
+  --fade-right: var(--space-7);
+}
+.ui-ask-chats[data-more-right] .ui-tabs-row {
+  max-width: calc(100% - var(--control-height) * 2 - var(--space-1));
+}
+.ui-ask-chats .ui-tabs {
+  gap: 0;
+}
+.ui-ask-chats .ui-tab {
+  position: relative;
+  justify-content: center;
+  min-height: var(--tab-height);
+  padding-inline: var(--space-4) var(--control-pad);
+  border-radius: var(--folder) var(--folder) 0 0;
+  font-weight: var(--weight-medium);
+}
+.ui-ask-chats .ui-tab-name {
+  max-width: calc(var(--control-height) * 4);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Under the pointer the other tabs show a surface that stands clear of the chosen tab's run-out into the card. */
+.ui-ask-chats .ui-tab:not([data-selected]) {
+  isolation: isolate;
+}
+.ui-ask-chats .ui-tab[data-hovered]:not([data-selected]),
+.ui-ask-chats .ui-tab[data-pressed]:not([data-selected]) {
+  background: none;
+  box-shadow: none;
+}
+.ui-ask-chats .ui-tab:is([data-hovered], [data-pressed]):not([data-selected])::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: var(--control-gap) var(--space-1);
+  border-radius: var(--radius-surface);
+  background: var(--surface-selected);
+}
+.ui-ask-chats .ui-tab[data-selected] {
+  box-shadow: var(--shadow-card);
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  font-weight: var(--weight-strong);
+}
+/* A small cross in the text colour: the package draws it for an inverted tab. */
+.ui-ask-chats .ui-tab[data-selected] .ui-tab-close .ui-icon {
+  width: var(--space-4);
+  height: var(--space-4);
+  color: var(--text-primary);
+}
+.ui-ask-chats .ui-tab:not([data-selected]) .ui-tab-close {
+  opacity: 0;
+  pointer-events: none;
+}
+/* An empty new chat that is the only tab cannot be closed. */
+.ui-ask-chats .ui-tab[data-tab='new']:only-child .ui-tab-close {
+  display: none;
+}
+/* The run-out of the chosen tab into the card, on both sides. */
+.ui-ask-chats .ui-tab[data-selected]::before,
+.ui-ask-chats .ui-tab[data-selected]::after,
+.ui-ask-chats .ui-tab-panel::before,
+.ui-ask-chats .ui-tab-panel::after {
+  content: '';
+  position: absolute;
+  width: var(--folder);
+  height: var(--folder);
+  pointer-events: none;
+}
+.ui-ask-chats .ui-tab[data-selected]::before {
+  right: 100%;
+  bottom: 0;
+  background: radial-gradient(circle at 0 0, transparent var(--folder), var(--surface-raised) 0);
+}
+.ui-ask-chats .ui-tab[data-selected]::after {
+  left: 100%;
+  bottom: 0;
+  background: radial-gradient(circle at 100% 0, transparent var(--folder), var(--surface-raised) 0);
+}
+/* The conversation's own top corners are round, with the strip behind them; under a first tab that is chosen there is none. */
+.ui-ask-chats .ui-tab-panel {
+  position: relative;
+  /* One height for every chat, also a new one, so that the tabs stay where they are; the handle changes it. */
+  height: var(--chat-height);
+  max-height: calc(100vh - var(--space-7) * 6);
+  transition: height var(--dur-reveal) var(--ease-std);
+}
+.ui-ask-bar:has(.ui-ask-tune[data-open]) .ui-ask-chats .ui-tab-panel {
+  height: calc(min(var(--chat-height), 100vh - var(--space-7) * 6) - var(--how-height));
+}
+/* The handle is followed at once. */
+.ui-ask-chats:has([data-dragging]) .ui-tab-panel {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-ask-tune,
+  .ui-ask-how,
+  .ui-ask-how > *,
+  .ui-ask-swap > *,
+  .ui-ask-bar .ui-command-results-inner,
+  .ui-ask-chats .ui-tab-panel {
+    transition: none !important;
+  }
+}
+.ui-ask-chats .ui-tab-panel::before {
+  top: 0;
+  left: 0;
+  background: radial-gradient(circle at 100% 100%, transparent var(--folder), var(--strip) 0);
+}
+.ui-ask-chats .ui-tab-panel::after {
+  top: 0;
+  right: 0;
+  background: radial-gradient(circle at 0 100%, transparent var(--folder), var(--strip) 0);
+}
+.ui-ask-chats:has(.ui-tab:first-child[data-selected]) .ui-tab-panel::before {
+  display: none;
+}
+.ui-ask-chats .ui-tab[data-focus-visible] {
+  outline-offset: calc(var(--focus-width) * -1);
+}
+.ui-ask-chats > .ui-icon-button {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--tab-air) + var(--space-1));
+}
+.ui-ask-chats > .ui-ask-plus {
+  right: var(--space-1);
+}
+.ui-ask-chats > .ui-ask-later {
+  right: calc(var(--control-height) + var(--space-1));
+}
+/* The arrow to earlier chats lies over the row's start, so that no tab moves when it appears. */
+.ui-ask-chats > .ui-ask-earlier {
+  left: 0;
+  z-index: 1;
+}
+.ui-ask-chats[data-plus='hover'] > .ui-ask-plus {
+  opacity: 0;
+}
+.ui-ask-chats[data-plus='hover']:is(:hover, :focus-within) > .ui-ask-plus {
+  opacity: 1;
+}
+.ui-convo-thread {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-4) + var(--control-gap));
+  height: 100%;
+  box-sizing: border-box;
+  padding: var(--space-4);
+  overflow: auto;
+  scrollbar-width: none;
+  font-size: var(--text-app-body-size);
+  line-height: var(--control-line-height);
+  cursor: auto;
+}
+.ui-convo-thread:focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: calc(var(--focus-width) * -1);
+}
+.stage-detail .ui-convo-thread {
+  max-width: var(--text-measure);
+  height: auto;
+  max-height: none;
+}
+.ui-convo-thread p,
+.lab-flow-thread p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+/* A question and its answer, two steps of one flow. Space keeps one apart from the next; no ground, no box (LUN-7.3). */
+.ui-convo-exchange {
+  flex: none;
+  overflow: clip;
+}
+/* A short chat stands at the foot, next to the field. */
+.ui-convo-exchange:first-child {
+  margin-top: auto;
+}
+.ui-convo-turn {
+  display: grid;
+  grid-template-columns: var(--control-height) minmax(0, 1fr);
+  column-gap: var(--control-gap);
+}
+.ui-convo-lane {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding-bottom: var(--space-1);
+}
+/* The line of the flow (LUN-11.64): it fills once, when the answer is there (LUN-9.7). */
+.ui-convo-lane .flow-line {
+  --flow-start: scaleY(0);
+  flex: 1;
+  width: var(--graph-edge-width);
+}
+/* The marker is the Stepper's: a text line with 4 px around it, centred on the first line. */
+.ui-convo-author {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(var(--control-line-height) + var(--space-1) * 2);
+  height: calc(var(--control-line-height) + var(--space-1) * 2);
+  margin-top: calc(var(--space-1) * -1);
+  border-radius: var(--radius-inner);
+  font-size: var(--text-label-size);
+  font-weight: var(--weight-strong);
+}
+.ui-convo-author[data-tone='current'] {
+  background: var(--control-on);
+  color: var(--control-on-ink);
+}
+/* As a Stepper's steps: what is current is inverted, what is past is quiet. */
+.ui-convo-author[data-tone='quiet'],
+[data-folded] .ui-convo-author {
+  background: var(--surface-selected);
+  color: var(--text-primary);
+}
+.ui-convo-body {
+  display: grid;
+  align-content: start;
+  gap: var(--control-gap);
+  min-width: 0;
+}
+.ui-convo-turn:not([data-assistant]):not(:only-child) .ui-convo-body {
+  padding-bottom: var(--space-4);
+}
+/* What was asked leads and names the exchange; what was answered is read (LUN-3.12). */
+.ui-convo-asked {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--control-gap);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+/* The times stand under one another, with or without a chevron. */
+div.ui-convo-asked {
+  box-sizing: border-box;
+  padding-inline-end: calc(var(--control-line-height) + var(--control-gap));
+}
+button.ui-convo-asked {
+  cursor: pointer;
+}
+button.ui-convo-asked[data-hovered] {
+  background: var(--surface-selected);
+}
+.ui-convo-asked .ui-icon {
+  flex: none;
+  width: var(--control-line-height);
+  height: var(--control-line-height);
+}
+.ui-convo-question {
+  flex: 1;
+  min-width: 0;
+  font-weight: var(--weight-strong);
+  overflow-wrap: anywhere;
+}
+/* A footnote: grey type is for these only. */
+.ui-convo-when {
+  flex: none;
+  color: var(--text-secondary);
+  font-size: var(--text-label-size);
+}
+[data-folded] .ui-convo-question,
+.ui-convo-thread .ui-convo-gist,
+.lab-flow-thread .ui-convo-gist {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ui-convo-gist {
+  cursor: pointer;
+}
+/* What was made: a row bare at rest, a surface under the pointer, as a row of the Branch (LUN-11.85). */
+.ui-convo-made {
+  display: flex;
+  align-items: center;
+  gap: var(--control-gap);
+  min-height: var(--control-height);
+  margin-inline: calc(var(--space-1) * -1);
+  padding-inline: var(--space-1);
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+button.ui-convo-made {
+  cursor: pointer;
+}
+button.ui-convo-made[data-hovered] {
+  background: var(--surface-selected);
+}
+.ui-convo-made .ui-icon {
+  flex: none;
+  width: var(--control-line-height);
+  height: var(--control-line-height);
+}
+.ui-convo-made > span:not(.ui-convo-state) {
+  font-weight: var(--weight-strong);
+  white-space: nowrap;
+}
+.ui-convo-state {
+  min-width: 0;
+  font-size: var(--text-label-size);
+}
+.ui-convo-thread .ui-pending {
+  min-height: var(--control-line-height);
+}
+.ui-convo-asked[data-focus-visible],
+.ui-convo-made[data-focus-visible] {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: calc(var(--focus-width) * -1);
+}
+/* A line that carries controls at its end (a comment's menu and check): the words are the button, the controls stand outside it. */
+.ui-convo-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--control-gap);
+}
+.ui-convo-head > .ui-convo-asked {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  /* Hovered, the surface reaches past the words and the words stay on the text edge. */
+  margin-inline: calc(var(--space-1) * -1);
+  padding-inline: var(--space-1);
+}
+.ui-convo-head > div.ui-convo-asked {
+  padding-inline-end: 0;
+}
+/* The controls hang on the first line without making it taller. */
+.ui-convo-head .ui-icon-button,
+.shell-inspector-body .ui-convo-head .ui-icon-button {
+  flex: none;
+  margin-block: calc((var(--control-line-height) - var(--control-height)) / 2);
+  margin-inline: 0;
+}
+/* What follows the lead is read, not named (LUN-3.12). */
+.ui-convo-asked[data-plain] .ui-convo-question {
+  font-weight: var(--weight-regular);
+}

@@ -2,6 +2,11 @@
 
 Every package of LUN (`@lun-ds/*`) has one version. A 0.x version may break on a minor step and keeps no aliases for old names (brief 07). The archives and their SHA-256 are added to a version when it is released.
 
+## 0.12.0 (unreleased)
+
+- **The Anchor that asks (AK1 to AK6, owner 2026-12-14), alpha:** new parts in `@lun-ds/ui`: `AskBar` (the Anchor with a cell that says who receives, rows, a growing well, Send only with text), `ChatTabs` (the chats as folder tabs with arrows, plus and a handle for the height), `AskContext` (what goes with a question, and the choices of how it is answered) and `Conversation`, `Turn`, `TurnHead`, `Marker`, `Exchange`, `Gist`, `TurnNote`, `Made` (a conversation as a flow). On LUN's radii: `--radius-surface` for the card and the tabs, `--anchor-corner` and `--radius-inner` inside. LUN-12.55 to 12.59.
+- **Breaking: `CommentThread` is drawn as a conversation** (LUN-12.49, AK6): the bubble, its tail and the sides are gone; who wrote is a marker at the left, replies are joined by a flow line, a folded thread takes two lines, a resolved one is one quiet row, the send button is there only with text, and a part's divider has no line. `labels.replies` is gone. The classes `ui-bubble*`, `ui-thread-more` and `ui-thread-replies` are gone.
+
 ## 0.11.0 (2026-12-14)
 
 - **Fixed: a `SegmentedControl` in a row that scrolls** could move the card or pane around it when a segment past the edge was pressed: the hidden radio stood outside its segment. The segment now holds it, as `Checkbox`, `Radio` and `Switch` do.

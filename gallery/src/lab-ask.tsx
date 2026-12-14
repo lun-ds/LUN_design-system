@@ -1,30 +1,38 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type Ref } from 'react';
-import { flushSync } from 'react-dom';
+import { useEffect, useRef, useState, type Ref } from 'react';
 import {
+  AskBar,
+  AskContext,
   Button,
   CategoryDot,
+  ChatTabs,
+  Conversation,
   EmptyState,
+  Exchange,
+  Gist,
   Icon,
-  IconButton,
+  Made,
+  Marker,
   Pending,
   SegmentedControl,
-  Splitter,
   StageDetail,
   StageFrame,
-  TabPanel,
-  Tabs,
   Toast,
+  Turn,
+  TurnHead,
+  TurnNote,
+  parse,
   useAnchorSearch,
   useInspectorPane,
+  type AskGroup,
+  type AskRow,
   type Category,
   type IconName,
+  type Sign,
 } from '@lun-ds/ui';
 import { Button as AriaButton } from 'react-aria-components';
-import { AskBar, disclose, parse, type AskGroup, type AskRow, type Sign } from './lab-ask-bar';
 import { Choice } from './lab-bench';
 import { ME, PEOPLE } from './lab-review';
 import { LabShell } from './lab-shell';
-import { Author, initials } from './lab-thread';
 
 /*
  * The Anchor as the entry to work with an assistant: a proposal of the Lab, not a rule and not a part of the package
@@ -286,6 +294,12 @@ function replyTo(ask: string, place: Place | null, marked: readonly number[]): R
 
 type Comment = { id: number; place: PlaceId; to: string; text: string; at: string };
 
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .map((part) => part[0])
+    .join('')
+    .slice(0, 2);
 const cut = (text: string, length: number) =>
   text.length > length ? `${text.slice(0, length - 1).trimEnd()}…` : text;
 /** A text from a few words before what was typed, so that the find is in view. */
@@ -330,147 +344,6 @@ const PLUS = [
 ] as const;
 
 /** Whether a row that scrolls has more to its left or to its right. */
-function useMore(row: () => HTMLElement, slack: number, count: number) {
-  const [over, setOver] = useState({ left: false, right: false });
-  useEffect(() => {
-    const element = row();
-    const measure = () => {
-      const left = element.scrollLeft > 1;
-      const right = element.scrollLeft + element.clientWidth < element.scrollWidth - slack;
-      setOver((now) => (now.left === left && now.right === right ? now : { left, right }));
-    };
-    // React Aria draws the items after this component, and the card opens from nothing: the sizes are watched.
-    const sizes = new ResizeObserver(measure);
-    sizes.observe(element);
-    if (element.firstElementChild) sizes.observe(element.firstElementChild);
-    element.addEventListener('scroll', measure, { passive: true });
-    return () => {
-      sizes.disconnect();
-      element.removeEventListener('scroll', measure);
-    };
-  }, [count]);
-  return over;
-}
-
-/**
- * The open chats as a row of tabs on the card. The chosen one can be closed; an arrow stands at a side only while more tabs lie
- * there; the plus for a new chat keeps its place at the end.
- */
-function ChatTabs({
-  options,
-  value,
-  height,
-  quietPlus,
-  onChange,
-  onClose,
-  onNew,
-  onHeight,
-  onField,
-  children,
-}: {
-  options: readonly { id: string; label: string }[];
-  value: string;
-  height: number;
-  quietPlus: boolean;
-  onChange: (id: string) => void;
-  onClose: (id: string) => void;
-  onNew: () => void;
-  onHeight: (height: number) => void;
-  /** A press with the pointer goes back to the field. */
-  onField: () => void;
-  children: ReactNode;
-}) {
-  const box = useRef<HTMLDivElement>(null);
-  const row = () => box.current!.querySelector<HTMLElement>('.ui-tabs-row')!;
-  // The room for the last tab's run-out is not a tab, so a few pixels do not count.
-  const over = useMore(row, 20, options.length);
-  // The package brings the chosen tab into view before React Aria has drawn a new one.
-  useEffect(() => {
-    const frame = requestAnimationFrame(() =>
-      row()
-        .querySelector('[data-selected]')
-        ?.scrollIntoView({ inline: 'nearest', block: 'nearest' }),
-    );
-    return () => cancelAnimationFrame(frame);
-  }, [value, options.length]);
-  const step = (side: number) => {
-    row().scrollBy({ left: side * row().clientWidth * 0.6, behavior: 'smooth' });
-    onField();
-  };
-  return (
-    <div
-      ref={box}
-      className="lab-ask-chats"
-      data-more-left={over.left || undefined}
-      data-more-right={over.right || undefined}
-      data-plus={quietPlus ? 'hover' : undefined}
-      style={{ '--chat-height': `${height}px` } as CSSProperties}
-      // A frame later: a tab takes focus itself. The arrow keys stay on the tabs.
-      onClickCapture={(event) => {
-        if (event.detail > 0 && (event.target as Element).closest('[role="tab"]'))
-          requestAnimationFrame(onField);
-      }}
-      // Letting go of the handle goes back to the field.
-      onPointerUp={(event) => {
-        if ((event.target as Element).closest('[role="separator"]')) onField();
-      }}
-    >
-      <Splitter
-        label="Height of the conversation"
-        orientation="horizontal"
-        reverse
-        value={height}
-        min={120}
-        max={CHAT_HEIGHT * 2}
-        onChange={onHeight}
-        onReset={() => onHeight(CHAT_HEIGHT)}
-      />
-      <Tabs
-        label="Chats"
-        options={options}
-        value={value}
-        onChange={onChange}
-        onClose={onClose}
-        closeLabel="Close"
-      >
-        {options.map(({ id }) => (
-          <TabPanel key={id} id={id}>
-            {children}
-          </TabPanel>
-        ))}
-      </Tabs>
-      {over.left && (
-        <IconButton
-          className="lab-ask-earlier"
-          icon="chevron-left"
-          label="Earlier chats"
-          variant="text"
-          onPress={() => step(-1)}
-        />
-      )}
-      {over.right && (
-        <IconButton
-          className="lab-ask-later"
-          icon="chevron-right"
-          label="Later chats"
-          variant="text"
-          onPress={() => step(1)}
-        />
-      )}
-      <IconButton
-        className="lab-ask-plus"
-        icon="plus"
-        label="New chat"
-        variant="text"
-        onPress={() => {
-          onNew();
-          onField();
-        }}
-      />
-    </div>
-  );
-}
-
 const LEVELS = [
   { id: 'auto', label: 'Auto', icon: 'gauge' },
   { id: 'fast', label: 'Fast', icon: 'bolt' },
@@ -502,66 +375,6 @@ const dropNew = (hows: Readonly<Record<string, How>>) => {
   return rest;
 };
 
-/** One row of the choice of how: its name and the options side by side, with arrows where they do not all fit. */
-function Strip({
-  label,
-  options,
-  value,
-  onChange,
-}: {
-  label: string;
-  options: readonly { id: string; label: string; icon?: IconName }[];
-  value: string;
-  onChange: (id: string) => void;
-}) {
-  const box = useRef<HTMLDivElement>(null);
-  const row = () => box.current!;
-  const over = useMore(row, 1, options.length);
-  // What is chosen stands in view when the row appears.
-  useEffect(() => {
-    const chosen = row().querySelector('[data-selected]')!.getBoundingClientRect();
-    const seen = row().getBoundingClientRect();
-    row().scrollLeft += chosen.left + chosen.width / 2 - seen.left - seen.width / 2;
-  }, []);
-  const step = (side: number) =>
-    row().scrollBy({ left: side * row().clientWidth * 0.6, behavior: 'smooth' });
-  return (
-    <div className="lab-ask-strip">
-      <span aria-hidden="true">{label}</span>
-      <div
-        className="lab-ask-strip-run"
-        data-more-left={over.left || undefined}
-        data-more-right={over.right || undefined}
-      >
-        <div ref={box} className="lab-ask-strip-row">
-          <SegmentedControl label={label} options={options} value={value} onChange={onChange} />
-        </div>
-        {/* The arrow keys already walk the options, so the arrows are for the pointer. */}
-        {over.left && (
-          <IconButton
-            className="lab-ask-earlier"
-            icon="chevron-left"
-            label={`${label}: earlier options`}
-            variant="text"
-            excludeFromTabOrder
-            onPress={() => step(-1)}
-          />
-        )}
-        {over.right && (
-          <IconButton
-            className="lab-ask-later"
-            icon="chevron-right"
-            label={`${label}: more options`}
-            variant="text"
-            excludeFromTabOrder
-            onPress={() => step(1)}
-          />
-        )}
-      </div>
-    </div>
-  );
-}
-
 const STATES: Record<ChangeState, string> = {
   waiting: 'Waiting in the Peek',
   applied: 'Applied',
@@ -591,36 +404,6 @@ function Cited({ text, onSource }: { text: string; onSource: (index: number) => 
   );
 }
 
-/** What the assistant made or changed: one row that names it and says where it stands. The thing itself is elsewhere. */
-function Made({
-  icon,
-  name,
-  state,
-  onPress,
-}: {
-  icon: IconName;
-  name: string;
-  state: string;
-  onPress?: () => void;
-}) {
-  const row = (
-    <>
-      <Icon name={icon} />
-      <span>{name}</span>
-      <span className="lab-ask-state">{state}</span>
-    </>
-  );
-  return onPress ? (
-    <AriaButton className="lab-ask-made" onPress={onPress}>
-      {row}
-    </AriaButton>
-  ) : (
-    <div className="lab-ask-made" role="group" aria-label={name}>
-      {row}
-    </div>
-  );
-}
-
 /**
  * One chat, in LUN's own words: a question and its answer are two steps of one flow, joined by the line that fills when the
  * step is done (LUN-11.64). The question leads; no grounds and no boxes. Earlier ones wait, folded to two lines, and open
@@ -637,170 +420,120 @@ function Thread({
   onSource: (index: number) => void;
   onAsk: (question: string) => void;
 }) {
-  const box = useRef<HTMLDivElement>(null);
   const [unfolded, setUnfolded] = useState<readonly number[]>([]);
   const answered = chat.entries.filter(({ answer }) => answer !== null).length;
-  // What is new stands at the foot, next to the field.
-  useEffect(() => {
-    box.current?.scrollTo({ top: box.current.scrollHeight });
-  }, [chat.id, chat.entries.length, answered]);
-  // When the card takes room from the conversation, its foot stays where it was.
-  useEffect(() => {
-    const element = box.current!;
-    let height = element.clientHeight;
-    const sizes = new ResizeObserver(() => {
-      element.scrollTop += height - element.clientHeight;
-      height = element.clientHeight;
-    });
-    sizes.observe(element);
-    return () => sizes.disconnect();
-  }, []);
-  const toggle = (index: number, from: Element) => {
-    const exchange = from.closest<HTMLElement>('.lab-ask-exchange')!;
-    const height = exchange.offsetHeight;
-    flushSync(() =>
-      setUnfolded((now) =>
-        now.includes(index) ? now.filter((one) => one !== index) : [...now, index],
-      ),
+  const toggle = (index: number) =>
+    setUnfolded((now) =>
+      now.includes(index) ? now.filter((one) => one !== index) : [...now, index],
     );
-    disclose(exchange, height);
-  };
   return (
-    <div ref={box} className="lab-ask-thread" role="log" aria-label={chat.title} tabIndex={0}>
+    <Conversation label={chat.title} follow={`${chat.id}/${chat.entries.length}/${answered}`}>
       {chat.entries.map((entry, index) => {
         const from = entry.from ?? ME;
         const last = index === chat.entries.length - 1;
         const foldable = folded && !last && entry.change?.state !== 'waiting';
         const closed = foldable && !unfolded.includes(index);
         const replied = entry.answer !== undefined;
-        const asked = (
-          <>
-            <span className="ui-visually-hidden">{from === ME ? 'You' : nameOf(from)}: </span>
-            <span className="lab-ask-question">{entry.ask}</span>
-            <span className="lab-ask-when">
-              {from !== ME && <span aria-hidden="true">{nameOf(from)} · </span>}
-              {entry.at}
-            </span>
-            {foldable && <Icon name={closed ? 'chevron-right' : 'chevron-down'} />}
-          </>
-        );
         return (
-          <div key={index} className="lab-ask-exchange" data-folded={closed || undefined}>
-            <div className="lab-ask-turn">
-              <div className="lab-ask-lane">
-                <Author from={from} me={ME} name={nameOf} />
-                {replied && !closed && (
-                  <span
-                    className="flow-line"
-                    aria-hidden="true"
-                    data-filled={entry.answer !== null || undefined}
-                  >
-                    <span className="flow-line-fill" />
-                  </span>
-                )}
-              </div>
-              <div className="lab-ask-body">
-                {foldable ? (
-                  <AriaButton
-                    className="lab-ask-asked"
-                    aria-expanded={!closed}
-                    onPress={(event) => toggle(index, event.target)}
-                  >
-                    {asked}
-                  </AriaButton>
-                ) : (
-                  <div className="lab-ask-asked">{asked}</div>
-                )}
-                {closed && replied && (
-                  <p
-                    className="lab-ask-gist"
-                    // A press on the answer's line opens it too; the question above is the button for the keyboard.
-                    onClick={(event) => toggle(index, event.currentTarget)}
-                  >
-                    {(entry.failed ?? entry.answer ?? '').replace(/\[|\]/g, '')}
-                  </p>
-                )}
-                {!closed && entry.sent && entry.sent.length > 0 && (
-                  <div className="lab-ask-with" role="group" aria-label="Sent along">
-                    {entry.sent.map(chipOf).map((chip) => (
-                      <span key={chip.id}>
-                        <Icon name={chip.icon} />
-                        {chip.label}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
+          <Exchange key={index} folded={closed}>
+            <Turn
+              marker={
+                <Marker
+                  sign={{ initials: initials(nameOf(from)) }}
+                  tone={from === ME ? 'current' : 'quiet'}
+                />
+              }
+              line={replied && !closed ? (entry.answer !== null ? 'filled' : 'open') : undefined}
+            >
+              <TurnHead
+                speaker={from === ME ? 'You' : nameOf(from)}
+                time={
+                  <>
+                    {from !== ME && <span aria-hidden="true">{nameOf(from)} · </span>}
+                    {entry.at}
+                  </>
+                }
+                onPress={foldable ? () => toggle(index) : undefined}
+                expanded={!closed}
+              >
+                {entry.ask}
+              </TurnHead>
+              {closed && replied && (
+                <Gist onPress={() => toggle(index)}>
+                  {(entry.failed ?? entry.answer ?? '').replace(/\[|\]/g, '')}
+                </Gist>
+              )}
+              {!closed && entry.sent && entry.sent.length > 0 && (
+                <div className="lab-ask-with" role="group" aria-label="Sent along">
+                  {entry.sent.map(chipOf).map((chip) => (
+                    <span key={chip.id}>
+                      <Icon name={chip.icon} />
+                      {chip.label}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </Turn>
             {replied && !closed && (
-              <div className="lab-ask-turn" data-assistant>
-                <div className="lab-ask-lane">
-                  <Author from={null} me={ME} name={nameOf} />
-                </div>
-                <div className="lab-ask-body">
-                  <span className="ui-visually-hidden">Assistant: </span>
-                  {entry.answer === null ? (
-                    <Pending
-                      active
-                      label={entry.long ? 'Running as a background job' : 'Answering'}
-                    />
-                  ) : entry.failed ? (
-                    <>
-                      <Made icon="alert-triangle" name="Not answered" state={entry.failed} />
-                      {last && (
-                        <div className="lab-ask-acts">
-                          <Button onPress={() => onAsk(entry.ask)}>Try again</Button>
-                        </div>
-                      )}
-                    </>
-                  ) : (
-                    <>
-                      <Cited text={entry.answer!} onSource={onSource} />
-                      {entry.sources && chat.place && (
-                        <div
-                          className="lab-ask-acts"
-                          role="group"
-                          aria-label="Read for this answer"
-                        >
-                          {entry.sources.map((source) => (
-                            <Button key={source} variant="text" onPress={() => onSource(source)}>
-                              <Icon name="pilcrow" />
-                              Paragraph {source + 1}
-                            </Button>
-                          ))}
-                        </div>
-                      )}
-                      {entry.change && (
-                        <Made
-                          icon="pencil"
-                          name={`Change to paragraph ${entry.change.index + 1}`}
-                          state={STATES[entry.change.state]}
-                          onPress={() => onSource(entry.change!.index)}
-                        />
-                      )}
-                      {entry.file && (
-                        <Made icon="file-text" name={entry.file.name} state={entry.file.about} />
-                      )}
-                      {/* Offered until something was said after it. */}
-                      {entry.options && last && (
-                        <div className="lab-ask-acts" role="group" aria-label="Answer with">
-                          {entry.options.map((option) => (
-                            <Button key={option} onPress={() => onAsk(option)}>
-                              {option}
-                            </Button>
-                          ))}
-                        </div>
-                      )}
-                    </>
-                  )}
-                  {entry.by && <small className="lab-ask-when">{entry.by}</small>}
-                </div>
-              </div>
+              <Turn answer marker={<Marker sign={{ icon: 'ai' }} />}>
+                <span className="ui-visually-hidden">Assistant: </span>
+                {entry.answer === null ? (
+                  <Pending
+                    active
+                    label={entry.long ? 'Running as a background job' : 'Answering'}
+                  />
+                ) : entry.failed ? (
+                  <>
+                    <Made icon="alert-triangle" name="Not answered" state={entry.failed} />
+                    {last && (
+                      <div className="lab-ask-acts">
+                        <Button onPress={() => onAsk(entry.ask)}>Try again</Button>
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <>
+                    <Cited text={entry.answer!} onSource={onSource} />
+                    {entry.sources && chat.place && (
+                      <div className="lab-ask-acts" role="group" aria-label="Read for this answer">
+                        {entry.sources.map((source) => (
+                          <Button key={source} variant="text" onPress={() => onSource(source)}>
+                            <Icon name="pilcrow" />
+                            Paragraph {source + 1}
+                          </Button>
+                        ))}
+                      </div>
+                    )}
+                    {entry.change && (
+                      <Made
+                        icon="pencil"
+                        name={`Change to paragraph ${entry.change.index + 1}`}
+                        state={STATES[entry.change.state]}
+                        onPress={() => onSource(entry.change!.index)}
+                      />
+                    )}
+                    {entry.file && (
+                      <Made icon="file-text" name={entry.file.name} state={entry.file.about} />
+                    )}
+                    {/* Offered until something was said after it. */}
+                    {entry.options && last && (
+                      <div className="lab-ask-acts" role="group" aria-label="Answer with">
+                        {entry.options.map((option) => (
+                          <Button key={option} onPress={() => onAsk(option)}>
+                            {option}
+                          </Button>
+                        ))}
+                      </div>
+                    )}
+                  </>
+                )}
+                {entry.by && <TurnNote>{entry.by}</TurnNote>}
+              </Turn>
             )}
-          </div>
+          </Exchange>
         );
       })}
-    </div>
+    </Conversation>
   );
 }
 
@@ -852,7 +585,7 @@ export function AskLab() {
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
   useEffect(() => {
     if (revealed !== null)
-      document.getElementById(`lab-ask-para-${revealed}`)?.scrollIntoView({ block: 'nearest' });
+      document.getElementById(`ui-ask-para-${revealed}`)?.scrollIntoView({ block: 'nearest' });
   }, [revealed, placeId]);
 
   const place = placeOf(placeId);
@@ -1307,7 +1040,17 @@ export function AskLab() {
           if (chat) newChat(here);
         }}
         onHeight={setHeight}
+        maxHeight={CHAT_HEIGHT * 2}
+        defaultHeight={CHAT_HEIGHT}
         onField={() => search.input.current?.focus()}
+        labels={{
+          tabs: 'Chats',
+          close: 'Close',
+          height: 'Height of the conversation',
+          earlier: 'Earlier chats',
+          later: 'Later chats',
+          add: 'New chat',
+        }}
       >
         {chat && (
           <Thread
@@ -1331,77 +1074,53 @@ export function AskLab() {
   ];
   const how = hows[tab] ?? AUTO;
   const setHow = (next: How) => setHows((all) => ({ ...all, [tab]: next }));
+  const choice = (
+    label: string,
+    options: readonly { id: string; label: string; icon?: IconName }[],
+    value: string,
+    onChange: (id: string) => void,
+    more: string,
+  ) => ({
+    label,
+    options,
+    value,
+    onChange,
+    earlier: `${label}: earlier options`,
+    more,
+  });
   const context =
     toNow === 'assistant' && !staged ? (
-      // The choice of how stands on a ground of its own; while it is open it takes the place of what goes with the question.
-      <div
-        className="lab-ask-tune"
-        data-open={tune || undefined}
-        // A choice with the pointer goes back to the field; the arrow keys stay in their group.
-        onClickCapture={(event) => {
-          if (event.detail > 0) requestAnimationFrame(() => search.input.current?.focus());
-        }}
-      >
-        <div id="lab-ask-how" className="lab-ask-how" inert={!tune}>
-          <Strip
-            label="Thinking"
-            options={LEVELS}
-            value={how.level}
-            onChange={(level) => setHow({ ...how, level: level as How['level'] })}
-          />
-        </div>
-        <div className="lab-ask-context">
-          <div className="lab-ask-swap">
-            <div inert={!tune}>
-              <Strip
-                label="Model"
-                options={MODELS}
-                value={how.model}
-                onChange={(model) => setHow({ ...how, model: model as How['model'] })}
-              />
-            </div>
-            <div
-              className="lab-ask-refs"
-              inert={tune}
-              role="group"
-              aria-label="Goes with the question"
-            >
-              {refs.map((ref) => (
-                <span key={ref.id} className="lab-ask-ref">
-                  <Icon name={ref.icon} />
-                  <span>{ref.label}</span>
-                  <AriaButton
-                    aria-label={`Remove ${ref.label}`}
-                    onPress={() => {
-                      // The cross goes with its chip: the field takes the focus first.
-                      search.input.current?.focus();
-                      ref.remove();
-                    }}
-                  >
-                    <Icon name="x" />
-                  </AriaButton>
-                </span>
-              ))}
-            </div>
-          </div>
-          <IconButton
-            icon={levelOf(how).icon}
-            label={`How thorough: ${saidOf(how) ?? 'Auto'}`}
-            variant="text"
-            aria-expanded={tune}
-            aria-controls="lab-ask-how"
-            onPress={(event) => {
-              setTune(!tune);
-              // The keyboard goes into the choice it opened; the pointer stays with the field.
-              if (!tune && (event.pointerType === 'keyboard' || event.pointerType === 'virtual'))
-                requestAnimationFrame(() =>
-                  document.querySelector<HTMLElement>('#lab-ask-how input:checked')?.focus(),
-                );
-              else search.input.current?.focus();
-            }}
-          />
-        </div>
-      </div>
+      <AskContext
+        chips={refs.map((ref) => ({
+          id: ref.id,
+          icon: ref.icon,
+          label: ref.label,
+          removeLabel: `Remove ${ref.label}`,
+          onRemove: ref.remove,
+        }))}
+        chipsLabel="Goes with the question"
+        choices={[
+          choice(
+            'Thinking',
+            LEVELS,
+            how.level,
+            (level) => setHow({ ...how, level: level as How['level'] }),
+            'Thinking: more options',
+          ),
+          choice(
+            'Model',
+            MODELS,
+            how.model,
+            (model) => setHow({ ...how, model: model as How['model'] }),
+            'Model: more options',
+          ),
+        ]}
+        tuneIcon={levelOf(how).icon}
+        tuneLabel={`How thorough: ${saidOf(how) ?? 'Auto'}`}
+        open={tune}
+        onOpenChange={setTune}
+        onField={() => search.input.current?.focus()}
+      />
     ) : undefined;
 
   return (
@@ -1512,7 +1231,7 @@ export function AskLab() {
             staged && (
               <StageFrame title="Chats">
                 <StageDetail
-                  kind="lab-ask-chats"
+                  kind="ui-ask-chats"
                   listLabel="Chats"
                   list={chats.map((one) => (
                     <Button
@@ -1523,7 +1242,7 @@ export function AskLab() {
                     >
                       <span className="lab-ask-chat">
                         <span>{one.title}</span>
-                        <span className="lab-ask-aside">
+                        <span className="ui-ask-aside">
                           {one.place ? placeOf(one.place).name : 'No context'}
                           <CategoryDot
                             category={one.place ? placeOf(one.place).category : 'system'}
@@ -1631,13 +1350,13 @@ export function AskLab() {
           <div className="lab-centered lab-ask-work">
             {texts[placeId].map((paragraph, index) =>
               change?.place === placeId && change.index === index ? (
-                <p key={index} id={`lab-ask-para-${index}`} data-revealed>
+                <p key={index} id={`ui-ask-para-${index}`} data-revealed>
                   <del>{paragraph}</del> <ins>{change.after}</ins>
                 </p>
               ) : (
                 <p
                   key={index}
-                  id={`lab-ask-para-${index}`}
+                  id={`ui-ask-para-${index}`}
                   data-revealed={revealed === index || undefined}
                   data-marked={marks[placeId]?.includes(index) || undefined}
                   data-markable={(toNow === 'assistant' && here !== null) || undefined}

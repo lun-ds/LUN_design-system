@@ -6,8 +6,9 @@ import {
   WorkspaceSplit,
   useAnchorSearch,
   useInspectorPane,
+  AskBar,
+  type AskGroup,
 } from '@lun-ds/ui';
-import { AskBar, type AskGroup } from './lab-ask-bar';
 import { Choice, type Options } from './lab-bench';
 import {
   PointLayer,

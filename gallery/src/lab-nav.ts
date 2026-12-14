@@ -28,7 +28,7 @@ export type ShowId =
   | 'timelinepx'
   | 'playerpx';
 export type ViewId =
-  'write' | 'translate' | 'spatial' | 'video' | 'jobs' | 'settings' | 'ask' | 'comments' | 'point';
+  'write' | 'translate' | 'spatial' | 'video' | 'jobs' | 'settings' | 'ask' | 'point';
 export type WebId = 'components' | 'headers' | 'site' | 'contract';
 
 export type LabPage =
@@ -113,7 +113,6 @@ export const DESKTOP: readonly LabGroup[] = [
       { kind: 'view', id: 'jobs', label: 'Jobs' },
       { kind: 'view', id: 'settings', label: 'Settings' },
       { kind: 'view', id: 'ask', label: 'Ask' },
-      { kind: 'view', id: 'comments', label: 'Comments' },
       { kind: 'view', id: 'point', label: 'Point' },
     ],
   },

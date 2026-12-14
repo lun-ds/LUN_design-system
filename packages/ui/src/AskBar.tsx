@@ -1,21 +1,16 @@
-import {
-  useEffect,
-  useId,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type ReactNode,
-  type Ref,
-} from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode, type Ref } from 'react';
 import { Pressable } from 'react-aria-components';
-import { Button, CategoryDot, Icon, IconButton, type Category, type IconName } from '@lun-ds/ui';
+import { Button, IconButton } from './Button';
+import { CategoryDot, type Category } from './CategoryDot';
+import { Icon, type IconName } from './Icon';
+import { useChangeOfFace } from './disclose';
 
 /*
- * The Anchor as an ask field: a proposal of the Lab, above the package's `AnchorBar` and on its classes. Lab only; no rule and no
- * part of the package says any of this yet (docs/OPEN.md).
- *
- * The bar reads as a sentence: the cell says who receives (the index, the assistant, a person), the field says what, and, where
- * the host gives one, the word at the end says about what. It has no cross: Escape clears the field. The first character is the grammar: `/` lists commands, `@` lists who can be addressed.
+ * The Anchor as an ask field (decision AK1): the same card as the Anchor with one more thing, who receives. The cell says who
+ * (the index, an assistant, a person), the field says what, and, where the host gives one, the word at the end says about what.
+ * It has no cross: Escape clears the field. The first character is the grammar: `/` lists commands, `@` lists who can be
+ * addressed. What the rows, the conversation and the answers are is the product's; this part holds the card, the field and the
+ * motion.
  */
 
 /** What the first character of the field asks for. */
@@ -61,58 +56,9 @@ function SignOf({ sign }: { sign: Sign }) {
 }
 
 /**
- * Something grows or goes back from the height it had, as a disclosure does (`--dur-reveal`, `--ease-std`), and what it then
- * holds resolves by opacity `--dur-state` later (LUN-9.9). Under reduced motion it changes at once (LUN-9.3).
+ * The Anchor that can also ask.
+ * @alpha
  */
-export function disclose(element: HTMLElement, from: number, content: HTMLElement = element) {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const token = (name: string) => getComputedStyle(element).getPropertyValue(name).trim();
-  const time = (name: string) => parseFloat(token(name)) * (token(name).endsWith('ms') ? 1 : 1000);
-  const easing = token('--ease-std');
-  const duration = time('--dur-reveal');
-  element.style.height = `${from}px`;
-  // Started at once, so that the new content is never seen before it resolves.
-  content.animate([{ opacity: 0 }, { opacity: 1 }], {
-    duration,
-    easing,
-    delay: time('--dur-state'),
-    fill: 'backwards',
-  });
-  // What is held is drawn a moment after React: the height to reach is read then.
-  requestAnimationFrame(() => {
-    element.style.height = '';
-    element.animate([{ height: `${from}px` }, { height: `${element.offsetHeight}px` }], {
-      duration,
-      easing,
-    });
-  });
-}
-
-/**
- * The card grows or shrinks to another kind of content (a list, a conversation) as a disclosure does. Within one kind
- * nothing moves.
- */
-function useChangeOfFace(
-  card: { current: HTMLDivElement | null },
-  content: { current: HTMLDivElement | null },
-  face: string,
-) {
-  const last = useRef({ face, height: 0 });
-  useEffect(() => {
-    const sizes = new ResizeObserver(() => {
-      last.current.height = card.current!.offsetHeight;
-    });
-    sizes.observe(card.current!);
-    return () => sizes.disconnect();
-  }, []);
-  useLayoutEffect(() => {
-    const before = last.current;
-    last.current = { face, height: before.height };
-    if (before.face !== face && face !== 'none' && before.face !== 'none')
-      disclose(card.current!, before.height, content.current!);
-  }, [face]);
-}
-
 export function AskBar({
   hidden = false,
   label,
@@ -239,25 +185,25 @@ export function AskBar({
                   role="option"
                   aria-selected={active?.id === row.id}
                   tabIndex={-1}
-                  className="ui-command-result lab-ask-row"
+                  className="ui-command-result ui-ask-row"
                 >
                   {row.sign && (
                     <span
-                      className="lab-ask-sign"
+                      className="ui-ask-sign"
                       data-initials={'initials' in row.sign || undefined}
                       aria-hidden="true"
                     >
                       <SignOf sign={row.sign} />
                     </span>
                   )}
-                  <span className="lab-ask-name">{row.label}</span>{' '}
+                  <span className="ui-ask-name">{row.label}</span>{' '}
                   {row.detail && (
-                    <span className="lab-ask-detail">
+                    <span className="ui-ask-detail">
                       <Match text={row.detail} term={parse(value).term} />
                     </span>
                   )}
                   {row.aside && (
-                    <span className="lab-ask-aside" data-note={row.note || undefined}>
+                    <span className="ui-ask-aside" data-note={row.note || undefined}>
                       {row.aside}
                       {row.category && <CategoryDot category={row.category} />}
                     </span>
@@ -281,7 +227,7 @@ export function AskBar({
     <div
       ref={frame}
       hidden={hidden}
-      className="shell-anchor-frame lab-ask-bar"
+      className="shell-anchor-frame ui-ask-bar"
       data-open={open || undefined}
       data-working={working || undefined}
       // A press anywhere on the bar takes the field.
@@ -309,7 +255,7 @@ export function AskBar({
       <div className="ui-command-search">
         {onCell && 'icon' in to ? (
           <IconButton
-            className="ui-command-icon lab-ask-cell"
+            className="ui-command-icon ui-ask-cell"
             variant="text"
             icon={to.icon}
             label={cellLabel ?? label}
@@ -323,7 +269,7 @@ export function AskBar({
           />
         ) : (
           // The field's name says who receives; the sign repeats it for the eye.
-          <span className="ui-command-icon lab-ask-cell" aria-hidden="true">
+          <span className="ui-command-icon ui-ask-cell" aria-hidden="true">
             <SignOf sign={to} />
           </span>
         )}
@@ -333,7 +279,7 @@ export function AskBar({
             if (typeof inputRef === 'function') inputRef(element);
             else if (inputRef) inputRef.current = element;
           }}
-          className="ui-command-input lab-ask-input"
+          className="ui-command-input ui-ask-input"
           rows={1}
           value={value}
           aria-label={label}
@@ -387,7 +333,7 @@ export function AskBar({
         )}
         {open && sendLabel && value.trim() && (
           <IconButton
-            className="lab-ask-send"
+            className="ui-ask-send"
             variant={sendVariant}
             icon="arrow-up"
             label={sendLabel}

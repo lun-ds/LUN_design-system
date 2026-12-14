@@ -81,6 +81,7 @@ import { WidgetDataDemo } from './widget-data-pages';
 import { TimelineDemo } from './timeline-pages';
 import { Force, Probe } from './live';
 import { SHELL_SPECIMENS } from './shell-pages';
+import { ASK_SPECIMENS } from './ask-pages';
 import { MANIFEST, type PageMeta } from './manifest';
 
 /** One column of a page: a control or template in the states it has. */
@@ -2283,6 +2284,7 @@ const SPECIMENS: { id: string; specimens: Specimen[] }[] = [
     )),
   },
   ...SHELL_SPECIMENS,
+  ...ASK_SPECIMENS,
 ];
 
 export type PageDef = PageMeta & { specimens: Specimen[] };

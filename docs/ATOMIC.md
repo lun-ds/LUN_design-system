@@ -36,7 +36,7 @@ The single components. Each does one thing and is built from nothing else of LUN
 | Structure | `TabPanel`, `Tabs` | Views of one thing side by side, one shown. |
 | Structure | `Splitter` | The handle between two panes: drag, arrows, a double press resets. |
 
-## Molecules (12)
+## Molecules (15)
 
 Small assemblies: a few atoms that work as one part.
 
@@ -51,11 +51,14 @@ Small assemblies: a few atoms that work as one part.
 | Parts of a Workspace | `WorkspacePath` | Where the work is: the path at the top of a Workspace. | — |
 | Containers | `RowGroup`, `Stack` | Bring the distance: rows of a block, blocks of a form. No atom has a margin. | — |
 | Parts of a Workspace | `Player` | The picture and one transport line of a video. | `Button`, `IconButton` |
+| Conversation | `Marker`, `Turn`, `TurnNote`, `TurnHead`, `Gist`, `Exchange`, `Made`, `Conversation` | A chat or a comment thread as a flow: marker, line, what was said; earlier steps folded. Alpha. | `Icon` |
+| Conversation | `ChatTabs` | The open chats as folder tabs on the Anchor card, with arrows, plus and a handle for the height. Alpha. | `IconButton`, `Splitter`, `TabPanel`, `Tabs` |
+| Conversation | `AskContext` | The line above the field: what goes with a question, and the choices of how it is answered. Alpha. | `Icon`, `IconButton`, `SegmentedControl` |
 | Lists | `PersonRow` | A person in a list: initials or picture, name and role, one pressable row. | `Button` |
 | Lists | `ValueList` | A list of choices that each carry a value, and one field that adds the others. | `IconButton`, `Select` |
 | Input | `ShortcutField` | Records a shortcut: the combination as a button, a refusal named, a default to restore. | `Alert`, `Button` |
 
-## Organisms (16)
+## Organisms (17)
 
 Large assemblies: a working area or a part of the shell, built from atoms and molecules.
 
@@ -74,7 +77,8 @@ Large assemblies: a working area or a part of the shell, built from atoms and mo
 | Workspaces | `Widget`, `WidgetValue`, `WidgetState`, `WidgetText`, `WidgetPlot`, `WidgetList`, `WidgetGrid`, `WidgetPicker` | Blocks of data on a grid a person builds. | — |
 | Workspaces | `WidgetShare`, `WidgetBars`, `WidgetColumns`, `WidgetTrend`, `WidgetGauge`, `WidgetWaffle`, `WidgetHeat`, `WidgetDistribution`, `WidgetClock`, `WidgetStack`, `WidgetScatter` | Eleven ways to draw numbers in a widget: ring, bars, trend, gauge, heat grid, clock and more. | `WidgetState` |
 | Workspaces | `JobQueue` | The queue of background jobs: a row each, the progress line along its edge. | `Icon` |
-| Workspaces | `FindingMark`, `ReviewPin`, `CommentComposer`, `CommentThread`, `CommentGroup`, `CommentList` | The review layer: pins on the work, comments as a conversation, the Inspector list. | `Button`, `IconButton`, `Menu`, `MenuItem`, `Popover`, `RadioGroup`, `Select`, `TextField` |
+| Workspaces | `AskBar` | The Anchor that also asks an assistant or a person: cell, field, rows and the card that unfolds. Alpha. | `Button`, `CategoryDot`, `Icon`, `IconButton` |
+| Workspaces | `FindingMark`, `ReviewPin`, `CommentComposer`, `CommentThread`, `CommentGroup`, `CommentList` | The review layer: pins on the work, comments as a conversation, the Inspector list. | `Exchange`, `Gist`, `IconButton`, `Marker`, `Menu`, `MenuItem`, `Popover`, `RadioGroup`, `Select`, `TextField`, `Turn`, `TurnHead`, `TurnNote` |
 | Workspaces | `PageStack` | A stack of A4 pages and their overview: the surface of a document. | — |
 | Workspaces | `WorkspaceSplit` | Two panes and a splitter, stacked when narrow. | `Splitter` |
 
@@ -125,5 +129,5 @@ Built in the Lab and approved as the first state on 2026-11-27 (LA1): products b
 | Lab: 3D | `lab.html?view=spatial` | Organisms: AnchorBar, CommentComposer, CommentGroup, CommentList, CommentThread, FindingMark, InspectorFrame, PeekFrame, RailFrame, ShellFrame; Templates: StageDetail, StageFrame, StageGroup, StageTable; Molecules: EmptyState, Toast, WorkspacePath; Atoms: Button, Checkbox, Icon, OrientationCube, RadioGroup, Switch, TextField |
 | Lab: Video | `lab.html?view=video` | Organisms: AnchorBar, CommentComposer, CommentGroup, CommentList, CommentThread, FindingMark, InspectorFrame, PeekFrame, RailFrame, ShellFrame, Timeline, WorkspaceSplit; Templates: StageDetail, StageFrame, StageGroup, StageTable; Molecules: EmptyState, Player, Toast, WorkspacePath; Atoms: Button, Checkbox, Icon, TextField |
 | Lab: Jobs and Settings | `lab.html?view=jobs`, `settings` | Organisms: AnchorBar, InspectorFrame, JobQueue, PeekFrame, RailFrame, ShellFrame; Templates: StageDetail, StageFrame, StageGroup, StagePreview, StageSection, StageSections; Molecules: EmptyState, PersonRow, ShortcutField, Toast, ValueList, WorkspacePath; Atoms: Button, Checkbox, IconButton, Select, StatusList, StatusRow, Switch, TextField |
-| Lab: Ask | `lab.html?view=ask` | Organisms: AnchorBar, InspectorFrame, PeekFrame, RailFrame, ShellFrame; Templates: StageDetail, StageFrame; Molecules: EmptyState, Toast, WorkspacePath; Atoms: Button, CategoryDot, Icon, IconButton, Pending, SegmentedControl, Splitter, TabPanel, Tabs |
-| Lab: Point | `lab.html?view=point` | Organisms: AnchorBar, InspectorFrame, PeekFrame, RailFrame, ShellFrame, Timeline, WorkspaceSplit; Molecules: Player, WorkspacePath; Atoms: Button, CategoryDot, Icon, IconButton |
+| Lab: Ask | `lab.html?view=ask` | Organisms: AnchorBar, AskBar, InspectorFrame, PeekFrame, RailFrame, ShellFrame; Templates: StageDetail, StageFrame; Molecules: AskContext, ChatTabs, Conversation, EmptyState, Exchange, Gist, Made, Marker, Toast, Turn, TurnHead, TurnNote, WorkspacePath; Atoms: Button, CategoryDot, Icon, IconButton, Pending, SegmentedControl |
+| Lab: Point | `lab.html?view=point` | Organisms: AnchorBar, AskBar, InspectorFrame, PeekFrame, RailFrame, ShellFrame, Timeline, WorkspaceSplit; Molecules: Player, WorkspacePath; Atoms: Button, Icon |
