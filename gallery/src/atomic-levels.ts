@@ -101,6 +101,11 @@ export const LEVELS: Record<Level, Record<string, Entry>> = {
     Alert: { theme: 'Messages', purpose: 'A message in place that stays until it is dealt with.' },
     Toast: { theme: 'Messages', purpose: 'A short message with at most one action, such as Undo.' },
     EmptyState: { theme: 'Messages', purpose: 'What is missing and the one next step.' },
+    Disclosure: {
+      theme: 'Containers',
+      purpose:
+        'Detail on request: a quiet line with an arrow that opens what stands under it. Alpha.',
+    },
     ActionList: { theme: 'Actions and steps', purpose: 'Rows that each start one action.' },
     Stepper: { theme: 'Actions and steps', purpose: 'The steps of one task, joined by one line.' },
     overlays: { theme: 'Layers', purpose: 'Dialog, popover and menu: what opens over the view.' },

@@ -4,7 +4,7 @@
 
 Read this before you write a component: if one of these does the job, use it. Ask before adding one ([AGENTS.md](../AGENTS.md)). Rules are cited by id in `ai/`; the machine-readable form is [catalog.json](catalog.json).
 
-148 exports. Status: `stable` when the gallery proves it (axe, screenshot, keyboard), else `beta`; `alpha` for a part built in the Lab for a product to try. Props a component takes over from React or react-aria-components are not listed.
+149 exports. Status: `stable` when the gallery proves it (axe, screenshot, keyboard), else `beta`; `alpha` for a part built in the Lab for a product to try. Props a component takes over from React or react-aria-components are not listed.
 
 ## ActionList.tsx
 
@@ -366,6 +366,23 @@ The step that `mode` gives at the current window width, kept current while the w
 
 `import { useResolvedDensity } from '@lun-ds/ui';`
 
+## Disclosure.tsx
+
+### `Disclosure` (component, alpha)
+
+Detail on request: a quiet line, a control high, with an arrow before its name; pressing it (Enter or Space) opens what stands under it, on the text edge of the name. It grows and goes back as a disclosure does (LUN-9.9), at once under reduced motion. `title` names it; `level` is the level of the heading the line stands in. Uncontrolled from `defaultExpanded`, or controlled by `isExpanded` and `onExpandedChange`.
+
+`import { Disclosure } from '@lun-ds/ui';` · gallery page `disclosure` · LUN-9.9
+
+| Prop | Type | Needed | Meaning |
+|---|---|---|---|
+| `title` | `string` | yes |  |
+| `children` | `ReactNode` | yes |  |
+| `level` | `2 \| 3 \| 4` |  |  |
+| `defaultExpanded` | `boolean` |  |  |
+| `isExpanded` | `boolean` |  |  |
+| `onExpandedChange` | `((expanded: boolean) => void)` |  |  |
+
 ## EmptyState.tsx
 
 ### `EmptyState` (component, stable)
@@ -377,7 +394,7 @@ Nothing here yet: what is missing and the one next step.
 | Prop | Type | Needed | Meaning |
 |---|---|---|---|
 | `title` | `string` | yes |  |
-| `level` | `1 \| 2` |  |  |
+| `level` | `2 \| 1` |  |  |
 | `children` | `ReactNode` |  |  |
 | `actionLabel` | `string` |  |  |
 | `onAction` | `(() => void)` |  |  |

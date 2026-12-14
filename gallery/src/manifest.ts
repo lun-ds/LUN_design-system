@@ -278,6 +278,14 @@ export const MANIFEST: PageMeta[] = [
     interactive: false,
   },
   {
+    id: 'disclosure',
+    title: 'Disclosure',
+    source: 'Disclosure',
+    kind: 'component',
+    alpha: true,
+    interactive: true,
+  },
+  {
     id: 'keys',
     title: 'Keys',
     source: 'Keys',

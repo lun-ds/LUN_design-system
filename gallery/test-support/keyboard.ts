@@ -151,6 +151,20 @@ const interactive: Record<string, (page: Page) => Promise<void>> = {
     await page.keyboard.press('ArrowDown');
     await expect(options.nth(1)).toBeFocused();
   },
+  async disclosure(page) {
+    // Tab reaches the first line; Enter opens it, Space closes it; the closed one is no stop inside.
+    await startInFigures(page);
+    const lines = page.getByRole('button', { name: 'Diagnostics' });
+    await page.keyboard.press('Tab');
+    await expect(lines.first()).toBeFocused();
+    await expect(lines.first()).toHaveAttribute('aria-expanded', 'false');
+    await page.keyboard.press('Enter');
+    await expect(lines.first()).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.getByText('Driver').first()).toBeVisible();
+    await page.keyboard.press('Space');
+    await expect(lines.first()).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.getByText('Driver').first()).toBeHidden();
+  },
   async keys(page) {
     // The keys are not a stop of their own: Tab goes from button to button, and a button's name does not carry its keys.
     await startInFigures(page);

@@ -4,6 +4,7 @@ import {
   Alert,
   Button,
   CategoryDot,
+  Disclosure,
   Keys,
   Checkbox,
   ColorField,
@@ -1726,6 +1727,37 @@ const SPECIMENS: { id: string; specimens: Specimen[] }[] = [
               <StateLine state="done" standing />
               <span>An entry that is done</span>
             </div>
+          ),
+        },
+      },
+    ],
+  },
+  {
+    id: 'disclosure',
+    specimens: [
+      {
+        label: 'Closed: a line with the arrow before its name',
+        cells: {
+          rest: () => (
+            <Disclosure title="Diagnostics">
+              <StatusList>
+                <StatusRow label="Driver" value="2.4.1" />
+                <StatusRow label="Last sync" value="09:12" />
+              </StatusList>
+            </Disclosure>
+          ),
+        },
+      },
+      {
+        label: 'Open: what it holds stands on the name’s text edge',
+        cells: {
+          rest: () => (
+            <Disclosure title="Diagnostics" defaultExpanded>
+              <StatusList>
+                <StatusRow label="Driver" value="2.4.1" />
+                <StatusRow label="Last sync" value="09:12" />
+              </StatusList>
+            </Disclosure>
           ),
         },
       },

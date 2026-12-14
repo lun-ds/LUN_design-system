@@ -21,6 +21,21 @@
   white-space: nowrap;
   transition: box-shadow var(--dur-state) var(--ease-std);
 }
+/* Detail on request (LUN-11.108): the line is a text button a control high with its arrow before the name; what opens stands on the name's text edge: a text button's air, its arrow and its gap. The card clips while it grows (LUN-9.9), with room kept for the focus ring. */
+.ui-disclosure {
+  overflow: clip;
+  overflow-clip-margin: calc(var(--focus-width) + var(--focus-offset));
+}
+.ui-disclosure-heading {
+  margin: 0;
+  font: inherit;
+}
+.ui-disclosure-heading .ui-button {
+  justify-content: flex-start;
+}
+.ui-disclosure-body {
+  padding-inline-start: calc(var(--space-1) + var(--control-line-height) + var(--control-gap));
+}
 /* LUN-11.107: a key combination. Each key is a surface, one text line high; the combination never breaks. */
 .ui-keys {
   display: inline-flex;

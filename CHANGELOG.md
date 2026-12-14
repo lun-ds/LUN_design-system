@@ -4,6 +4,7 @@ Every package of LUN (`@lun-ds/*`) has one version. A 0.x version may break on a
 
 ## 0.12.0 (unreleased)
 
+- **`Disclosure`, alpha (MD18, owner 2026-12-14; MAIND A5):** detail on request: a quiet line with the arrow before its name opens what stands under it, as LUN-9.9 grows. Replaces a raw `<details>` in an app.
 - **`onPress` on `StageTile` (MD17, owner 2026-12-14; MAIND A16):** the whole tile is one press, built as the web's project card: the title is the button, the tile takes the selected surface under pointer and focus, `tools` and `action` stay their own controls. `tools` now follow the title in the DOM.
 - **`step` on `WidgetPlot` (MD16, owner 2026-12-14; MAIND A13):** a stepped line, each value held up to the next one.
 - **`Keys`, alpha (MD15, owner 2026-12-14; MAIND A3, A17):** a key combination, each key a small surface, never broken across lines. `Button` takes `keys` (at its end, not part of its name); `StatusRow`'s `value` may be a node.
