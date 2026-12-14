@@ -14,14 +14,14 @@ Every component the repository holds and what the gate proves about it.
 |---|---|---|---|---|---|
 | ActionList | `ActionList` | stable | pass | pass | pass |
 | Alert | `Alert` | stable | pass | pass | pass |
-| AskBar | `parse`, `AskBar` | alpha | not run | not run | not run |
-| AskContext | `AskContext` | alpha | not run | not run | not run |
+| AskBar | `parse`, `AskBar` | alpha | pass | not run | pass |
+| AskContext | `AskContext` | alpha | pass | not run | pass |
 | Button | `Button`, `IconButton` | stable | pass | pass | pass |
 | CategoryDot | `CategoryDot` | stable | pass | pass | pass |
-| ChatTabs | `ChatTabs` | alpha | not run | not run | not run |
+| ChatTabs | `ChatTabs` | alpha | pass | not run | pass |
 | Checkbox | `Checkbox` | stable | pass | pass | pass |
 | ColorField | `ColorField` | alpha | pass | pass | pass |
-| Conversation | `Marker`, `Turn`, `TurnNote`, `TurnHead`, `Gist`, `Exchange`, `Made`, `Conversation` | alpha | not run | not run | not run |
+| Conversation | `Marker`, `Turn`, `TurnNote`, `TurnHead`, `Gist`, `Exchange`, `Made`, `Conversation` | alpha | pass | not run | pass |
 | DataTable | `DataTable` | stable | pass | pass | pass |
 | Disclosure | `Disclosure` | alpha | pass | not run | pass |
 | EmptyState | `EmptyState` | stable | pass | pass | pass |
@@ -31,7 +31,7 @@ Every component the repository holds and what the gate proves about it.
 | GraphList | `GraphList` | stable | pass | pass | pass |
 | Icon | `ICON_STROKE`, `iconUrl`, `isIconName`, `Icon` | stable | pass | pass | pass |
 | JobQueue | `JobQueue` | stable | pass | pass | pass |
-| Keys | `Keys` | alpha | not run | not run | not run |
+| Keys | `Keys` | alpha | pass | not run | pass |
 | MultiLine | `MultiLine` | beta | not run | not run | not run |
 | NumberField | `NumberField` | stable | pass | pass | pass |
 | OrientationCube | `OrientationCube` | stable | pass | pass | pass |

@@ -44,7 +44,7 @@ A message that stays until it is dealt with; the title says what happened. For a
 
 The Anchor that can also ask.
 
-`import { AskBar } from '@lun-ds/ui';` · LUN-17.28
+`import { AskBar } from '@lun-ds/ui';` · gallery page `ask-bar` · LUN-17.28
 
 | Prop | Type | Needed | Meaning |
 |---|---|---|---|
@@ -80,7 +80,7 @@ The Anchor that can also ask.
 
 What the first character of the field asks for.
 
-`import { parse } from '@lun-ds/ui';`
+`import { parse } from '@lun-ds/ui';` · gallery page `ask-bar`
 
 ## AskContext.tsx
 
@@ -88,7 +88,7 @@ What the first character of the field asks for.
 
 The line directly above the field of an asking `AskBar` (decision AK4): what goes with the question as chips, and how it is answered. The one icon at its end opens the choices in the card, on a ground of its own, taking their room from the conversation so that the card keeps its height; the first choice unfolds above the line, the second takes the place of the chips while it is open. The line is one line high, whatever the number of chips.
 
-`import { AskContext } from '@lun-ds/ui';`
+`import { AskContext } from '@lun-ds/ui';` · gallery page `ask-context`
 
 | Prop | Type | Needed | Meaning |
 |---|---|---|---|
@@ -158,7 +158,7 @@ Marks a category beside its label; the label carries the meaning, so the dot is 
 
 The open chats as folder tabs on the card of an `AskBar` (decision AK3): the chosen tab is a tongue of the card's ground that runs out into its conversation, set off by the card's shadow. The chosen one can be closed; an arrow stands at a side only while more tabs lie there; the plus for a new chat keeps its place at the end; a handle in the card's top edge changes the height of the conversation, the same for every chat, so that the tabs stay where they are. Closing a tab does not delete the chat.
 
-`import { ChatTabs } from '@lun-ds/ui';`
+`import { ChatTabs } from '@lun-ds/ui';` · gallery page `chat-tabs`
 
 | Prop | Type | Needed | Meaning |
 |---|---|---|---|
@@ -223,7 +223,7 @@ A colour chosen (LUN-11.104, LUN-11.1): the value as text in a recessed field wi
 
 The scrolling conversation of a chat (decision AK5): a log that keeps what is new at its foot, next to the field, and keeps its foot where it was when the card takes room from it. `follow` changes when something new arrives.
 
-`import { Conversation } from '@lun-ds/ui';`
+`import { Conversation } from '@lun-ds/ui';` · gallery page `conversation`
 
 | Prop | Type | Needed | Meaning |
 |---|---|---|---|
@@ -235,7 +235,7 @@ The scrolling conversation of a chat (decision AK5): a log that keeps what is ne
 
 Steps that belong together. Folding or unfolding it grows or shrinks it as a disclosure does (LUN-9.9).
 
-`import { Exchange } from '@lun-ds/ui';` · LUN-9.9
+`import { Exchange } from '@lun-ds/ui';` · gallery page `conversation` · LUN-9.9
 
 | Prop | Type | Needed | Meaning |
 |---|---|---|---|
@@ -246,7 +246,7 @@ Steps that belong together. Folding or unfolding it grows or shrinks it as a dis
 
 A folded step's words in one line, under its question; a press on it opens the exchange too (the question is the button for the keyboard).
 
-`import { Gist } from '@lun-ds/ui';`
+`import { Gist } from '@lun-ds/ui';` · gallery page `conversation`
 
 | Prop | Type | Needed | Meaning |
 |---|---|---|---|
@@ -257,7 +257,7 @@ A folded step's words in one line, under its question; a press on it opens the e
 
 What the assistant or a person made or changed: one row that names it and says where it stands. The thing itself is elsewhere.
 
-`import { Made } from '@lun-ds/ui';`
+`import { Made } from '@lun-ds/ui';` · gallery page `conversation`
 
 | Prop | Type | Needed | Meaning |
 |---|---|---|---|
@@ -270,7 +270,7 @@ What the assistant or a person made or changed: one row that names it and says w
 
 Who said it: a person's initials or the assistant's sign. `current` is inverted, `quiet` is on the selected surface, none is bare.
 
-`import { Marker } from '@lun-ds/ui';`
+`import { Marker } from '@lun-ds/ui';` · gallery page `conversation`
 
 | Prop | Type | Needed | Meaning |
 |---|---|---|---|
@@ -281,7 +281,7 @@ Who said it: a person's initials or the assistant's sign. `current` is inverted,
 
 One step: its marker, the line to the next step (`filled` once that one is done) and what was said.
 
-`import { Turn } from '@lun-ds/ui';`
+`import { Turn } from '@lun-ds/ui';` · gallery page `conversation`
 
 | Prop | Type | Needed | Meaning |
 |---|---|---|---|
@@ -294,7 +294,7 @@ One step: its marker, the line to the next step (`filled` once that one is done)
 
 What leads a step: the words, strong (`plain` for what follows, which is read), and the time as a footnote. With `onPress` it is the button that folds and unfolds the exchange (`expanded`), with a chevron unless `chevron` is false; the times stand under one another with or without it. `actions` (a menu, a check) stand at the line's end, outside the button.
 
-`import { TurnHead } from '@lun-ds/ui';`
+`import { TurnHead } from '@lun-ds/ui';` · gallery page `conversation`
 
 | Prop | Type | Needed | Meaning |
 |---|---|---|---|
@@ -311,7 +311,7 @@ What leads a step: the words, strong (`plain` for what follows, which is read), 
 
 A footnote of a conversation: a time, a name, who made it.
 
-`import { TurnNote } from '@lun-ds/ui';`
+`import { TurnNote } from '@lun-ds/ui';` · gallery page `conversation`
 
 | Prop | Type | Needed | Meaning |
 |---|---|---|---|
@@ -531,7 +531,7 @@ The queue of background jobs (LP2, LUN-12.47): one row per job on the block surf
 
 A key combination: each key is a small surface, one text line high, and the combination never breaks across lines (LUN-11.107). `keys` are the symbols or names as the product writes them ("⌘", "Shift", "S"); the order is the order of pressing. Read as the keys it shows, or by `label` ("Command S") where the symbols are not read well.
 
-`import { Keys } from '@lun-ds/ui';` · LUN-11.107
+`import { Keys } from '@lun-ds/ui';` · gallery page `keys` · LUN-11.107
 
 | Prop | Type | Needed | Meaning |
 |---|---|---|---|

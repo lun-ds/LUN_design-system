@@ -90,7 +90,7 @@
     "kind": "component",
     "module": "AskBar.tsx",
     "status": "alpha",
-    "gallery": null,
+    "gallery": "ask-bar",
     "purpose": "The Anchor that can also ask.",
     "rules": [
       "LUN-17.28"
@@ -265,7 +265,7 @@
     "kind": "function",
     "module": "AskBar.tsx",
     "status": "beta",
-    "gallery": null,
+    "gallery": "ask-bar",
     "purpose": "What the first character of the field asks for.",
     "rules": [],
     "props": []
@@ -275,7 +275,7 @@
     "kind": "component",
     "module": "AskContext.tsx",
     "status": "alpha",
-    "gallery": null,
+    "gallery": "ask-context",
     "purpose": "The line directly above the field of an asking `AskBar` (decision AK4): what goes with the question as chips, and how it is answered. The one icon at its end opens the choices in the card, on a ground of its own, taking their room from the conversation so that the card keeps its height; the first choice unfolds above the line, the second takes the place of the chips while it is open. The line is one line high, whatever the number of chips.",
     "rules": [],
     "props": [
@@ -495,7 +495,7 @@
     "kind": "component",
     "module": "ChatTabs.tsx",
     "status": "alpha",
-    "gallery": null,
+    "gallery": "chat-tabs",
     "purpose": "The open chats as folder tabs on the card of an `AskBar` (decision AK3): the chosen tab is a tongue of the card's ground that runs out into its conversation, set off by the card's shadow. The chosen one can be closed; an arrow stands at a side only while more tabs lie there; the plus for a new chat keeps its place at the end; a handle in the card's top edge changes the height of the conversation, the same for every chat, so that the tabs stay where they are. Closing a tab does not delete the chat.",
     "rules": [],
     "props": [
@@ -729,7 +729,7 @@
     "kind": "component",
     "module": "Conversation.tsx",
     "status": "alpha",
-    "gallery": null,
+    "gallery": "conversation",
     "purpose": "The scrolling conversation of a chat (decision AK5): a log that keeps what is new at its foot, next to the field, and keeps its foot where it was when the card takes room from it. `follow` changes when something new arrives.",
     "rules": [],
     "props": [
@@ -758,7 +758,7 @@
     "kind": "component",
     "module": "Conversation.tsx",
     "status": "beta",
-    "gallery": null,
+    "gallery": "conversation",
     "purpose": "Steps that belong together. Folding or unfolding it grows or shrinks it as a disclosure does (LUN-9.9).",
     "rules": [
       "LUN-9.9"
@@ -783,7 +783,7 @@
     "kind": "component",
     "module": "Conversation.tsx",
     "status": "beta",
-    "gallery": null,
+    "gallery": "conversation",
     "purpose": "A folded step's words in one line, under its question; a press on it opens the exchange too (the question is the button for the keyboard).",
     "rules": [],
     "props": [
@@ -806,7 +806,7 @@
     "kind": "component",
     "module": "Conversation.tsx",
     "status": "beta",
-    "gallery": null,
+    "gallery": "conversation",
     "purpose": "What the assistant or a person made or changed: one row that names it and says where it stands. The thing itself is elsewhere.",
     "rules": [],
     "props": [
@@ -841,7 +841,7 @@
     "kind": "component",
     "module": "Conversation.tsx",
     "status": "beta",
-    "gallery": null,
+    "gallery": "conversation",
     "purpose": "Who said it: a person's initials or the assistant's sign. `current` is inverted, `quiet` is on the selected surface, none is bare.",
     "rules": [],
     "props": [
@@ -864,7 +864,7 @@
     "kind": "component",
     "module": "Conversation.tsx",
     "status": "beta",
-    "gallery": null,
+    "gallery": "conversation",
     "purpose": "One step: its marker, the line to the next step (`filled` once that one is done) and what was said.",
     "rules": [],
     "props": [
@@ -899,7 +899,7 @@
     "kind": "component",
     "module": "Conversation.tsx",
     "status": "beta",
-    "gallery": null,
+    "gallery": "conversation",
     "purpose": "What leads a step: the words, strong (`plain` for what follows, which is read), and the time as a footnote. With `onPress` it is the button that folds and unfolds the exchange (`expanded`), with a chevron unless `chevron` is false; the times stand under one another with or without it. `actions` (a menu, a check) stand at the line's end, outside the button.",
     "rules": [],
     "props": [
@@ -958,7 +958,7 @@
     "kind": "component",
     "module": "Conversation.tsx",
     "status": "beta",
-    "gallery": null,
+    "gallery": "conversation",
     "purpose": "A footnote of a conversation: a time, a name, who made it.",
     "rules": [],
     "props": [
@@ -1600,7 +1600,7 @@
     "kind": "component",
     "module": "Keys.tsx",
     "status": "alpha",
-    "gallery": null,
+    "gallery": "keys",
     "purpose": "A key combination: each key is a small surface, one text line high, and the combination never breaks across lines (LUN-11.107). `keys` are the symbols or names as the product writes them (\"⌘\", \"Shift\", \"S\"); the order is the order of pressing. Read as the keys it shows, or by `label` (\"Command S\") where the symbols are not read well.",
     "rules": [
       "LUN-11.107"

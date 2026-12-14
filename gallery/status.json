@@ -15,6 +15,14 @@
       "axe": "pass",
       "keyboard": "pass"
     },
+    "ask-bar": {
+      "axe": "pass",
+      "keyboard": "pass"
+    },
+    "ask-context": {
+      "axe": "pass",
+      "keyboard": "pass"
+    },
     "button": {
       "keyboard": "pass",
       "axe": "pass",
@@ -24,6 +32,10 @@
       "keyboard": "pass",
       "axe": "pass",
       "screenshot": "pass"
+    },
+    "chat-tabs": {
+      "axe": "pass",
+      "keyboard": "pass"
     },
     "checkbox": {
       "keyboard": "pass",
@@ -40,6 +52,10 @@
       "screenshot": "pass",
       "keyboard": "pass"
     },
+    "conversation": {
+      "axe": "pass",
+      "keyboard": "pass"
+    },
     "data-table": {
       "axe": "pass",
       "screenshot": "pass",
@@ -47,6 +63,10 @@
     },
     "dialog-host": {
       "screenshot": "pass",
+      "axe": "pass",
+      "keyboard": "pass"
+    },
+    "disclosure": {
       "axe": "pass",
       "keyboard": "pass"
     },
@@ -88,6 +108,10 @@
     "job-queue": {
       "axe": "pass",
       "screenshot": "pass",
+      "keyboard": "pass"
+    },
+    "keys": {
+      "axe": "pass",
       "keyboard": "pass"
     },
     "number-field": {
