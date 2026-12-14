@@ -245,7 +245,7 @@ export function InspectorFrame({
  * Inspector opened.
  */
 export function useInspectorPane({
-  mode,
+  mode: chosen,
   sectionIds,
   enabled = true,
   initialOpen = false,
@@ -259,6 +259,9 @@ export function useInspectorPane({
   initialOpen?: boolean;
 }) {
   const [inspected, setInspected] = useState(initialOpen);
+  // LUN-12.5: in a window too narrow for it Fixed mode acts as Peek mode; the user's choice (LUN-12.17) stays as it was.
+  const [fits, setFits] = useState(true);
+  const mode: InspectorMode = chosen === 'fixed' && !fits ? 'peek' : chosen;
   const [sectionId, setSectionId] = useState<string | null>(null);
   const [focusRequest, setFocusRequest] = useState(0);
   const [jumpRequest, setJumpRequest] = useState(0);
@@ -288,6 +291,27 @@ export function useInspectorPane({
     },
     [],
   );
+  useLayoutEffect(() => {
+    const shell = composite.current?.closest<HTMLElement>('.shell');
+    if (chosen !== 'fixed' || !shell) {
+      setFits(true);
+      return;
+    }
+    const measure = () => {
+      // What the shell needs for Fixed mode: both insets and the Inspector, and a Workspace of two Inspector widths between them.
+      const probe = document.createElement('div');
+      probe.style.cssText =
+        'position:absolute;visibility:hidden;width:calc(var(--workspace-inset) + var(--workspace-inspected-inset) + var(--stage-column-min))';
+      shell.append(probe);
+      const need = probe.getBoundingClientRect().width;
+      probe.remove();
+      setFits(shell.getBoundingClientRect().width >= need);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(shell);
+    return () => observer.disconnect();
+  }, [chosen]);
   const activeId = sectionIds.includes(sectionId ?? '') ? sectionId : (sectionIds[0] ?? null);
   const expanded = sectionIds.length > 0 && (mode === 'fixed' || inspected);
   const workArea = () =>

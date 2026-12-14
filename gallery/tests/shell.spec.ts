@@ -898,3 +898,38 @@ test.describe('Global commands over a Dialog (LUN-12.39)', () => {
     await expectAccessible(page);
   });
 });
+
+test.describe('The shell in a small window (LUN-12.5, MAIND A14)', () => {
+  test('Fixed mode acts as Peek mode where the Workspace would be left too narrow, and is fixed again beyond', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 640 });
+    await open(page, 'workspace-fixed', 'm');
+    const shell = page.locator('.shell');
+    await expect(shell).toHaveAttribute('data-inspector-mode', 'fixed');
+    await expect(page.locator('.shell-inspector-frame')).toBeVisible();
+    await page.setViewportSize({ width: 640, height: 640 });
+    await expect(shell).toHaveAttribute('data-inspector-mode', 'peek');
+    await expect(page.locator('.shell-inspector-frame')).toBeHidden();
+    // The Inspector is still there to open, over the Workspace: the section's icon shows it.
+    await page.getByRole('navigation', { name: 'Sections' }).getByRole('button').first().click();
+    await expect(page.locator('.shell-inspector-frame')).toBeVisible();
+    await page.setViewportSize({ width: 1280, height: 640 });
+    await expect(shell).toHaveAttribute('data-inspector-mode', 'fixed');
+  });
+
+  test('the Peek scrolls its icons in a low window and keeps the commit and the trash in sight', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 800, height: 210 });
+    await open(page, 'workspace-closed', 'm');
+    const area = page.locator('.shell-peek-scroll');
+    const facts = await area.evaluate((element) => ({
+      scrolls: element.scrollHeight > element.clientHeight,
+      foot: document.querySelector('.shell-peek-foot')!.getBoundingClientRect().bottom,
+    }));
+    expect(facts.scrolls).toBe(true);
+    expect(facts.foot).toBeLessThanOrEqual(210);
+    await expect(area).toHaveAttribute('data-below', 'true');
+  });
+});

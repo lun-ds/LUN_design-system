@@ -3,6 +3,7 @@ import { Checkbox } from '../Checkbox';
 import { Button, IconButton } from '../Button';
 import { Icon, type IconName } from '../Icon';
 import { DialogTrigger, Popover } from '../overlays';
+import { useScrollEdges } from './scroll-edges';
 import { withDividers } from './dividers';
 
 export type PeekSection = { id: string; label: string; icon: IconName };
@@ -122,59 +123,69 @@ export function PeekFrame({
   onLeave?: () => void;
   onSelect?: (id: string, focus: boolean) => void;
 }) {
+  // The icons and actions scroll when the window is too low for them; the commit and the trash keep their place.
+  const { scroller, beyond, measure } = useScrollEdges();
   return (
     <div className="shell-peek">
-      {sections.length > 0 && (
-        <nav className="shell-peek-group" aria-label={navLabel}>
-          {sections.map((section) => (
-            <span
-              className="shell-section-icon"
-              key={section.id}
-              onMouseEnter={() => onEnter?.(section.id)}
-              onMouseLeave={onLeave}
-            >
-              <IconButton
-                icon={section.icon}
-                label={section.label}
-                variant={open && section.id === selectedId ? 'solid' : 'text'}
-                onFocus={() => onSelect?.(section.id, false)}
-                onPress={() => onSelect?.(section.id, true)}
-              />
-              {open && section.id === selectedId && (
-                <span className="shell-section-line" aria-hidden="true">
-                  <span
-                    className="shell-section-progress"
-                    style={{ transform: `scaleY(${progress[section.id] ?? 1})` }}
-                  />
-                </span>
-              )}
-              {chargingId === section.id && (
-                <span className="shell-section-line shell-section-charge" aria-hidden="true">
-                  <span className="shell-section-progress" />
-                </span>
-              )}
-            </span>
-          ))}
-        </nav>
-      )}
-      {slots.actions.length > 0 && (
-        <div className="shell-peek-group" role="toolbar" aria-label={toolbarLabel}>
-          {withDividers(slots.actions, (action) =>
-            action.choices ? (
-              <PeekChoices key={action.id} action={action} />
-            ) : (
-              <IconButton
-                key={action.id}
-                icon={action.icon}
-                label={action.label}
-                variant="text"
-                isPending={action.pending}
-                onPress={action.run}
-              />
-            ),
-          )}
-        </div>
-      )}
+      <div
+        ref={scroller}
+        className="shell-peek-scroll"
+        data-above={beyond.above || undefined}
+        data-below={beyond.below || undefined}
+        onScroll={measure}
+      >
+        {sections.length > 0 && (
+          <nav className="shell-peek-group" aria-label={navLabel}>
+            {sections.map((section) => (
+              <span
+                className="shell-section-icon"
+                key={section.id}
+                onMouseEnter={() => onEnter?.(section.id)}
+                onMouseLeave={onLeave}
+              >
+                <IconButton
+                  icon={section.icon}
+                  label={section.label}
+                  variant={open && section.id === selectedId ? 'solid' : 'text'}
+                  onFocus={() => onSelect?.(section.id, false)}
+                  onPress={() => onSelect?.(section.id, true)}
+                />
+                {open && section.id === selectedId && (
+                  <span className="shell-section-line" aria-hidden="true">
+                    <span
+                      className="shell-section-progress"
+                      style={{ transform: `scaleY(${progress[section.id] ?? 1})` }}
+                    />
+                  </span>
+                )}
+                {chargingId === section.id && (
+                  <span className="shell-section-line shell-section-charge" aria-hidden="true">
+                    <span className="shell-section-progress" />
+                  </span>
+                )}
+              </span>
+            ))}
+          </nav>
+        )}
+        {slots.actions.length > 0 && (
+          <div className="shell-peek-group" role="toolbar" aria-label={toolbarLabel}>
+            {withDividers(slots.actions, (action) =>
+              action.choices ? (
+                <PeekChoices key={action.id} action={action} />
+              ) : (
+                <IconButton
+                  key={action.id}
+                  icon={action.icon}
+                  label={action.label}
+                  variant="text"
+                  isPending={action.pending}
+                  onPress={action.run}
+                />
+              ),
+            )}
+          </div>
+        )}
+      </div>
       {/* Two slots that keep their place: the commit never moves when the trash comes or goes (LUN-12.15). */}
       <div className="shell-peek-foot">
         <div className="shell-peek-slot">

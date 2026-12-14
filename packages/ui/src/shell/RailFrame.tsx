@@ -15,6 +15,7 @@ import { ProgressRing } from '../ProgressRing';
 import { Splitter } from '../Splitter';
 import { FlowLine } from '../Stepper';
 import { useShellDialogs } from './DialogHost';
+import { useScrollEdges } from './scroll-edges';
 import { withDividers } from './dividers';
 
 /** A Rail item navigates (LUN-12.6); only a Stage it leads to can commit. */
@@ -133,25 +134,7 @@ export function RailFrame(props: RailFrameProps) {
   const home = props.mandatory ? null : props.home;
   const leave = props.mandatory ? null : props.leave;
   const nav = useRef<HTMLElement>(null);
-  const scroller = useRef<HTMLDivElement>(null);
-  // what lies beyond the scrolling part's edges, so those edges fade.
-  const [beyond, setBeyond] = useState({ above: false, below: false });
-  const measure = () => {
-    const area = scroller.current;
-    if (!area) return;
-    const above = area.scrollTop > 0;
-    const below = area.scrollTop + area.clientHeight < area.scrollHeight - 1;
-    setBeyond((was) => (was.above === above && was.below === below ? was : { above, below }));
-  };
-  useLayoutEffect(() => {
-    const area = scroller.current;
-    if (!area) return;
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(area);
-    for (const child of Array.from(area.children)) observer.observe(child);
-    return () => observer.disconnect();
-  });
+  const { scroller, beyond, measure } = useScrollEdges();
   const uid = useId();
   const over = useShellDialogs()?.over ?? null;
   const globalBox = useRef<HTMLDivElement>(null);
