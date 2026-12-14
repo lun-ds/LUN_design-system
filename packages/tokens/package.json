@@ -1,6 +1,6 @@
 {
   "name": "@lun-ds/tokens",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "description": "LUN design tokens for every medium as CSS custom properties, with the bundled font.",
   "license": "Apache-2.0 AND OFL-1.1",
   "type": "module",

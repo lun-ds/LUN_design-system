@@ -1,6 +1,6 @@
 {
   "name": "@lun-ds/rules",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "description": "The LUN design rules as Markdown for people and AI agents, with a machine-readable index.",
   "license": "CC-BY-4.0",
   "type": "module",
