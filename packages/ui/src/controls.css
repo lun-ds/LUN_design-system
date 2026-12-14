@@ -16,6 +16,8 @@
   font-weight: var(--weight-medium);
   line-height: var(--control-line-height);
   cursor: pointer;
+  /* A link drawn as a button (`href`). */
+  text-decoration: none;
   white-space: nowrap;
   transition: box-shadow var(--dur-state) var(--ease-std);
 }

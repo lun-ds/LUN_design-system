@@ -337,6 +337,7 @@
     "gallery": "button",
     "purpose": "",
     "rules": [
+      "LUN-11.15",
       "LUN-11.77"
     ],
     "props": [
@@ -369,6 +370,30 @@
         "required": false,
         "type": "boolean",
         "doc": "A text longer than the button's maximum width is cut with an ellipsis instead of wrapping."
+      },
+      {
+        "name": "href",
+        "required": false,
+        "type": "string",
+        "doc": "Where it leads: it is then a link, drawn as the button is (LUN-11.15) and read as a link; it navigates and never submits. `target`, `rel` and `download` are the link's own. A link has no `isPending`."
+      },
+      {
+        "name": "target",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "rel",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "download",
+        "required": false,
+        "type": "string | boolean",
+        "doc": ""
       }
     ]
   },
@@ -380,6 +405,7 @@
     "gallery": "button",
     "purpose": "",
     "rules": [
+      "LUN-11.15",
       "LUN-11.77"
     ],
     "props": [
@@ -387,6 +413,30 @@
         "name": "className",
         "required": false,
         "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "href",
+        "required": false,
+        "type": "string",
+        "doc": "Where it leads: it is then a link, drawn as the button is (LUN-11.15) and read as a link; it navigates and never submits. `target`, `rel` and `download` are the link's own. A link has no `isPending`."
+      },
+      {
+        "name": "target",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "rel",
+        "required": false,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "download",
+        "required": false,
+        "type": "string | boolean",
         "doc": ""
       },
       {

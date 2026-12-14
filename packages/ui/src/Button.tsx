@@ -1,5 +1,7 @@
 import {
   Button as AriaButton,
+  Link as AriaLink,
+  type LinkProps as AriaLinkProps,
   Tooltip,
   TooltipTrigger,
   type ButtonProps as AriaButtonProps,
@@ -16,7 +18,29 @@ export type ButtonProps = Omit<AriaButtonProps, 'className'> & {
   iconEnd?: IconName;
   /** A text longer than the button's maximum width is cut with an ellipsis instead of wrapping. */
   truncate?: boolean;
+  /**
+   * Where it leads: it is then a link, drawn as the button is (LUN-11.15) and read as a link; it navigates and never submits.
+   * `target`, `rel` and `download` are the link's own. A link has no `isPending`.
+   */
+  href?: string;
+  target?: string;
+  rel?: string;
+  download?: boolean | string;
 };
+
+/** What only a button has: a link does not take it. */
+const BUTTON_ONLY = [
+  'isPending',
+  'type',
+  'form',
+  'formAction',
+  'formEncType',
+  'formMethod',
+  'formNoValidate',
+  'formTarget',
+  'name',
+  'value',
+];
 
 export function Button({
   variant = 'ghost',
@@ -29,6 +53,30 @@ export function Button({
 }: ButtonProps) {
   // A text of its own gets a place of its own, so that it can wrap or be cut; anything else is drawn as it is given.
   const labelled = typeof children !== 'function' && (icon || iconEnd || isText(children));
+  const content = labelled ? (
+    <>
+      {icon && <Icon name={icon} />}
+      <span className="ui-button-label">{children}</span>
+      {iconEnd && <Icon name={iconEnd} />}
+    </>
+  ) : (
+    children
+  );
+  if (props.href !== undefined) {
+    const link = Object.fromEntries(
+      Object.entries(props).filter(([name]) => !BUTTON_ONLY.includes(name)),
+    ) as AriaLinkProps;
+    return (
+      <AriaLink
+        {...link}
+        className={`ui-button ${className}`}
+        data-variant={variant}
+        data-truncate={truncate || undefined}
+      >
+        {content as AriaLinkProps['children']}
+      </AriaLink>
+    );
+  }
   return (
     <AriaButton
       {...props}
@@ -36,15 +84,7 @@ export function Button({
       data-variant={variant}
       data-truncate={truncate || undefined}
     >
-      {labelled ? (
-        <>
-          {icon && <Icon name={icon} />}
-          <span className="ui-button-label">{children}</span>
-          {iconEnd && <Icon name={iconEnd} />}
-        </>
-      ) : (
-        children
-      )}
+      {content}
     </AriaButton>
   );
 }

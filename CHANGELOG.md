@@ -4,6 +4,7 @@ Every package of LUN (`@lun-ds/*`) has one version. A 0.x version may break on a
 
 ## 0.12.0 (unreleased)
 
+- **`href` on `Button` and `IconButton` (MD14, owner 2026-12-14; MAIND A6):** with `href` (and `target`, `rel`, `download`) they render a link drawn as the button is; a link never submits and takes no `isPending`. Without `href` nothing changes.
 - **The shell in a small window (MD13, owner 2026-12-14; MAIND A14):** `useInspectorPane` answers with the mode that acts: where the window is too narrow for Fixed mode the Inspector acts as in Peek mode (`pane.mode`, which products already pass to `ShellFrame`) and is fixed again beyond; the user's choice is untouched. The Peek's icons and actions scroll in a low window, with the Rail's fading edges, and the commit and the trash keep their place.
 - **Touch (MD12, owner 2026-12-14; MAIND A15):** `@lun-ds/ui` has no touch size of its own. LUN-17.4 no longer claims 44 px on touch for the desktop profile, which no package did; devices and the web keep theirs.
 - **A Dialog never covers a global command (MD11, owner 2026-12-14; MAIND A2):** `RailFootItem` takes `global` (starting or stopping a run, an emergency stop, LUN-12.39). While a `DialogHost` Dialog is open, those items stand over its scrim at their place on a card of their own and are the last stop of the Dialog's Tab ring; pressing one does not dismiss the Dialog. `Dialog` takes `over` for what stands over the scrim. Items without `global` behave as before.

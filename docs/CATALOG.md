@@ -107,7 +107,7 @@ The line directly above the field of an asking `AskBar` (decision AK4): what goe
 
 _No description yet._
 
-`import { Button } from '@lun-ds/ui';` · gallery page `button` · LUN-11.77
+`import { Button } from '@lun-ds/ui';` · gallery page `button` · LUN-11.15, LUN-11.77
 
 | Prop | Type | Needed | Meaning |
 |---|---|---|---|
@@ -116,16 +116,24 @@ _No description yet._
 | `icon` | `IconName` |  | An icon before the text. |
 | `iconEnd` | `IconName` |  | An icon after the text. |
 | `truncate` | `boolean` |  | A text longer than the button's maximum width is cut with an ellipsis instead of wrapping. |
+| `href` | `string` |  | Where it leads: it is then a link, drawn as the button is (LUN-11.15) and read as a link; it navigates and never submits. `target`, `rel` and `download` are the link's own. A link has no `isPending`. |
+| `target` | `string` |  |  |
+| `rel` | `string` |  |  |
+| `download` | `string \| boolean` |  |  |
 
 ### `IconButton` (component, stable)
 
 _No description yet._
 
-`import { IconButton } from '@lun-ds/ui';` · gallery page `button` · LUN-11.77
+`import { IconButton } from '@lun-ds/ui';` · gallery page `button` · LUN-11.15, LUN-11.77
 
 | Prop | Type | Needed | Meaning |
 |---|---|---|---|
 | `className` | `string` |  |  |
+| `href` | `string` |  | Where it leads: it is then a link, drawn as the button is (LUN-11.15) and read as a link; it navigates and never submits. `target`, `rel` and `download` are the link's own. A link has no `isPending`. |
+| `target` | `string` |  |  |
+| `rel` | `string` |  |  |
+| `download` | `string \| boolean` |  |  |
 | `variant` | `"ghost" \| "primary" \| "solid" \| "danger" \| "text" \| "floating"` |  | How important the action is (`primary`, `solid`, `danger`) or, for a quiet one, where it stands (LUN-11.77). |
 | `label` | `string` | yes |  |
 | `icon` | `IconName` | yes |  |

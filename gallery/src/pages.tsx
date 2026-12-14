@@ -575,6 +575,22 @@ const SPECIMENS: { id: string; specimens: Specimen[] }[] = [
         },
       },
       {
+        label: 'a link drawn as a button (href): read as a link, never submits',
+        cells: {
+          rest: () => (
+            <div className="ui-actions">
+              <Button href="#guide" iconEnd="arrow-right">
+                Open the guide
+              </Button>
+              <Button href="#guide" variant="text">
+                Guide
+              </Button>
+              <IconButton href="#guide" icon="arrow-right" label="Open the guide" />
+            </div>
+          ),
+        },
+      },
+      {
         label: 'long text: wraps, or is cut',
         cells: {
           rest: () => (
