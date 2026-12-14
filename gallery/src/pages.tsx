@@ -2164,7 +2164,12 @@ const SPECIMENS: { id: string; specimens: Specimen[] }[] = [
               </StatusList>
             ))}
           </StageTile>
-          <StageTile title="Reviews">
+          <StageTile
+            title="Reviews"
+            onPress={noop}
+            tools={<IconButton icon="pencil" label="Edit" variant="text" />}
+            action={<Button variant="text">Share</Button>}
+          >
             <StatusList>
               <StatusRow label="Waiting" value="2" />
             </StatusList>

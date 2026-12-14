@@ -4,6 +4,7 @@ Every package of LUN (`@lun-ds/*`) has one version. A 0.x version may break on a
 
 ## 0.12.0 (unreleased)
 
+- **`onPress` on `StageTile` (MD17, owner 2026-12-14; MAIND A16):** the whole tile is one press, built as the web's project card: the title is the button, the tile takes the selected surface under pointer and focus, `tools` and `action` stay their own controls. `tools` now follow the title in the DOM.
 - **`step` on `WidgetPlot` (MD16, owner 2026-12-14; MAIND A13):** a stepped line, each value held up to the next one.
 - **`Keys`, alpha (MD15, owner 2026-12-14; MAIND A3, A17):** a key combination, each key a small surface, never broken across lines. `Button` takes `keys` (at its end, not part of its name); `StatusRow`'s `value` may be a node.
 - **`href` on `Button` and `IconButton` (MD14, owner 2026-12-14; MAIND A6):** with `href` (and `target`, `rel`, `download`) they render a link drawn as the button is; a link never submits and takes no `isPending`. Without `href` nothing changes.

@@ -1614,9 +1614,9 @@ Many items with the same facts (LUN-17.10). What is shown, and adding to it, are
 
 ### `StageTile` (component, stable)
 
-One block among equal blocks: white with the card shadow (LUN-5.4). A title, a help text and an icon say what it is; `action` stands at the tile's bottom edge, always in the same place. `span="all"` takes the whole row. A card of a board is a tile too.
+One block among equal blocks: white with the card shadow (LUN-5.4). A title, a help text and an icon say what it is; `action` stands at the tile's bottom edge, always in the same place. `span="all"` takes the whole row. A card of a board is a tile too. With `onPress` the whole tile is one press, as a project card is one link (LUN-18.9): the title is its button, so a screen reader hears one control named by the title, and its surface covers the tile. `tools` and `action` stay controls of their own, above it.
 
-`import { StageTile } from '@lun-ds/ui';` · gallery page `stage-tiles` · LUN-5.4
+`import { StageTile } from '@lun-ds/ui';` · gallery page `stage-tiles` · LUN-18.9, LUN-5.4
 
 | Prop | Type | Needed | Meaning |
 |---|---|---|---|
@@ -1628,6 +1628,7 @@ One block among equal blocks: white with the card shadow (LUN-5.4). A title, a h
 | `preview` | `ReactNode` |  | what the tile stands for, scaled into a 16:9 well above the title (a screen, a page). It takes no pointer. |
 | `mark` | `string` |  | a short word after the title, for example "editable". |
 | `tools` | `ReactNode` |  | small icon buttons in the corner of the preview (edit, share). |
+| `onPress` | `(() => void)` |  | The tile as a whole is pressed (open it, pick it). It needs a `title`, which names the press. |
 | `children` | `ReactNode` |  |  |
 
 ### `StageTiles` (component, stable)

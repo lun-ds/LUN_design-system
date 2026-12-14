@@ -4607,8 +4607,9 @@
     "module": "templates/StageTiles.tsx",
     "status": "stable",
     "gallery": "stage-tiles",
-    "purpose": "One block among equal blocks: white with the card shadow (LUN-5.4). A title, a help text and an icon say what it is; `action` stands at the tile's bottom edge, always in the same place. `span=\"all\"` takes the whole row. A card of a board is a tile too.",
+    "purpose": "One block among equal blocks: white with the card shadow (LUN-5.4). A title, a help text and an icon say what it is; `action` stands at the tile's bottom edge, always in the same place. `span=\"all\"` takes the whole row. A card of a board is a tile too. With `onPress` the whole tile is one press, as a project card is one link (LUN-18.9): the title is its button, so a screen reader hears one control named by the title, and its surface covers the tile. `tools` and `action` stay controls of their own, above it.",
     "rules": [
+      "LUN-18.9",
       "LUN-5.4"
     ],
     "props": [
@@ -4659,6 +4660,12 @@
         "required": false,
         "type": "ReactNode",
         "doc": "small icon buttons in the corner of the preview (edit, share)."
+      },
+      {
+        "name": "onPress",
+        "required": false,
+        "type": "(() => void)",
+        "doc": "The tile as a whole is pressed (open it, pick it). It needs a `title`, which names the press."
       },
       {
         "name": "children",
