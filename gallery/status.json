@@ -149,6 +149,10 @@
       "screenshot": "pass",
       "keyboard": "pass"
     },
+    "pick-list": {
+      "axe": "pass",
+      "keyboard": "pass"
+    },
     "player": {
       "axe": "pass",
       "screenshot": "pass",

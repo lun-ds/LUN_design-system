@@ -949,6 +949,26 @@
   outline: var(--focus-width) solid var(--focus-ring);
   outline-offset: calc(var(--focus-offset) * -1);
 }
+/* Rows of which one stays chosen (LUN-11.109): the action row's measures, the chosen one inverted as a segment is, no arrow. */
+.ui-pick {
+  display: flex;
+  flex-direction: column;
+  outline: none;
+}
+.ui-pick-row[data-selected] {
+  background: var(--control-on);
+  color: var(--control-on-ink);
+}
+.ui-pick-row[data-selected] .ui-icon,
+.ui-pick-row[data-selected] .ui-action-description {
+  color: var(--control-on-ink);
+}
+@media (forced-colors: active) {
+  .ui-pick-row[data-selected] {
+    background: Highlight;
+    color: HighlightText;
+  }
+}
 /* The segmented control (LUN-11.30): segments that touch, a control high, all as wide as the widest; the chosen one inverts. At rest
    the row stands on nothing (LUN-11.85), or floats as a floating button does; never on a track. */
 .ui-segmented {

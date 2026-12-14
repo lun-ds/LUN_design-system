@@ -5,6 +5,7 @@ import {
   Button,
   CategoryDot,
   Disclosure,
+  PickList,
   Keys,
   Checkbox,
   ColorField,
@@ -549,6 +550,48 @@ function templateSpecimens(name: string, content: (empty: boolean) => ReactNode)
   return [
     { label: name, wide: true, cells: { rest: () => content(false), empty: () => content(true) } },
   ];
+}
+
+const DEVICES = [
+  {
+    id: 'cam',
+    label: 'Camera 1',
+    description: 'Connected',
+    icon: 'camera' as const,
+    driver: '2.4.1',
+  },
+  {
+    id: 'mic',
+    label: 'Microphone',
+    description: 'Connected',
+    icon: 'microphone' as const,
+    driver: '1.9.0',
+  },
+  {
+    id: 'gpu',
+    label: 'Graphics card',
+    description: 'In use',
+    icon: 'cpu' as const,
+    driver: '551.2',
+  },
+];
+
+function PickDemo() {
+  const [id, setId] = useState<string | null>('cam');
+  const device = DEVICES.find((entry) => entry.id === id);
+  return (
+    <div
+      style={{ display: 'grid', gridTemplateColumns: '240px 1fr', gap: 24, alignItems: 'start' }}
+    >
+      <PickList label="Devices" items={DEVICES} value={id} onChange={setId} />
+      {device && (
+        <StatusList>
+          <StatusRow label="Device" value={device.label} />
+          <StatusRow label="Driver" value={device.driver} />
+        </StatusList>
+      )}
+    </div>
+  );
 }
 
 const SPECIMENS: { id: string; specimens: Specimen[] }[] = [
@@ -1729,6 +1772,15 @@ const SPECIMENS: { id: string; specimens: Specimen[] }[] = [
             </div>
           ),
         },
+      },
+    ],
+  },
+  {
+    id: 'pick-list',
+    specimens: [
+      {
+        label: 'A list and its detail: the chosen row is inverted, the detail follows it',
+        cells: { rest: () => <PickDemo /> },
       },
     ],
   },

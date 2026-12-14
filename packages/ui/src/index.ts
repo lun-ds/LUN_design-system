@@ -19,6 +19,7 @@ export * from './SegmentedControl';
 export * from './RowGroup';
 export type { SignSide } from './choice';
 export * from './ActionList';
+export * from './PickList';
 export * from './Tabs';
 export { Stepper } from './Stepper';
 export * from './CategoryDot';

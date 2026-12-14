@@ -106,6 +106,10 @@ export const LEVELS: Record<Level, Record<string, Entry>> = {
       purpose:
         'Detail on request: a quiet line with an arrow that opens what stands under it. Alpha.',
     },
+    PickList: {
+      theme: 'Lists',
+      purpose: 'Rows of which one stays chosen, inverted: the list beside a detail. Alpha.',
+    },
     ActionList: { theme: 'Actions and steps', purpose: 'Rows that each start one action.' },
     Stepper: { theme: 'Actions and steps', purpose: 'The steps of one task, joined by one line.' },
     overlays: { theme: 'Layers', purpose: 'Dialog, popover and menu: what opens over the view.' },

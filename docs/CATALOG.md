@@ -4,7 +4,7 @@
 
 Read this before you write a component: if one of these does the job, use it. Ask before adding one ([AGENTS.md](../AGENTS.md)). Rules are cited by id in `ai/`; the machine-readable form is [catalog.json](catalog.json).
 
-149 exports. Status: `stable` when the gallery proves it (axe, screenshot, keyboard), else `beta`; `alpha` for a part built in the Lab for a product to try. Props a component takes over from React or react-aria-components are not listed.
+150 exports. Status: `stable` when the gallery proves it (axe, screenshot, keyboard), else `beta`; `alpha` for a part built in the Lab for a product to try. Props a component takes over from React or react-aria-components are not listed.
 
 ## ActionList.tsx
 
@@ -674,6 +674,21 @@ A person in a list (PS1, LUN-11.102): initials or image, the name and the role i
 | `image` | `string` |  | The person's picture; without it the initials stand. |
 | `selected` | `boolean` |  |  |
 | `onPress` | `() => void` | yes |  |
+
+## PickList.tsx
+
+### `PickList` (component, alpha)
+
+Rows of which one is chosen and stays chosen (LUN-11.109): the list of a list and detail, a device, a node, a file. The chosen row is inverted, the pointer gives another the selected surface, and no row has an arrow, which would say it acts (LUN-11.63). Built on a React Aria ListBox: the arrows, Home, End and the first letters move and choose, as the detail beside a list follows it, and the list is one stop of Tab. `value` is the id of the chosen row, or null while none is. Controlled: a press calls `onChange`. A row's description is part of its accessible name. Without items it renders nothing: the caller shows an EmptyState.
+
+`import { PickList } from '@lun-ds/ui';` · gallery page `pick-list` · LUN-11.109, LUN-11.63
+
+| Prop | Type | Needed | Meaning |
+|---|---|---|---|
+| `label` | `string` | yes |  |
+| `items` | `readonly PickItem[]` | yes |  |
+| `value` | `string \| null` | yes |  |
+| `onChange` | `(id: string) => void` | yes |  |
 
 ## Player.tsx
 

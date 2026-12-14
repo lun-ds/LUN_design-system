@@ -8,7 +8,7 @@ Every component the repository holds and what the gate proves about it.
 - **beta**: in `@lun-ds/ui`, but one of those checks fails, is known to fail (axe, listed in `gallery/test-support/known.ts`) or has not run.
 - **alpha**: in `@lun-ds/web`: written on the markup contract and parity-checked, not yet released as beta. Also a part of `@lun-ds/ui` that carries the `@alpha` tag: built in the Lab for a product to try, checked by the gate in full, and kept alpha until the owner lifts the tag.
 
-## @lun-ds/ui controls (53 modules)
+## @lun-ds/ui controls (54 modules)
 
 | Module | Exports | Status | axe | screenshot | keyboard |
 |---|---|---|---|---|---|
@@ -39,6 +39,7 @@ Every component the repository holds and what the gate proves about it.
 | PageStack | `PageStack` | stable | pass | pass | pass |
 | Pending | `PENDING_MS`, `Pending` | stable | pass | pass | pass |
 | PersonRow | `PersonRow` | stable | pass | pass | pass |
+| PickList | `PickList` | alpha | pass | not run | pass |
 | Player | `Player` | stable | pass | pass | pass |
 | ProgressRing | `ProgressRing` | stable | pass | pass | pass |
 | RadioGroup | `RadioGroup` | stable | pass | pass | pass |

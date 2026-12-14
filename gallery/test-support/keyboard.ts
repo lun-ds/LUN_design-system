@@ -151,6 +151,26 @@ const interactive: Record<string, (page: Page) => Promise<void>> = {
     await page.keyboard.press('ArrowDown');
     await expect(options.nth(1)).toBeFocused();
   },
+  async 'pick-list'(page) {
+    // The list is one stop of Tab; the arrows move and choose, and the detail beside it follows.
+    await startInFigures(page);
+    const list = page.getByRole('listbox', { name: 'Devices' });
+    await page.keyboard.press('Tab');
+    await expect(list.getByRole('option', { name: /Camera 1/ })).toBeFocused();
+    await expect(list.getByRole('option', { name: /Camera 1/ })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    await page.keyboard.press('ArrowDown');
+    await expect(list.getByRole('option', { name: /Microphone/ })).toBeFocused();
+    await expect(list.getByRole('option', { name: /Microphone/ })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    await expect(page.getByText('1.9.0')).toBeVisible();
+    await page.keyboard.press('Tab');
+    await expect(list.getByRole('option', { name: /Microphone/ })).not.toBeFocused();
+  },
   async disclosure(page) {
     // Tab reaches the first line; Enter opens it, Space closes it; the closed one is no stop inside.
     await startInFigures(page);
