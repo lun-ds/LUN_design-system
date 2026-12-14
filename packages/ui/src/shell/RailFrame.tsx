@@ -7,12 +7,14 @@ import {
   type CSSProperties,
   type KeyboardEvent as ReactKeyboardEvent,
 } from 'react';
+import { createPortal } from 'react-dom';
 import { Button } from '../Button';
 import { SectionHeading } from '../feedback';
 import { Icon, type IconName } from '../Icon';
 import { ProgressRing } from '../ProgressRing';
 import { Splitter } from '../Splitter';
 import { FlowLine } from '../Stepper';
+import { useShellDialogs } from './DialogHost';
 import { withDividers } from './dividers';
 
 /** A Rail item navigates (LUN-12.6); only a Stage it leads to can commit. */
@@ -50,6 +52,11 @@ export type RailFootItem = RailAction & {
   selected?: boolean;
   group?: string;
   tone?: 'danger';
+  /**
+   * A global command (LUN-12.39): starting or stopping a run, an emergency stop. It stands in its own group at the very foot, and
+   * while a Dialog is open the group lifts over the scrim, at its place, and joins the Dialog's Tab ring.
+   */
+  global?: boolean;
   /** A stop that holds (an emergency stop that is latched): the item is filled in the danger colour, its icon inverted (LUN-12.39). */
   engaged?: boolean;
   pending?: boolean;
@@ -146,6 +153,13 @@ export function RailFrame(props: RailFrameProps) {
     return () => observer.disconnect();
   });
   const uid = useId();
+  const over = useShellDialogs()?.over ?? null;
+  const globalBox = useRef<HTMLDivElement>(null);
+  // Where the global commands stand, kept while no Dialog is open, so that they lift from the same place.
+  const held = useRef<DOMRect | null>(null);
+  useLayoutEffect(() => {
+    if (!over && globalBox.current) held.current = globalBox.current.getBoundingClientRect();
+  });
   const [openId, setOpenId] = useState<string | null>(null);
   const [chargingId, setChargingId] = useState<string | null>(null);
   const [namedId, setNamedId] = useState<string | null>(null);
@@ -256,6 +270,14 @@ export function RailFrame(props: RailFrameProps) {
       </span>
     </Button>
   );
+  const footItem = (entry: RailFootItem) =>
+    item(`foot:${entry.id}`, entry, {
+      selected: entry.selected,
+      danger: entry.tone === 'danger',
+      engaged: entry.engaged,
+      pending: entry.pending,
+      ring: entry.ring,
+    });
   const group = (step: RailStep) => {
     const key = `step:${step.id}`;
     const open = openId === key;
@@ -381,14 +403,48 @@ export function RailFrame(props: RailFrameProps) {
       </div>
       {foot.length > 0 && (
         <div className="shell-rail-foot">
-          {withDividers(foot, (entry) =>
-            item(`foot:${entry.id}`, entry, {
-              selected: entry.selected,
-              danger: entry.tone === 'danger',
-              engaged: entry.engaged,
-              pending: entry.pending,
-              ring: entry.ring,
-            }),
+          {withDividers(
+            foot.filter((entry) => !entry.global),
+            footItem,
+          )}
+          {foot.some((entry) => entry.global) && (
+            <>
+              {foot.some((entry) => !entry.global) && (
+                <span className="shell-divider" aria-hidden="true" />
+              )}
+              <div
+                ref={globalBox}
+                className="shell-rail-global"
+                style={over && held.current ? { height: held.current.height } : undefined}
+              >
+                {over && held.current
+                  ? createPortal(
+                      <div
+                        role="group"
+                        aria-label={label}
+                        className="shell-lifted"
+                        data-over
+                        style={
+                          {
+                            '--lift-left': `${held.current.left}px`,
+                            '--lift-top': `${held.current.top}px`,
+                            '--lift-width': `${held.current.width}px`,
+                          } as CSSProperties
+                        }
+                      >
+                        {withDividers(
+                          foot.filter((entry) => entry.global),
+                          footItem,
+                        )}
+                      </div>,
+                      over,
+                    )
+                  : withDividers(
+                      foot.filter((entry) => entry.global),
+                      footItem,
+                    )}
+              </div>
+            </>
           )}
         </div>
       )}

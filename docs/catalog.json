@@ -1691,7 +1691,9 @@
     "status": "stable",
     "gallery": "overlays",
     "purpose": "",
-    "rules": [],
+    "rules": [
+      "LUN-12.39"
+    ],
     "props": [
       {
         "name": "title",
@@ -1722,6 +1724,12 @@
         "required": false,
         "type": "((close: () => void) => ReactNode)",
         "doc": ""
+      },
+      {
+        "name": "over",
+        "required": false,
+        "type": "ReactNode",
+        "doc": "What stands over the scrim, outside the dialog's card (the shell's global commands, LUN-12.39). It must sit inside the Modal, or React Aria hides it with everything else. It is part of the dialog's Tab ring, after the dialog, and a press on it does not dismiss the dialog."
       }
     ]
   },

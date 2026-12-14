@@ -203,6 +203,32 @@
   gap: var(--control-between);
   margin-top: auto;
 }
+/* LUN-12.39: the global commands are one group at the very foot. Over a Dialog they stand over its scrim, at the same place, on a card of their own. */
+.shell-rail-global {
+  display: flex;
+  flex-direction: column;
+  gap: var(--control-between);
+}
+.ui-dialog-over {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+.shell-lifted {
+  position: absolute;
+  left: calc(var(--lift-left) - var(--rail-pad));
+  top: calc(var(--lift-top) - var(--rail-pad));
+  box-sizing: content-box;
+  width: var(--lift-width);
+  padding: var(--rail-pad);
+  display: flex;
+  flex-direction: column;
+  gap: var(--control-between);
+  border-radius: var(--radius-surface);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-raised-hover);
+  pointer-events: auto;
+}
 /* A Workspace's overlays (z-index inside it) must never paint over a Stage that comes after it. */
 /* VW4: every Workspace keeps `--pad-settings` to the Rail and to the Peek; a Stage fills the full area. */
 .shell-workspace:not(.shell-stage) {

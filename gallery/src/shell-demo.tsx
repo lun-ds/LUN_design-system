@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import {
+  type RailFootItem,
   AnchorBar,
   Button,
   DialogHost,
@@ -60,6 +61,8 @@ export type Scenario = {
   bare?: boolean;
   /** A mandatory step (A36a): no Rail top, Esc does nothing at this level. */
   mandatory?: boolean;
+  /** An emergency stop at the very foot of the Rail (LUN-12.39), a global command that a Dialog never covers. */
+  stop?: boolean;
 };
 
 function Ask() {
@@ -101,6 +104,7 @@ function Frame({ scenario }: { scenario: Scenario }) {
   const [progress, setProgress] = useState<Record<string, number>>({});
   const [size, setSize] = useState<number | null>(null);
   const [added, setAdded] = useState(0);
+  const [latched, setLatched] = useState(false);
   const push = (id: StageId) => setStack((current) => [...current, id]);
   const pop = () => setStack((current) => current.slice(0, -1));
   useShellEsc({
@@ -172,13 +176,31 @@ function Frame({ scenario }: { scenario: Scenario }) {
             ['account', 'user-circle'],
             ['settings', 'settings'],
           ] as const
-        ).map(([id, icon]) => ({
-          id,
-          label: TITLES[id],
-          icon,
-          selected: stage === id,
-          run: () => setStack([id]),
-        })),
+        )
+          .map(([id, icon]): RailFootItem => ({
+            id,
+            label: TITLES[id],
+            icon,
+            selected: stage === id,
+            run: () => setStack([id]),
+          }))
+          .concat(
+            scenario.stop
+              ? [
+                  {
+                    id: 'stop',
+                    label: latched ? 'Reset the emergency stop' : 'Emergency stop',
+                    icon: 'alert-circle' as const,
+                    selected: false,
+                    run: () => setLatched((was) => !was),
+                    global: true,
+                    tone: 'danger' as const,
+                    engaged: latched,
+                    group: 'stop',
+                  },
+                ]
+              : [],
+          ),
       };
   const duplicates = duplicateRailIcons(rail);
   const contexts = {

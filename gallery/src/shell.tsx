@@ -16,6 +16,7 @@ export const SCENARIOS: Record<string, Scenario> = {
   'empty-card': { bare: true, empty: 'card' },
   'empty-quiet': { bare: true, empty: 'quiet' },
   'empty-wide': { bare: true, empty: 'wide' },
+  'dialog-stop': { stop: true },
   interactive: { mode: 'peek' },
 };
 const params = new URLSearchParams(location.search);

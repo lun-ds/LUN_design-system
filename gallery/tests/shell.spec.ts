@@ -842,3 +842,59 @@ test('the Stages on the px system: one text edge, a tile as a card around rows (
     expect(await style('.stage-steps-body', 'row-gap')).toBe(group);
   }
 });
+
+test.describe('Global commands over a Dialog (LUN-12.39)', () => {
+  test('the stop stands over the scrim at its place, is in the Tab ring and does not dismiss the Dialog', async ({
+    page,
+  }) => {
+    await open(page, 'dialog-stop');
+    const before = await rail(page).getByRole('button', { name: 'Emergency stop' }).boundingBox();
+    await page.getByRole('button', { name: 'Close project' }).click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    const stop = page.getByRole('group', { name: 'Navigation' }).getByRole('button', {
+      name: 'Emergency stop',
+    });
+    await expect(stop).toBeVisible();
+    // Same place as in the Rail, and nothing covers it: a press at its centre lands on it.
+    const box = (await stop.boundingBox())!;
+    expect(Math.abs(box.x - before!.x)).toBeLessThan(1);
+    expect(Math.abs(box.y - before!.y)).toBeLessThan(1);
+    const hit = await page.evaluate(
+      ({ x, y }) => document.elementFromPoint(x, y)?.closest('button')?.getAttribute('aria-label'),
+      { x: box.x + box.width / 2, y: box.y + box.height / 2 },
+    );
+    expect(hit).toBe('Emergency stop');
+    // Tab from Cancel through the answers reaches the stop and goes round again.
+    await expect(dialog.getByRole('button', { name: 'Cancel' })).toBeFocused();
+    for (let i = 0; i < 6; i++) {
+      await page.keyboard.press('Tab');
+      if (await stop.evaluate((el) => el === document.activeElement)) break;
+    }
+    await expect(stop).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(
+      page.getByRole('group', { name: 'Navigation' }).getByRole('button', {
+        name: 'Reset the emergency stop',
+      }),
+    ).toBeVisible();
+    await expect(dialog).toBeVisible();
+    // A press with the pointer does not dismiss it either.
+    await page
+      .getByRole('group', { name: 'Navigation' })
+      .getByRole('button', { name: 'Reset the emergency stop' })
+      .click();
+    await expect(dialog).toBeVisible();
+    // Esc closes the Dialog, and the stop is back in the Rail.
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(rail(page).getByRole('button', { name: 'Emergency stop' })).toBeVisible();
+  });
+
+  test('the lifted group is accessible', async ({ page }) => {
+    await open(page, 'dialog-stop');
+    await page.getByRole('button', { name: 'Close project' }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await expectAccessible(page);
+  });
+});

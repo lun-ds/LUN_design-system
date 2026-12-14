@@ -134,7 +134,7 @@ test('the Peek keeps its order: sections, actions, the one commit, then remove a
 
 test('the frame imports nothing outside packages/ui and carries no product wording (AGENTS.md rule 4)', () => {
   const dir = join(import.meta.dirname, '..', 'src', 'shell');
-  const allowed = new Set(['react', 'react-aria-components']);
+  const allowed = new Set(['react', 'react-dom', 'react-aria-components']);
   for (const file of readdirSync(dir).filter((name) => /\.(ts|tsx)$/.test(name))) {
     const source = readFileSync(join(dir, file), 'utf8');
     for (const [, from] of source.matchAll(/^(?:import|export)[^'"]*from '([^']+)'/gm)) {

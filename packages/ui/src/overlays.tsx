@@ -22,6 +22,11 @@ type DialogProps = Omit<ModalOverlayProps, 'children' | 'className'> & {
   children: ReactNode;
   cancelDisabled?: boolean;
   action?: (close: () => void) => ReactNode;
+  /**
+   * What stands over the scrim, outside the dialog's card (the shell's global commands, LUN-12.39). It must sit inside the Modal, or
+   * React Aria hides it with everything else. It is part of the dialog's Tab ring, after the dialog, and a press on it does not dismiss the dialog.
+   */
+  over?: ReactNode;
 };
 
 export function Dialog({
@@ -30,10 +35,16 @@ export function Dialog({
   cancelDisabled = false,
   children,
   action,
+  over,
   ...props
 }: DialogProps) {
   return (
-    <ModalOverlay isDismissable {...props} className="ui-dialog-overlay">
+    <ModalOverlay
+      isDismissable
+      shouldCloseOnInteractOutside={(element) => !element.closest('[data-over]')}
+      {...props}
+      className="ui-dialog-overlay"
+    >
       <Modal className="ui-modal">
         <AriaDialog className="ui-dialog">
           {({ close }) => (
@@ -51,6 +62,7 @@ export function Dialog({
             </>
           )}
         </AriaDialog>
+        {over}
       </Modal>
     </ModalOverlay>
   );

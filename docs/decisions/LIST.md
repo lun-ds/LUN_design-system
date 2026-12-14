@@ -652,3 +652,11 @@ Owner, 2026-12-14: the Lab's Ask prototype enters `@lun-ds/ui` as alpha parts (M
 | AK4 | What goes with a question | `AskContext`: chips and the one icon that opens the choices on `--surface-selected`; the chosen option is raised, not inverted. LUN-12.58. **2026-12-14** |
 | AK5 | A conversation | `Conversation`, `Turn`, `TurnHead`, `Made`: a flow with markers and the filling line, no bubbles; earlier exchanges folded. LUN-12.59. **2026-12-14** |
 | AK6 | Comments as a conversation | `CommentThread` is drawn as AK5: marker, flow line, folded to two lines, resolved as one quiet row. **Breaking:** the tail, the sides and the bubble are gone, and `labels.replies` is gone. LUN-12.49. **2026-12-14** |
+
+## 46. MAIND's audit of December 2026 (A1 to A17)
+
+Owner, 2026-12-14: the requests of MAIND's audit (issues 1 to 14 of this repository) are decided one by one; each decision gets its row here. A part enters as alpha through the Lab (MD2).
+
+| No. | Topic | Owner decision |
+| --- | --- | --- |
+| MD11 | The stop above a Dialog (A2) | A Dialog never covers a global command (LUN-12.39). The group lifts over the scrim at its place, on a card of its own (`--surface-raised`, `--radius-surface`, `--shadow-raised-hover`), and is the last stop of the Dialog's Tab ring; a press on it does not dismiss the Dialog. `RailFootItem` gets `global`; `Dialog` gets `over`; `DialogHost` hands the place to the Rail. LUN-12.39. **2026-12-14** |

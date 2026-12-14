@@ -39,6 +39,8 @@ export type DialogRequest = {
 export type DialogChoice = string;
 type DialogApi = {
   open: boolean;
+  /** The place over the open Dialog's scrim where the shell's global commands stand (LUN-12.39); null while no Dialog is open. */
+  over: HTMLElement | null;
   show: (request: DialogRequest) => Promise<DialogChoice>;
   cancel: () => void;
 };
@@ -54,6 +56,7 @@ export function DialogHost({ children }: { children: ReactNode }) {
   const [request, setRequest] = useState<DialogRequest | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [over, setOver] = useState<HTMLElement | null>(null);
   const pending = useRef<{ resolve: (choice: DialogChoice) => void; busy: boolean } | null>(null);
   const alive = useRef(true);
   const finish = useCallback((choice: DialogChoice) => {
@@ -108,7 +111,7 @@ export function DialogHost({ children }: { children: ReactNode }) {
     else finish(answer.id);
   };
   return (
-    <Context.Provider value={{ open: request !== null, show, cancel }}>
+    <Context.Provider value={{ open: request !== null, over, show, cancel }}>
       {children}
       {request && (
         <Dialog
@@ -117,6 +120,7 @@ export function DialogHost({ children }: { children: ReactNode }) {
           cancelDisabled={busy}
           isOpen
           isDismissable={!busy}
+          over={<div ref={setOver} className="ui-dialog-over" data-over />}
           onOpenChange={(open) => {
             if (!open) cancel();
           }}

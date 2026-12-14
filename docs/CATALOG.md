@@ -555,7 +555,7 @@ The orientation cube of a 3D Workspace (LUN-12.51): a small cube that turns with
 
 _No description yet._
 
-`import { Dialog } from '@lun-ds/ui';` · gallery page `overlays`
+`import { Dialog } from '@lun-ds/ui';` · gallery page `overlays` · LUN-12.39
 
 | Prop | Type | Needed | Meaning |
 |---|---|---|---|
@@ -564,6 +564,7 @@ _No description yet._
 | `children` | `ReactNode` | yes |  |
 | `cancelDisabled` | `boolean` |  |  |
 | `action` | `((close: () => void) => ReactNode)` |  |  |
+| `over` | `ReactNode` |  | What stands over the scrim, outside the dialog's card (the shell's global commands, LUN-12.39). It must sit inside the Modal, or React Aria hides it with everything else. It is part of the dialog's Tab ring, after the dialog, and a press on it does not dismiss the dialog. |
 
 ### `Menu` (component, stable)
 
