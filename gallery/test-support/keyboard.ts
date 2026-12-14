@@ -151,6 +151,23 @@ const interactive: Record<string, (page: Page) => Promise<void>> = {
     await page.keyboard.press('ArrowDown');
     await expect(options.nth(1)).toBeFocused();
   },
+  async 'file-upload'(page) {
+    // The surface is one stop of Tab; Enter and Space open the file dialog; each row's cross is a stop after it.
+    await startInFigures(page);
+    const press = page.getByRole('button', { name: 'Drop files here or choose' });
+    await page.keyboard.press('Tab');
+    await expect(press).toBeFocused();
+    const chooser = page.waitForEvent('filechooser');
+    await page.keyboard.press('Enter');
+    await (
+      await chooser
+    ).setFiles({ name: 'notes.pdf', mimeType: 'application/pdf', buffer: Buffer.from('x') });
+    await expect(page.getByText('notes.pdf')).toBeVisible();
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('button', { name: 'Remove harbor.mp4' })).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.getByText('harbor.mp4')).toBeHidden();
+  },
   async 'toast-region'(page) {
     // The buttons are stops of Tab; a notice's action is a stop after them, and the notice stays while it has focus.
     await startInFigures(page);

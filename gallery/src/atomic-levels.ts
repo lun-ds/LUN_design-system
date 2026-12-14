@@ -75,6 +75,11 @@ export const LEVELS: Record<Level, Record<string, Entry>> = {
       purpose: 'The box of a multi-line field, inside TextField; not exported.',
     },
     Icon: { theme: 'Signs', purpose: "One icon of the Tabler set, drawn at LUN's stroke." },
+    FileUpload: {
+      theme: 'Input',
+      purpose:
+        'Files dropped on a recessed surface or chosen by its button, listed as rows. Alpha.',
+    },
     Keys: {
       theme: 'Signs',
       purpose: 'A key combination: a surface a key, never broken across lines. Alpha.',

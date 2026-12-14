@@ -4,6 +4,7 @@ Every package of LUN (`@lun-ds/*`) has one version. A 0.x version may break on a
 
 ## 0.12.0 (unreleased)
 
+- **`FileUpload`, alpha (MD21, owner 2026-12-14; MAIND A4):** files dropped on a recessed surface or chosen by its button, listed as rows with a cross. The upload itself stays a job of `JobQueue`.
 - **`ToastRegion` and `createNotices`, alpha (MD20, owner 2026-12-14; MAIND A8):** the place of the notices in a shell: lower left beside the Rail, oldest above; success 4 s, undo 6 s, a note until dismissed; held under pointer and focus. `Toast` takes `announce`. Errors stay Alerts in place.
 - **`PickList`, alpha (MD19, owner 2026-12-14; MAIND A7):** rows of which one stays chosen, inverted, with arrow keys, Home, End and typeahead; for the list beside a detail. `ActionList` is unchanged.
 - **`Disclosure`, alpha (MD18, owner 2026-12-14; MAIND A5):** detail on request: a quiet line with the arrow before its name opens what stands under it, as LUN-9.9 grows. Replaces a raw `<details>` in an app.

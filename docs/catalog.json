@@ -1224,6 +1224,67 @@
     "props": []
   },
   {
+    "name": "FileUpload",
+    "kind": "component",
+    "module": "FileUpload.tsx",
+    "status": "alpha",
+    "gallery": "file-upload",
+    "purpose": "Files are dropped on a recessed surface, or chosen through the browser's dialog (alpha, LUN-11.111). The whole surface is one button, so that Tab, Enter and Space reach the dialog; dragging over it gives it the selected surface. `files` are the chosen ones, under it as rows with a cross each; what is checked (type, size) and what happens next (the upload, shown in a `JobQueue`) is the product's. `label` says what to do (\"Drop files here or choose\"); `accept` are the mime types or extensions that are allowed.",
+    "rules": [
+      "LUN-11.111"
+    ],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "doc": ""
+      },
+      {
+        "name": "files",
+        "required": true,
+        "type": "readonly UploadFile[]",
+        "doc": ""
+      },
+      {
+        "name": "onAdd",
+        "required": true,
+        "type": "(added: File[]) => void",
+        "doc": ""
+      },
+      {
+        "name": "onRemove",
+        "required": true,
+        "type": "(id: string) => void",
+        "doc": ""
+      },
+      {
+        "name": "removeLabel",
+        "required": true,
+        "type": "(name: string) => string",
+        "doc": "The accessible name of a row's cross, for example \"Remove notes.pdf\"."
+      },
+      {
+        "name": "accept",
+        "required": false,
+        "type": "readonly string[]",
+        "doc": ""
+      },
+      {
+        "name": "multiple",
+        "required": false,
+        "type": "boolean",
+        "doc": ""
+      },
+      {
+        "name": "isDisabled",
+        "required": false,
+        "type": "boolean",
+        "doc": ""
+      }
+    ]
+  },
+  {
     "name": "GraphCanvas",
     "kind": "component",
     "module": "GraphCanvas.tsx",

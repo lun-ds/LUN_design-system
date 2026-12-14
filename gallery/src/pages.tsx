@@ -7,6 +7,8 @@ import {
   Disclosure,
   PickList,
   ToastRegion,
+  FileUpload,
+  type UploadFile,
   createNotices,
   Keys,
   Checkbox,
@@ -552,6 +554,34 @@ function templateSpecimens(name: string, content: (empty: boolean) => ReactNode)
   return [
     { label: name, wide: true, cells: { rest: () => content(false), empty: () => content(true) } },
   ];
+}
+
+function UploadDemo() {
+  const [files, setFiles] = useState<UploadFile[]>([
+    { id: 'a', name: 'harbor.mp4', detail: '24 MB' },
+  ]);
+  return (
+    <div style={{ width: 360 }}>
+      <FileUpload
+        label="Drop files here or choose"
+        multiple
+        accept={['video/*', 'application/pdf']}
+        files={files}
+        onAdd={(added) =>
+          setFiles((was) => [
+            ...was,
+            ...added.map((file) => ({
+              id: `${file.name}:${file.size}`,
+              name: file.name,
+              detail: `${Math.max(1, Math.round(file.size / 1024))} KB`,
+            })),
+          ])
+        }
+        onRemove={(id) => setFiles((was) => was.filter((file) => file.id !== id))}
+        removeLabel={(name) => `Remove ${name}`}
+      />
+    </div>
+  );
 }
 
 function NoticeDemo() {
@@ -1804,6 +1834,15 @@ const SPECIMENS: { id: string; specimens: Specimen[] }[] = [
             </div>
           ),
         },
+      },
+    ],
+  },
+  {
+    id: 'file-upload',
+    specimens: [
+      {
+        label: 'A recessed surface that is one button; the chosen files under it',
+        cells: { rest: () => <UploadDemo /> },
       },
     ],
   },

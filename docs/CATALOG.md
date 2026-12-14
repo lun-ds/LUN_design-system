@@ -4,7 +4,7 @@
 
 Read this before you write a component: if one of these does the job, use it. Ask before adding one ([AGENTS.md](../AGENTS.md)). Rules are cited by id in `ai/`; the machine-readable form is [catalog.json](catalog.json).
 
-152 exports. Status: `stable` when the gallery proves it (axe, screenshot, keyboard), else `beta`; `alpha` for a part built in the Lab for a product to try. Props a component takes over from React or react-aria-components are not listed.
+153 exports. Status: `stable` when the gallery proves it (axe, screenshot, keyboard), else `beta`; `alpha` for a part built in the Lab for a product to try. Props a component takes over from React or react-aria-components are not listed.
 
 ## ActionList.tsx
 
@@ -406,6 +406,25 @@ Nothing here yet: what is missing and the one next step.
 _No description yet._
 
 `import { SectionHeading } from '@lun-ds/ui';` · gallery page `feedback`
+
+## FileUpload.tsx
+
+### `FileUpload` (component, alpha)
+
+Files are dropped on a recessed surface, or chosen through the browser's dialog (alpha, LUN-11.111). The whole surface is one button, so that Tab, Enter and Space reach the dialog; dragging over it gives it the selected surface. `files` are the chosen ones, under it as rows with a cross each; what is checked (type, size) and what happens next (the upload, shown in a `JobQueue`) is the product's. `label` says what to do ("Drop files here or choose"); `accept` are the mime types or extensions that are allowed.
+
+`import { FileUpload } from '@lun-ds/ui';` · gallery page `file-upload` · LUN-11.111
+
+| Prop | Type | Needed | Meaning |
+|---|---|---|---|
+| `label` | `string` | yes |  |
+| `files` | `readonly UploadFile[]` | yes |  |
+| `onAdd` | `(added: File[]) => void` | yes |  |
+| `onRemove` | `(id: string) => void` | yes |  |
+| `removeLabel` | `(name: string) => string` | yes | The accessible name of a row's cross, for example "Remove notes.pdf". |
+| `accept` | `readonly string[]` |  |  |
+| `multiple` | `boolean` |  |  |
+| `isDisabled` | `boolean` |  |  |
 
 ## GraphCanvas.tsx
 

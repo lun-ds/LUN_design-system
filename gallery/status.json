@@ -85,6 +85,10 @@
       "axe": "pass",
       "screenshot": "pass"
     },
+    "file-upload": {
+      "axe": "pass",
+      "keyboard": "pass"
+    },
     "graph-canvas": {
       "axe": "pass",
       "screenshot": "pass",

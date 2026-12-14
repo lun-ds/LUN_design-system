@@ -278,6 +278,14 @@ export const MANIFEST: PageMeta[] = [
     interactive: false,
   },
   {
+    id: 'file-upload',
+    title: 'FileUpload',
+    source: 'FileUpload',
+    kind: 'component',
+    alpha: true,
+    interactive: true,
+  },
+  {
     id: 'toast-region',
     title: 'ToastRegion',
     source: 'ToastRegion',
