@@ -6,6 +6,8 @@ import {
   CategoryDot,
   Disclosure,
   PickList,
+  ToastRegion,
+  createNotices,
   Keys,
   Checkbox,
   ColorField,
@@ -550,6 +552,36 @@ function templateSpecimens(name: string, content: (empty: boolean) => ReactNode)
   return [
     { label: name, wide: true, cells: { rest: () => content(false), empty: () => content(true) } },
   ];
+}
+
+function NoticeDemo() {
+  const [notices] = useState(createNotices);
+  return (
+    <div className="shell gallery-box" style={{ width: 640, height: 300 }}>
+      <div className="ui-actions" style={{ justifyContent: 'flex-start', padding: 24 }}>
+        <Button
+          onPress={() =>
+            notices.add({
+              text: 'Row deleted',
+              kind: 'undo',
+              actionLabel: 'Undo',
+              actionIcon: 'arrow-back-up',
+              onAction: () => {},
+            })
+          }
+        >
+          Delete row
+        </Button>
+        <Button onPress={() => notices.add({ text: 'Saved', kind: 'success' })}>Save</Button>
+        <Button
+          onPress={() => notices.add({ text: 'The project was changed by Ada', kind: 'info' })}
+        >
+          Show a note
+        </Button>
+      </div>
+      <ToastRegion notices={notices} label="Notices" dismissLabel="Dismiss" />
+    </div>
+  );
 }
 
 const DEVICES = [
@@ -1772,6 +1804,15 @@ const SPECIMENS: { id: string; specimens: Specimen[] }[] = [
             </div>
           ),
         },
+      },
+    ],
+  },
+  {
+    id: 'toast-region',
+    specimens: [
+      {
+        label: 'The notices of a shell: momentary, undo for 6 s, a note that stays',
+        cells: { rest: () => <NoticeDemo /> },
       },
     ],
   },

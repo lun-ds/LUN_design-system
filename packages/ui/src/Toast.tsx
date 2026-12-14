@@ -13,6 +13,7 @@ export function Toast({
   onAction,
   dismissLabel,
   onDismiss,
+  announce = true,
 }: {
   children: ReactNode;
   /** The action's words: shown, or with `actionIcon` its accessible name and tooltip. */
@@ -21,9 +22,15 @@ export function Toast({
   onAction?: () => void;
   dismissLabel?: string;
   onDismiss?: () => void;
+  /** Announced as a status of its own; false where a region around it announces it (`ToastRegion`). */
+  announce?: boolean;
 }) {
   return (
-    <div className="ui-toast" role="status" aria-atomic="true">
+    <div
+      className="ui-toast"
+      role={announce ? 'status' : undefined}
+      aria-atomic={announce || undefined}
+    >
       <span className="ui-toast-text">{children}</span>
       {actionLabel &&
         onAction &&

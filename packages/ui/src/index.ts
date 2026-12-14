@@ -13,6 +13,7 @@ export * from './Slider';
 export * from './SearchField';
 export * from './Alert';
 export * from './Toast';
+export * from './ToastRegion';
 export * from './EmptyState';
 export * from './RadioGroup';
 export * from './SegmentedControl';

@@ -99,6 +99,10 @@ export const LEVELS: Record<Level, Record<string, Entry>> = {
   },
   molecule: {
     Alert: { theme: 'Messages', purpose: 'A message in place that stays until it is dealt with.' },
+    ToastRegion: {
+      theme: 'Messages',
+      purpose: 'The place of the notices in the shell: the queue, the clocks, the stack. Alpha.',
+    },
     Toast: { theme: 'Messages', purpose: 'A short message with at most one action, such as Undo.' },
     EmptyState: { theme: 'Messages', purpose: 'What is missing and the one next step.' },
     Disclosure: {

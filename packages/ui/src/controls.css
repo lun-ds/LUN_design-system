@@ -713,6 +713,22 @@
 .ui-toast .ui-button:not(.ui-icon-button) {
   padding-inline: var(--control-inset);
 }
+/* The place of the notices (LUN-11.110): over the Workspace at its lower left edge beside the Rail, the oldest above. */
+.ui-toast-region {
+  position: absolute;
+  z-index: calc(var(--layer-rail) + 1);
+  left: var(--workspace-inset);
+  bottom: var(--shell-edge);
+  display: flex;
+  flex-direction: column;
+  gap: var(--control-between);
+  width: max-content;
+  max-width: min(var(--stage-column-min), calc(100% - var(--workspace-inset) - var(--shell-edge)));
+  pointer-events: none;
+}
+.ui-toast-region > .ui-toast {
+  pointer-events: auto;
+}
 /* On a signal surface and on a Toast, words, buttons and ring take that surface's ink; a button under the pointer or pressed takes the
    system's surface and the text colour with it, as everywhere (LUN-11.91). */
 :is(.ui-alert, .ui-toast):not([data-variant='info']),

@@ -151,6 +151,26 @@ const interactive: Record<string, (page: Page) => Promise<void>> = {
     await page.keyboard.press('ArrowDown');
     await expect(options.nth(1)).toBeFocused();
   },
+  async 'toast-region'(page) {
+    // The buttons are stops of Tab; a notice's action is a stop after them, and the notice stays while it has focus.
+    await startInFigures(page);
+    for (const name of ['Delete row', 'Save', 'Show a note'])
+      await page.keyboard
+        .press('Tab')
+        .then(() => expect(page.getByRole('button', { name })).toBeFocused());
+    await page.getByRole('button', { name: 'Delete row' }).focus();
+    await page.keyboard.press('Enter');
+    const undo = page.getByRole('button', { name: 'Undo' });
+    await expect(undo).toBeVisible();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    await expect(undo).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(undo).toBeHidden();
+  },
   async 'pick-list'(page) {
     // The list is one stop of Tab; the arrows move and choose, and the detail beside it follows.
     await startInFigures(page);

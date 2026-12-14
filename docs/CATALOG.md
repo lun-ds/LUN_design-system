@@ -4,7 +4,7 @@
 
 Read this before you write a component: if one of these does the job, use it. Ask before adding one ([AGENTS.md](../AGENTS.md)). Rules are cited by id in `ai/`; the machine-readable form is [catalog.json](catalog.json).
 
-150 exports. Status: `stable` when the gallery proves it (axe, screenshot, keyboard), else `beta`; `alpha` for a part built in the Lab for a product to try. Props a component takes over from React or react-aria-components are not listed.
+152 exports. Status: `stable` when the gallery proves it (axe, screenshot, keyboard), else `beta`; `alpha` for a part built in the Lab for a product to try. Props a component takes over from React or react-aria-components are not listed.
 
 ## ActionList.tsx
 
@@ -1749,6 +1749,27 @@ A momentary message with at most one action. An action an icon says is that icon
 | `onAction` | `(() => void)` |  |  |
 | `dismissLabel` | `string` |  |  |
 | `onDismiss` | `(() => void)` |  |  |
+| `announce` | `boolean` |  | Announced as a status of its own; false where a region around it announces it (`ToastRegion`). |
+
+## ToastRegion.tsx
+
+### `createNotices` (function, beta)
+
+_No description yet._
+
+`import { createNotices } from '@lun-ds/ui';` · gallery page `toast-region`
+
+### `ToastRegion` (component, alpha)
+
+The place of the notices in the shell (alpha, LUN-11.110): over the Workspace at its lower left edge beside the Rail, the oldest above, the newest below. Put it among the `children` of a `ShellFrame`. A notice is announced politely, stays while the pointer or the focus is on the region, and an action is a stop of Tab. `label` names the region and `dismissLabel` the cross of a notice that stays.
+
+`import { ToastRegion } from '@lun-ds/ui';` · gallery page `toast-region` · LUN-11.110
+
+| Prop | Type | Needed | Meaning |
+|---|---|---|---|
+| `notices` | `Notices` | yes |  |
+| `label` | `string` | yes |  |
+| `dismissLabel` | `string` | yes |  |
 
 ## useMediaKeys.ts
 

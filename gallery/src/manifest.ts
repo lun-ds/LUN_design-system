@@ -278,6 +278,14 @@ export const MANIFEST: PageMeta[] = [
     interactive: false,
   },
   {
+    id: 'toast-region',
+    title: 'ToastRegion',
+    source: 'ToastRegion',
+    kind: 'component',
+    alpha: true,
+    interactive: true,
+  },
+  {
     id: 'pick-list',
     title: 'PickList',
     source: 'PickList',

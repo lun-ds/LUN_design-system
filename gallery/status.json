@@ -337,6 +337,10 @@
       "axe": "pass",
       "screenshot": "pass"
     },
+    "toast-region": {
+      "axe": "pass",
+      "keyboard": "pass"
+    },
     "value-list": {
       "axe": "pass",
       "screenshot": "pass",
