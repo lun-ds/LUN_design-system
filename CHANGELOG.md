@@ -2,7 +2,7 @@
 
 Every package of LUN (`@lun-ds/*`) has one version. A 0.x version may break on a minor step and keeps no aliases for old names (brief 07). The archives and their SHA-256 are added to a version when it is released.
 
-## 0.12.0 (unreleased)
+## 0.12.0 (2026-12-15)
 
 - **Fix: the dwell holds with the built stylesheet (found 2026-12-15):** `@lun-ds/ui/styles.css` gives a time token in seconds (`.3s`), and the Peek, the Rail and the Inspector read it as milliseconds. In 0.10.0 and 0.11.0 a product that takes that stylesheet had no dwell (LUN-12.24): a section, a Branch and a Rail item's name showed at once, the line of LUN-9.8 was not seen, and the Inspector and the Branch closed at once when the pointer left. A time is read in either unit now. The gallery's tests take the source stylesheet, which says `300ms`, so none of them saw it; the Lab takes the built one and has a test for it now.
 - **`ChatTabs`: the tabs reach the card's top edge (AK8, owner 2026-12-15):** the air above them is gone. The handle keeps its 24 px and stands half above the card's edge, so that it leaves the tabs free; the asking card no longer clips at rest, only while its height moves (`disclose` sees to it).
