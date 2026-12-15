@@ -1066,16 +1066,16 @@
   overflow-wrap: anywhere;
 }
 .ui-code-box:focus-within .ui-code-keyword {
-  color: var(--category-work);
+  color: var(--syntax-keyword);
 }
 .ui-code-box:focus-within .ui-code-string {
-  color: var(--category-media);
+  color: var(--syntax-string);
 }
 .ui-code-box:focus-within .ui-code-number {
-  color: var(--category-workshop);
+  color: var(--syntax-number);
 }
 .ui-code-box:focus-within .ui-code-name {
-  color: var(--category-field);
+  color: var(--syntax-name);
 }
 .ui-code-box:focus-within .ui-code-comment {
   font-style: italic;
@@ -1106,9 +1106,6 @@
 }
 .ui-upload-zone[data-drop-target] {
   background: var(--surface-selected);
-}
-.ui-upload-zone[data-disabled] {
-  opacity: 0.5;
 }
 .ui-upload-press {
   flex: 1;

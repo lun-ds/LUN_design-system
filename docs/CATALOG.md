@@ -76,7 +76,7 @@ The Anchor that can also ask.
 | `onSend` | `() => void` | yes | Enter with no active row. |
 | `onBack` | `() => boolean` | yes | Escape or Backspace in an empty field: true when the host let go of who receives. |
 
-### `parse` (function, beta)
+### `parse` (function, stable)
 
 What the first character of the field asks for.
 
@@ -251,7 +251,7 @@ The scrolling conversation of a chat (decision AK5): a log that keeps what is ne
 | `follow` | `string` | yes |  |
 | `children` | `ReactNode` | yes |  |
 
-### `Exchange` (component, beta)
+### `Exchange` (component, stable)
 
 Steps that belong together. Folding or unfolding it grows or shrinks it as a disclosure does (LUN-9.9).
 
@@ -262,7 +262,7 @@ Steps that belong together. Folding or unfolding it grows or shrinks it as a dis
 | `folded` | `boolean` |  |  |
 | `children` | `ReactNode` | yes |  |
 
-### `Gist` (component, beta)
+### `Gist` (component, stable)
 
 A folded step's words in one line, under its question; a press on it opens the exchange too (the question is the button for the keyboard).
 
@@ -273,7 +273,7 @@ A folded step's words in one line, under its question; a press on it opens the e
 | `children` | `ReactNode` | yes |  |
 | `onPress` | `() => void` | yes |  |
 
-### `Made` (component, beta)
+### `Made` (component, stable)
 
 What the assistant or a person made or changed: one row that names it and says where it stands. The thing itself is elsewhere.
 
@@ -286,7 +286,7 @@ What the assistant or a person made or changed: one row that names it and says w
 | `state` | `string` | yes |  |
 | `onPress` | `(() => void)` |  |  |
 
-### `Marker` (component, beta)
+### `Marker` (component, stable)
 
 Who said it: a person's initials or the assistant's sign. `current` is inverted, `quiet` is on the selected surface, none is bare.
 
@@ -297,7 +297,7 @@ Who said it: a person's initials or the assistant's sign. `current` is inverted,
 | `sign` | `{ initials: string; } \| { icon: IconName; }` | yes |  |
 | `tone` | `"quiet" \| "current"` |  |  |
 
-### `Turn` (component, beta)
+### `Turn` (component, stable)
 
 One step: its marker, the line to the next step (`filled` once that one is done) and what was said.
 
@@ -310,7 +310,7 @@ One step: its marker, the line to the next step (`filled` once that one is done)
 | `answer` | `boolean` |  | The reply to the step before, in the same exchange. |
 | `children` | `ReactNode` | yes |  |
 
-### `TurnHead` (component, beta)
+### `TurnHead` (component, stable)
 
 What leads a step: the words, strong (`plain` for what follows, which is read), and the time as a footnote. With `onPress` it is the button that folds and unfolds the exchange (`expanded`), with a chevron unless `chevron` is false; the times stand under one another with or without it. `actions` (a menu, a check) stand at the line's end, outside the button.
 
@@ -327,7 +327,7 @@ What leads a step: the words, strong (`plain` for what follows, which is read), 
 | `plain` | `boolean` |  |  |
 | `actions` | `ReactNode` |  |  |
 
-### `TurnNote` (component, beta)
+### `TurnNote` (component, stable)
 
 A footnote of a conversation: a time, a name, who made it.
 
@@ -444,9 +444,9 @@ Fields beside each other in one row, a block of the form (alpha, LUN-11.114): tw
 
 ### `FileUpload` (component, alpha)
 
-Files are dropped on a recessed surface, or chosen through the browser's dialog (alpha, LUN-11.111). The whole surface is one button, so that Tab, Enter and Space reach the dialog; dragging over it gives it the selected surface. `files` are the chosen ones, under it as rows with a cross each; what is checked (type, size) and what happens next (the upload, shown in a `JobQueue`) is the product's. `label` says what to do ("Drop files here or choose"); `accept` are the mime types or extensions that are allowed.
+Files are dropped on a recessed surface, or chosen through the browser's dialog (alpha, LUN-11.111). The whole surface is one button, so that Tab, Enter and Space reach the dialog; dragging over it gives it the selected surface. `files` are the chosen ones, under it as rows with a cross each; what is checked (type, size) and what happens next (the upload, shown in a `JobQueue`) is the product's. `label` says what to do ("Drop files here or choose"); `accept` are the mime types or extensions that are allowed. There is no disabled state (LUN-13.13): where files cannot be taken, the product does not show the surface.
 
-`import { FileUpload } from '@lun-ds/ui';` · gallery page `file-upload` · LUN-11.111
+`import { FileUpload } from '@lun-ds/ui';` · gallery page `file-upload` · LUN-11.111, LUN-13.13
 
 | Prop | Type | Needed | Meaning |
 |---|---|---|---|
@@ -457,7 +457,6 @@ Files are dropped on a recessed surface, or chosen through the browser's dialog 
 | `removeLabel` | `(name: string) => string` | yes | The accessible name of a row's cross, for example "Remove notes.pdf". |
 | `accept` | `readonly string[]` |  |  |
 | `multiple` | `boolean` |  |  |
-| `isDisabled` | `boolean` |  |  |
 
 ## graph-geometry.ts
 
@@ -1828,7 +1827,7 @@ A momentary message with at most one action. An action an icon says is that icon
 
 ## ToastRegion.tsx
 
-### `createNotices` (function, beta)
+### `createNotices` (function, stable)
 
 _No description yet._
 

@@ -28,8 +28,11 @@ const titles: Record<string, string> = {
   trend: 'Pressure, last minute',
   note: 'Note',
   events: 'Events',
+  steps: 'Valve 1, last minute',
 };
 const trend = [1.1, 1.3, 1.2, 1.6, 1.8, 1.7, 2.1, 2.0, 2.3, 2.2, 2.4];
+// A state over time holds until it changes: a stepped line (`step`, LUN-11.71).
+const held = [0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1];
 
 function content(id: string) {
   if (id === 'pressure')
@@ -48,6 +51,12 @@ function content(id: string) {
     return (
       <Widget title={titles[id]}>
         <WidgetPlot points={trend} label="Pressure rising from 1.1 to 2.4 bar" />
+      </Widget>
+    );
+  if (id === 'steps')
+    return (
+      <Widget title={titles[id]}>
+        <WidgetPlot step points={held} label="Valve 1 opened twice in the last minute" />
       </Widget>
     );
   if (id === 'note')
@@ -86,6 +95,20 @@ export function WidgetDemo({ readOnly = false }: { readOnly?: boolean }) {
         {moves} layout changes reported
       </p>
     </div>
+  );
+}
+
+/** A state over time on a screen of its own: the stepped line (`step`). */
+export function WidgetStepDemo() {
+  return (
+    <WidgetGrid
+      label="Screen with a stepped line"
+      items={[{ id: 'steps', x: 0, y: 0, w: 6, h: 2 }]}
+      itemLabel={(item) => titles[item.id]}
+      renderItem={(item) => content(item.id)}
+      onLayout={() => {}}
+      readOnly
+    />
   );
 }
 

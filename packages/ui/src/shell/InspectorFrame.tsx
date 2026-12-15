@@ -8,6 +8,7 @@ import {
   type ReactNode,
   type UIEvent,
 } from 'react';
+import { duration } from '../duration';
 import { SectionHeading } from '../feedback';
 import { Splitter } from '../Splitter';
 import { clampSize } from '../split-math';
@@ -102,7 +103,7 @@ export function InspectorFrame({
   const glide = (frame: HTMLElement, to: number) => {
     cancelAnimationFrame(tween.current);
     const from = frame.scrollTop;
-    const ms = parseFloat(getComputedStyle(frame).getPropertyValue('--dur-panel')) || 0;
+    const ms = duration(frame, '--dur-panel') || 0;
     if (from === to || ms <= 0 || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       frame.scrollTo({ top: to, behavior: 'instant' });
       return;
@@ -275,9 +276,7 @@ export function useInspectorPane({
   const [chargingId, setChargingId] = useState<string | null>(null);
   /** A time token of the composite, in ms; 300 without a value. */
   const time = (name: string) => {
-    const value = composite.current
-      ? parseFloat(getComputedStyle(composite.current).getPropertyValue(name))
-      : NaN;
+    const value = composite.current ? duration(composite.current, name) : NaN;
     return Number.isFinite(value) ? value : 300;
   };
   const rest = () => {

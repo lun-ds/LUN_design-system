@@ -7,6 +7,7 @@ import {
   type KeyboardEvent,
   type PointerEvent,
 } from 'react';
+import { duration } from './duration';
 import { WidgetState } from './Widget';
 
 /*
@@ -29,9 +30,7 @@ function useTween(target: readonly number[]) {
   const now = useRef<readonly number[]>(target);
   const key = target.join(',');
   useEffect(() => {
-    // A computed duration comes back in seconds ('.3s') or in milliseconds.
-    const text = getComputedStyle(document.documentElement).getPropertyValue('--dur-panel').trim();
-    const ms = parseFloat(text) * (text.endsWith('ms') ? 1 : 1000) || 0;
+    const ms = duration(document.documentElement, '--dur-panel') || 0;
     const quiet = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !ms;
     const from = now.current;
     const start = performance.now();

@@ -28,6 +28,10 @@
   --category-field-subtle: #CADAC1;
   --category-system: #723400;
   --category-system-subtle: #F9C9AB;
+  --syntax-keyword: #2B4C61; /* MD26 */
+  --syntax-string: #21514D; /* MD26 */
+  --syntax-number: #534625; /* MD26 */
+  --syntax-name: #3B4E31; /* MD26 */
   --dot-media: #7AB1AC;
   --dot-work: #83AAC5;
   --dot-workshop: #B3A37B;
@@ -147,6 +151,10 @@
   --control-on: #F2F5FB;
   --control-on-ink: #05070A;
   --focus-ring: #F2832D;
+  --syntax-keyword: #83AAC5; /* MD26 */
+  --syntax-string: #7AB1AC; /* MD26 */
+  --syntax-number: #B3A37B; /* MD26 */
+  --syntax-name: #95AD89; /* MD26 */
 }
 
 :root, [data-density] {

@@ -17,11 +17,13 @@
     },
     "ask-bar": {
       "axe": "pass",
-      "keyboard": "pass"
+      "keyboard": "pass",
+      "screenshot": "pass"
     },
     "ask-context": {
       "axe": "pass",
-      "keyboard": "pass"
+      "keyboard": "pass",
+      "screenshot": "pass"
     },
     "button": {
       "keyboard": "pass",
@@ -35,7 +37,8 @@
     },
     "chat-tabs": {
       "axe": "pass",
-      "keyboard": "pass"
+      "keyboard": "pass",
+      "screenshot": "pass"
     },
     "checkbox": {
       "keyboard": "pass",
@@ -49,7 +52,8 @@
     },
     "code-field": {
       "axe": "pass",
-      "keyboard": "pass"
+      "keyboard": "pass",
+      "screenshot": "pass"
     },
     "color-field": {
       "axe": "pass",
@@ -58,7 +62,8 @@
     },
     "conversation": {
       "axe": "pass",
-      "keyboard": "pass"
+      "keyboard": "pass",
+      "screenshot": "pass"
     },
     "data-table": {
       "axe": "pass",
@@ -72,7 +77,8 @@
     },
     "disclosure": {
       "axe": "pass",
-      "keyboard": "pass"
+      "keyboard": "pass",
+      "screenshot": "pass"
     },
     "empty-state": {
       "keyboard": "pass",
@@ -91,11 +97,13 @@
     },
     "field-row": {
       "axe": "pass",
-      "keyboard": "pass"
+      "keyboard": "pass",
+      "screenshot": "pass"
     },
     "file-upload": {
       "axe": "pass",
-      "keyboard": "pass"
+      "keyboard": "pass",
+      "screenshot": "pass"
     },
     "graph-canvas": {
       "axe": "pass",
@@ -124,7 +132,8 @@
     },
     "keys": {
       "axe": "pass",
-      "keyboard": "pass"
+      "keyboard": "pass",
+      "screenshot": "pass"
     },
     "number-field": {
       "screenshot": "pass",
@@ -163,7 +172,8 @@
     },
     "pick-list": {
       "axe": "pass",
-      "keyboard": "pass"
+      "keyboard": "pass",
+      "screenshot": "pass"
     },
     "player": {
       "axe": "pass",
@@ -316,7 +326,8 @@
     },
     "status-table": {
       "axe": "pass",
-      "keyboard": "pass"
+      "keyboard": "pass",
+      "screenshot": "pass"
     },
     "stepper": {
       "axe": "pass",
@@ -355,7 +366,8 @@
     },
     "toast-region": {
       "axe": "pass",
-      "keyboard": "pass"
+      "keyboard": "pass",
+      "screenshot": "pass"
     },
     "value-list": {
       "axe": "pass",

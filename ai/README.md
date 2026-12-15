@@ -73,7 +73,7 @@ Every rule carries a stable id in bold at its start: `**LUN-12.7**`, chapter 12,
 - Motion: `cubic-bezier(.2,0,0,1)`, 120 / 220 / 300 ms. None on E-Ink or reduced motion.
 - Show information when it is needed: an access stays visible, its content stays closed.
 - Nothing is disabled: what cannot run is not shown.
-- Targets: 44 px on touch and devices; in the desktop profile at least 24 px, a control 24 to 40 px high by size; the web takes these on a fine pointer and 44 px on a coarse one.
+- Targets: 44 px on devices; in the desktop profile at least 24 px, a control 24 to 40 px high by size; the web takes these on a fine pointer and 44 px on a coarse one.
 - Text pairings reach 4.5:1, non-text indicators 3:1, in every mode.
 - One leading element per view or section.
 - Never depict a capability that does not exist.

@@ -14,27 +14,27 @@ Every component the repository holds and what the gate proves about it.
 |---|---|---|---|---|---|
 | ActionList | `ActionList` | stable | pass | pass | pass |
 | Alert | `Alert` | stable | pass | pass | pass |
-| AskBar | `parse`, `AskBar` | alpha | pass | not run | pass |
-| AskContext | `AskContext` | alpha | pass | not run | pass |
+| AskBar | `parse`, `AskBar` | alpha | pass | pass | pass |
+| AskContext | `AskContext` | alpha | pass | pass | pass |
 | Button | `Button`, `IconButton` | stable | pass | pass | pass |
 | CategoryDot | `CategoryDot` | stable | pass | pass | pass |
-| ChatTabs | `ChatTabs` | alpha | pass | not run | pass |
+| ChatTabs | `ChatTabs` | alpha | pass | pass | pass |
 | Checkbox | `Checkbox` | stable | pass | pass | pass |
-| CodeField | `CodeField` | alpha | pass | not run | pass |
+| CodeField | `CodeField` | alpha | pass | pass | pass |
 | ColorField | `ColorField` | alpha | pass | pass | pass |
-| Conversation | `Marker`, `Turn`, `TurnNote`, `TurnHead`, `Gist`, `Exchange`, `Made`, `Conversation` | alpha | pass | not run | pass |
+| Conversation | `Marker`, `Turn`, `TurnNote`, `TurnHead`, `Gist`, `Exchange`, `Made`, `Conversation` | alpha | pass | pass | pass |
 | DataTable | `DataTable` | stable | pass | pass | pass |
-| Disclosure | `Disclosure` | alpha | pass | not run | pass |
+| Disclosure | `Disclosure` | alpha | pass | pass | pass |
 | EmptyState | `EmptyState` | stable | pass | pass | pass |
 | feedback | `SectionHeading` | stable | pass | pass | pass |
 | FieldEnds | `ClearButton`, `RevealButton`, `StepButton`, `FieldSign`, `Unit`, `useScrub`, `UnitSelect` | beta | not run | not run | not run |
-| FieldRow | `FieldRow` | alpha | pass | not run | pass |
-| FileUpload | `FileUpload` | alpha | pass | not run | pass |
+| FieldRow | `FieldRow` | alpha | pass | pass | pass |
+| FileUpload | `FileUpload` | alpha | pass | pass | pass |
 | GraphCanvas | `GraphPortShape`, `GraphCanvas` | stable | pass | pass | pass |
 | GraphList | `GraphList` | stable | pass | pass | pass |
 | Icon | `ICON_STROKE`, `iconUrl`, `isIconName`, `Icon` | stable | pass | pass | pass |
 | JobQueue | `JobQueue` | stable | pass | pass | pass |
-| Keys | `Keys` | alpha | pass | not run | pass |
+| Keys | `Keys` | alpha | pass | pass | pass |
 | MultiLine | `MultiLine` | beta | not run | not run | not run |
 | NumberField | `NumberField` | stable | pass | pass | pass |
 | OrientationCube | `OrientationCube` | stable | pass | pass | pass |
@@ -42,7 +42,7 @@ Every component the repository holds and what the gate proves about it.
 | PageStack | `PageStack` | stable | pass | pass | pass |
 | Pending | `PENDING_MS`, `Pending` | stable | pass | pass | pass |
 | PersonRow | `PersonRow` | stable | pass | pass | pass |
-| PickList | `PickList` | alpha | pass | not run | pass |
+| PickList | `PickList` | alpha | pass | pass | pass |
 | Player | `Player` | stable | pass | pass | pass |
 | ProgressRing | `ProgressRing` | stable | pass | pass | pass |
 | RadioGroup | `RadioGroup` | stable | pass | pass | pass |
@@ -58,14 +58,14 @@ Every component the repository holds and what the gate proves about it.
 | Splitter | `Splitter` | stable | pass | pass | pass |
 | StateLine | `StateLine` | stable | pass | pass | pass |
 | StatusList | `StatusRow`, `StatusGroup`, `StatusList` | stable | pass | pass | pass |
-| StatusTable | `StatusTable` | alpha | pass | not run | pass |
+| StatusTable | `StatusTable` | alpha | pass | pass | pass |
 | Stepper | `Stepper`, `FlowLine` | stable | pass | pass | pass |
 | Switch | `Switch` | stable | pass | pass | pass |
 | Tabs | `TabPanel`, `Tabs` | stable | pass | pass | pass |
 | TextField | `TextField` | stable | pass | pass | pass |
 | Timeline | `Timeline` | stable | pass | pass | pass |
 | Toast | `Toast` | stable | pass | pass | pass |
-| ToastRegion | `createNotices`, `ToastRegion` | alpha | pass | not run | pass |
+| ToastRegion | `createNotices`, `ToastRegion` | alpha | pass | pass | pass |
 | ValueList | `ValueList` | stable | pass | pass | pass |
 | Widget | `WIDGET_DRAG_TYPE`, `Widget`, `WidgetValue`, `WidgetState`, `WidgetText`, `WidgetPlot`, `WidgetList`, `WidgetGrid`, `WidgetPicker` | beta | not run | not run | not run |
 | WidgetData | `WidgetShare`, `WidgetBars`, `WidgetColumns`, `WidgetTrend`, `WidgetGauge`, `WidgetWaffle`, `WidgetHeat`, `WidgetDistribution`, `WidgetClock`, `WidgetStack`, `WidgetScatter` | stable | pass | pass | pass |

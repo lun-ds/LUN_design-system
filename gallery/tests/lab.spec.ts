@@ -42,6 +42,21 @@ async function filterComments(page: Page, group: string, option: string) {
   await toggle.click();
 }
 
+// The Lab takes the built stylesheet, which gives a time in seconds ('.3s'): read as milliseconds there would be no dwell.
+test('with the built stylesheet a section icon shows its dwell line before the Inspector opens (LUN-12.24)', async ({
+  page,
+}) => {
+  await page.goto('/lab.html?view=write');
+  const shell = page.locator('.shell');
+  await page
+    .getByRole('navigation', { name: 'Inspector sections' })
+    .getByRole('button', { name: 'Paragraph', exact: true })
+    .hover();
+  await expect(page.locator('.shell-peek .shell-section-charge')).toHaveCount(1);
+  await expect(shell).toHaveAttribute('data-inspected', 'true', { timeout: 1500 });
+  await expect(page.locator('.shell-section-charge')).toHaveCount(0);
+});
+
 test('Lab switches between separate Write and Translate previews from its own navigation', async ({
   page,
 }) => {
@@ -1341,6 +1356,15 @@ test('Lab Ask: the icon cell switches to asking, the chats stand as tabs, and wh
   expect((await bar.boundingBox())!.height).toBe(before);
   await page.getByRole('separator', { name: 'Height of the conversation' }).focus();
   await page.keyboard.press('ArrowUp');
+  await expect.poll(async () => (await bar.boundingBox())!.height).toBe(before + 16);
+  // The handle is hit above the card's edge too, so that it leaves the tabs free (AK8).
+  const edge = (await bar.boundingBox())!;
+  await page.mouse.move(edge.x + edge.width / 2, edge.y - 6);
+  await page.mouse.down();
+  await page.mouse.move(edge.x + edge.width / 2, edge.y - 38, { steps: 4 });
+  await expect.poll(async () => (await bar.boundingBox())!.height).toBeGreaterThan(before + 16);
+  await page.mouse.move(edge.x + edge.width / 2, edge.y - 6, { steps: 4 });
+  await page.mouse.up();
   await expect.poll(async () => (await bar.boundingBox())!.height).toBe(before + 16);
   await field.focus();
   // Arrows stand only where more tabs lie; the plus always.

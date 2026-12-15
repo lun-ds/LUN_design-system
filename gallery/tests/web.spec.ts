@@ -83,6 +83,15 @@ for (const [size, width] of Object.entries(widths)) {
             element.style.minHeight = `${Math.ceil(element.getBoundingClientRect().height)}px`;
           });
       });
+      // A lazy picture loads when its copy scrolls into view, which may be after the photograph of it: every picture is loaded first.
+      await page.evaluate(() =>
+        Promise.all(
+          Array.from(document.images, (image) => {
+            image.loading = 'eager';
+            return image.decode().catch(() => undefined);
+          }),
+        ),
+      );
       for (const name of names) {
         const pair = page.locator(`[data-fixture="${name}"]`);
         // A card shows its description only under the pointer, so both are looked at in the same state.

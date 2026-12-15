@@ -13,6 +13,7 @@ import { SectionHeading } from '../feedback';
 import { Icon, type IconName } from '../Icon';
 import { ProgressRing } from '../ProgressRing';
 import { Splitter } from '../Splitter';
+import { duration } from '../duration';
 import { FlowLine } from '../Stepper';
 import { useShellDialogs } from './DialogHost';
 import { useScrollEdges } from './scroll-edges';
@@ -151,9 +152,7 @@ export function RailFrame(props: RailFrameProps) {
   const intoBranch = useRef(false);
   /** A time token of the Rail, in ms; 300 without a value. */
   const time = (name: string) => {
-    const value = nav.current
-      ? parseFloat(getComputedStyle(nav.current).getPropertyValue(name))
-      : NaN;
+    const value = nav.current ? duration(nav.current, name) : NaN;
     return Number.isFinite(value) ? value : 300;
   };
   const rest = () => {

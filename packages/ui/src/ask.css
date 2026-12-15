@@ -226,21 +226,12 @@
 .ui-ask-strip-run > .ui-ask-later {
   right: 0;
 }
-/* The chosen one as the chosen tab: raised on the ground, not inverted as the package's segments are. Forced colours keep
-   the package's own mark. */
-@media (forced-colors: none) {
-  .ui-ask-strip .ui-segment[data-selected] {
-    background: var(--surface-raised);
-    color: inherit;
-  }
-  .ui-ask-strip .ui-segment[data-selected] .ui-icon {
-    color: inherit;
-  }
-  .ui-ask-strip .ui-segment[data-hovered]:not([data-selected]),
-  .ui-ask-strip .ui-segment[data-pressed]:not([data-selected]) {
-    background: var(--surface-block);
-    box-shadow: none;
-  }
+/* The chosen one inverts, as every segment does (LUN-11.30). The strip stands on the selected surface, which is the pointer's
+   tint elsewhere, so here the pointer gives the block surface. */
+.ui-ask-strip .ui-segment[data-hovered]:not([data-selected]),
+.ui-ask-strip .ui-segment[data-pressed]:not([data-selected]) {
+  background: var(--surface-block);
+  box-shadow: none;
 }
 /* An answer on its way: the working line in the lane at the foot of the well (LUN-17.28), as a field's. */
 .ui-ask-bar[data-working] .ui-command-search::before,
@@ -342,13 +333,22 @@
   color: var(--text-secondary);
 }
 /* The chats as folder tabs, after the owner's reference (2026-12-12): a grey strip to the card's edges, the chosen tab a tongue of
-   the card's ground that runs out into its conversation. A proposal against the package's Tabs and
-   LUN-11.13 (inverted, no ground). */
+   the card's ground that runs out into its conversation. An exception to LUN-11.13 (inverted, no ground) and to LUN-5.4 (the
+   card shadow), decided as AK3 and named in LUN-12.57. */
 .ui-ask-bar[data-open]:has(.ui-ask-chats) {
   --folder: var(--radius-surface);
   --anchor-corner: var(--radius-inner);
   padding: 0;
   border-radius: var(--folder);
+  /* The handle is hit above the card's top edge too (see there), so neither the card nor what folds its results clips there.
+     While the card changes its face, `disclose` clips it. */
+  overflow: visible;
+}
+.ui-ask-bar .ui-command-results-inner:has(.ui-ask-chats) {
+  /* Without its own clipping a grid item would grow as wide as what it holds. */
+  min-width: 0;
+  overflow: visible;
+  clip-path: inset(calc(var(--grip-size) / -2) 0 0);
 }
 .ui-ask-bar[data-open]:has(.ui-ask-chats) .ui-command-search {
   width: auto;
@@ -357,8 +357,6 @@
 }
 .ui-ask-chats {
   --tab-height: calc(var(--control-height) + calc(var(--space-1) * 2));
-  /* The air above the tabs: the shadow has room, and the handle does not lie on the whole tab. */
-  --tab-air: var(--control-inset);
   --strip: var(--surface-block);
   position: relative;
   min-width: 0;
@@ -368,16 +366,17 @@
   content: '';
   position: absolute;
   inset: 0 0 auto;
-  height: calc(var(--tab-height) + var(--tab-air));
+  height: var(--tab-height);
+  border-radius: var(--folder) var(--folder) 0 0;
   background: var(--strip);
 }
-/* The handle lies in the card's top edge: the package's Splitter, its line clear of the round corners. */
+/* The handle is the package's Splitter, its line in the card's top edge and clear of the round corners. The tabs reach that edge,
+   so it is hit half above the card and half on it (LUN-11.90): inside alone it would cover the upper half of a tab. */
 .ui-ask-chats > .ui-splitter {
   position: absolute;
   z-index: 1;
-  inset: 0 0 auto;
+  inset: calc(var(--grip-size) / -2) 0 auto;
   height: var(--grip-size);
-  align-items: flex-start;
 }
 .ui-ask-chats > .ui-splitter::after {
   width: calc(100% - var(--folder) * 2);
@@ -391,7 +390,8 @@
   /* The plus keeps its room; the arrow to the right takes its own only while it stands. */
   max-width: calc(100% - var(--control-height) - var(--space-1));
   margin: 0;
-  padding: var(--tab-air) var(--folder) 0 0;
+  /* At the end the room of the last tab's run-out, which is the folder's radius wide: form, not a distance of the px system. */
+  padding: 0 var(--folder) 0 0;
   scroll-padding-inline: calc(var(--control-height) * 2) var(--space-7);
   scrollbar-width: none;
   /* Where more tabs lie, the row runs out softly; under the left arrow it is gone. Nothing fades where nothing follows. */
@@ -531,7 +531,7 @@
 .ui-ask-chats > .ui-icon-button {
   position: absolute;
   z-index: 2;
-  top: calc(var(--tab-air) + var(--space-1));
+  top: var(--space-1);
 }
 .ui-ask-chats > .ui-ask-plus {
   right: var(--space-1);

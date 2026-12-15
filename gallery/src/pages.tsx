@@ -86,7 +86,7 @@ import {
   ThreadsDemo,
   ValueListDemo,
 } from './parts-pages';
-import { ScreenEditDemo, WidgetDemo, WidgetTilesDemo } from './widget-pages';
+import { ScreenEditDemo, WidgetDemo, WidgetStepDemo, WidgetTilesDemo } from './widget-pages';
 import { WidgetDataDemo } from './widget-data-pages';
 import { TimelineDemo } from './timeline-pages';
 import { Force, Probe } from './live';
@@ -854,6 +854,11 @@ const SPECIMENS: { id: string; specimens: Specimen[] }[] = [
         label: 'read only: the same places, no handles',
         wide: true,
         cells: { rest: () => <WidgetDemo readOnly /> },
+      },
+      {
+        label: 'a stepped line: a value that holds until it changes (step)',
+        wide: true,
+        cells: { rest: () => <WidgetStepDemo /> },
       },
       {
         label:
@@ -1976,7 +1981,7 @@ const SPECIMENS: { id: string; specimens: Specimen[] }[] = [
     specimens: [
       {
         label:
-          'Calm at rest; keywords, strings and numbers take the category colours while it has the focus',
+          'Calm at rest; keywords, strings and numbers take the syntax colours while it has the focus',
         cells: { rest: () => <CodeDemo /> },
       },
     ],

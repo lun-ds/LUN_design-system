@@ -35,7 +35,7 @@ Category strings in components: `media | work | workshop | field | system`.
 - **LUN-4.1** MUST keep white as the ground and `--n050` (`--surface-block`) as the only extra ground. `--surface-selected` and `--surface-raised` are not grounds: they are the state of a thing and the surface of a card or layer on these grounds. Dark re-binds the same roles. Expressive pages (web, editorial, product) may add full-bleed Neutral 950 sections for contrast; no other grounds.
 - **LUN-4.2** MUST have at most ONE `--action` surface visible per view.
 - **LUN-4.3** Active toggles/selected controls MUST invert neutral (`--control-on`), NEVER tint with an accent.
-- **LUN-4.4** NEVER use category colors for buttons or decoration; only for category dots/identity.
+- **LUN-4.4** NEVER use category colors for buttons or decoration; only for category dots/identity. Two uses are named and are not decoration: the kind of a Timeline track (LUN-12.36), and the colours of code, which are tokens of their own from the same families (`--syntax-keyword`, `-string`, `-number`, `-name`, LUN-11.115) and never the category tokens. (MD26)
 - **LUN-4.5** NEVER use signal colors for brand or action.
 - **LUN-4.6** MUST remain usable in greyscale; color is never the only carrier of information.
 - **LUN-4.7** Every text pairing MUST reach 4.5:1, and every non-text indicator that tells a state by itself 3:1, in every mode. A category dot and a signal colour never stand alone: each is paired with its word (LUN-4.6, LUN-4.9), and the word is what is read. `--text-tertiary` is `--n600` in every medium (5.29:1 on white); dark uses `--n800`. (K1, K4)

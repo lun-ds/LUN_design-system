@@ -95,6 +95,10 @@ function InspectorBox() {
           progress={progress}
           navLabel="Sections"
           toolbarLabel="Actions"
+          slots={full}
+          chargingId={pane.chargingId}
+          onEnter={pane.enter}
+          onLeave={pane.iconLeave}
           onSelect={pane.select}
         />
         <InspectorFrame
@@ -419,13 +423,10 @@ export const SHELL_SPECIMENS: Entry[] = [
         label: 'Workspace: sections, actions, commit, remove',
         cells: {
           rest: () => (
-            <Box width={120}>
+            <Box width={120} height={400}>
               <div className="shell-composite">
                 <PeekFrame
                   sections={sections}
-                  selectedId="timing"
-                  open
-                  progress={{ timing: 0.4 }}
                   navLabel="Sections"
                   toolbarLabel="Actions"
                   slots={full}
@@ -486,7 +487,12 @@ export const SHELL_SPECIMENS: Entry[] = [
   },
   {
     id: 'inspector-frame',
-    specimens: [{ label: 'Fixed, with its Peek', cells: { rest: () => <InspectorBox /> } }],
+    specimens: [
+      {
+        label: 'Fixed, with its Peek: the commit and the trash are bars across it (LUN-12.15)',
+        cells: { rest: () => <InspectorBox /> },
+      },
+    ],
   },
   {
     id: 'anchor-bar',

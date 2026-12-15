@@ -110,6 +110,19 @@ test('every known failure names a decision row of the list', () => {
   }
 });
 
+// The colours of code (LUN-11.115) stand on the field's ground, the page surface, in the desktop profile's light and dark.
+test('the syntax colours reach 4.5:1 on the field in light and dark', () => {
+  const dark = scope(desktop.get('|:root'), desktop.get("|[data-theme='dark']"));
+  for (const [mode, map] of [
+    ['light', modes.desktop],
+    ['dark', dark],
+  ])
+    for (const name of ['keyword', 'string', 'number', 'name']) {
+      const ratio = contrast(resolve(map, `syntax-${name}`), resolve(map, 'surface-page'));
+      assert.ok(ratio >= 4.5, `${mode}: syntax-${name} ${ratio.toFixed(2)}:1`);
+    }
+});
+
 test('the pairings are computed for every mode', () => {
   for (const mode of Object.keys(modes))
     assert.ok(

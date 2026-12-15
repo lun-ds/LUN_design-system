@@ -264,7 +264,7 @@
     "name": "parse",
     "kind": "function",
     "module": "AskBar.tsx",
-    "status": "beta",
+    "status": "stable",
     "gallery": "ask-bar",
     "purpose": "What the first character of the field asks for.",
     "rules": [],
@@ -825,7 +825,7 @@
     "name": "Exchange",
     "kind": "component",
     "module": "Conversation.tsx",
-    "status": "beta",
+    "status": "stable",
     "gallery": "conversation",
     "purpose": "Steps that belong together. Folding or unfolding it grows or shrinks it as a disclosure does (LUN-9.9).",
     "rules": [
@@ -850,7 +850,7 @@
     "name": "Gist",
     "kind": "component",
     "module": "Conversation.tsx",
-    "status": "beta",
+    "status": "stable",
     "gallery": "conversation",
     "purpose": "A folded step's words in one line, under its question; a press on it opens the exchange too (the question is the button for the keyboard).",
     "rules": [],
@@ -873,7 +873,7 @@
     "name": "Made",
     "kind": "component",
     "module": "Conversation.tsx",
-    "status": "beta",
+    "status": "stable",
     "gallery": "conversation",
     "purpose": "What the assistant or a person made or changed: one row that names it and says where it stands. The thing itself is elsewhere.",
     "rules": [],
@@ -908,7 +908,7 @@
     "name": "Marker",
     "kind": "component",
     "module": "Conversation.tsx",
-    "status": "beta",
+    "status": "stable",
     "gallery": "conversation",
     "purpose": "Who said it: a person's initials or the assistant's sign. `current` is inverted, `quiet` is on the selected surface, none is bare.",
     "rules": [],
@@ -931,7 +931,7 @@
     "name": "Turn",
     "kind": "component",
     "module": "Conversation.tsx",
-    "status": "beta",
+    "status": "stable",
     "gallery": "conversation",
     "purpose": "One step: its marker, the line to the next step (`filled` once that one is done) and what was said.",
     "rules": [],
@@ -966,7 +966,7 @@
     "name": "TurnHead",
     "kind": "component",
     "module": "Conversation.tsx",
-    "status": "beta",
+    "status": "stable",
     "gallery": "conversation",
     "purpose": "What leads a step: the words, strong (`plain` for what follows, which is read), and the time as a footnote. With `onPress` it is the button that folds and unfolds the exchange (`expanded`), with a chevron unless `chevron` is false; the times stand under one another with or without it. `actions` (a menu, a check) stand at the line's end, outside the button.",
     "rules": [],
@@ -1025,7 +1025,7 @@
     "name": "TurnNote",
     "kind": "component",
     "module": "Conversation.tsx",
-    "status": "beta",
+    "status": "stable",
     "gallery": "conversation",
     "purpose": "A footnote of a conversation: a time, a name, who made it.",
     "rules": [],
@@ -1323,9 +1323,10 @@
     "module": "FileUpload.tsx",
     "status": "alpha",
     "gallery": "file-upload",
-    "purpose": "Files are dropped on a recessed surface, or chosen through the browser's dialog (alpha, LUN-11.111). The whole surface is one button, so that Tab, Enter and Space reach the dialog; dragging over it gives it the selected surface. `files` are the chosen ones, under it as rows with a cross each; what is checked (type, size) and what happens next (the upload, shown in a `JobQueue`) is the product's. `label` says what to do (\"Drop files here or choose\"); `accept` are the mime types or extensions that are allowed.",
+    "purpose": "Files are dropped on a recessed surface, or chosen through the browser's dialog (alpha, LUN-11.111). The whole surface is one button, so that Tab, Enter and Space reach the dialog; dragging over it gives it the selected surface. `files` are the chosen ones, under it as rows with a cross each; what is checked (type, size) and what happens next (the upload, shown in a `JobQueue`) is the product's. `label` says what to do (\"Drop files here or choose\"); `accept` are the mime types or extensions that are allowed. There is no disabled state (LUN-13.13): where files cannot be taken, the product does not show the surface.",
     "rules": [
-      "LUN-11.111"
+      "LUN-11.111",
+      "LUN-13.13"
     ],
     "props": [
       {
@@ -1366,12 +1367,6 @@
       },
       {
         "name": "multiple",
-        "required": false,
-        "type": "boolean",
-        "doc": ""
-      },
-      {
-        "name": "isDisabled",
         "required": false,
         "type": "boolean",
         "doc": ""
@@ -5298,7 +5293,7 @@
     "name": "createNotices",
     "kind": "function",
     "module": "ToastRegion.tsx",
-    "status": "beta",
+    "status": "stable",
     "gallery": "toast-region",
     "purpose": "",
     "rules": [],

@@ -22,8 +22,8 @@
 <h2>Every element, traced to a rule</h2>
 <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:64px">
 <div style="display:grid;grid-template-columns:260px 1fr 1fr;column-gap:24px;align-items:baseline"><b style="font-size:32px;font-weight:500">Act</b><span style="font-size:22px;line-height:1.35">Button, IconButton, link</span><span class="mute" style="font-size:22px;line-height:1.35">Forward, raised shadow on hover. Volcano only for the one primary action.</span></div>
-<div style="display:grid;grid-template-columns:260px 1fr 1fr;column-gap:24px;align-items:baseline"><b style="font-size:32px;font-weight:500">Input</b><span style="font-size:22px;line-height:1.35">TextField, Textarea, Select, Search, ColorField, Slider</span><span class="mute" style="font-size:22px;line-height:1.35">Recessed, inset shadow, no border. The focus ring shows for keyboard use only.</span></div>
-<div style="display:grid;grid-template-columns:260px 1fr 1fr;column-gap:24px;align-items:baseline"><b style="font-size:32px;font-weight:500">Choose</b><span style="font-size:22px;line-height:1.35">Toggle, Checkbox, RadioGroup, Segmented, Tabs, Tag</span><span class="mute" style="font-size:22px;line-height:1.35">Flat. The chosen one inverts neutral. Never a tint, never a tick alone.</span></div>
+<div style="display:grid;grid-template-columns:260px 1fr 1fr;column-gap:24px;align-items:baseline"><b style="font-size:32px;font-weight:500">Input</b><span style="font-size:22px;line-height:1.35">TextField, Textarea, Select, Search, ColorField, Slider, FieldRow, CodeField, FileUpload</span><span class="mute" style="font-size:22px;line-height:1.35">Recessed, inset shadow, no border. The focus ring shows for keyboard use only.</span></div>
+<div style="display:grid;grid-template-columns:260px 1fr 1fr;column-gap:24px;align-items:baseline"><b style="font-size:32px;font-weight:500">Choose</b><span style="font-size:22px;line-height:1.35">Toggle, Checkbox, RadioGroup, Segmented, Tabs, PickList, Tag</span><span class="mute" style="font-size:22px;line-height:1.35">Flat. The chosen one inverts neutral. Never a tint, never a tick alone.</span></div>
 </div>
 </section>
 <section data-label="Families 2" data-screen-label="04 Families 2"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
@@ -31,7 +31,7 @@
 <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:64px">
 <div style="display:grid;grid-template-columns:260px 1fr 1fr;column-gap:24px;align-items:baseline"><b style="font-size:32px;font-weight:500">Contain</b><span style="font-size:22px;line-height:1.35">Widget, UserCard, ProjectCard, Panel, Dialog</span><span class="mute" style="font-size:22px;line-height:1.35">One block: 8 px corners, 20 px padding, 10 px between blocks. No line, no shadow.</span></div>
 <div style="display:grid;grid-template-columns:260px 1fr 1fr;column-gap:24px;align-items:baseline"><b style="font-size:32px;font-weight:500">Navigate</b><span style="font-size:22px;line-height:1.35">Header, Toolbar, FileTabs, Footer, Search anchor</span><span class="mute" style="font-size:22px;line-height:1.35">The current place is medium weight. Position never changes; layers open from the same edge.</span></div>
-<div style="display:grid;grid-template-columns:260px 1fr 1fr;column-gap:24px;align-items:baseline"><b style="font-size:32px;font-weight:500">Inform</b><span style="font-size:22px;line-height:1.35">Toast, Loading, StatusRow, Disclosure</span><span class="mute" style="font-size:22px;line-height:1.35">Quiet and in words. Signal colour only for system-reported states.</span></div>
+<div style="display:grid;grid-template-columns:260px 1fr 1fr;column-gap:24px;align-items:baseline"><b style="font-size:32px;font-weight:500">Inform</b><span style="font-size:22px;line-height:1.35">Toast in a ToastRegion, Loading, StatusRow, StatusTable, Disclosure, Keys</span><span class="mute" style="font-size:22px;line-height:1.35">Quiet and in words. Signal colour only for system-reported states.</span></div>
 </div>
 </section>
 <section data-label="Actions" data-screen-label="05 Actions"><div class="hd"><span>LUN</span><span class="hn"><i>11</i><b>Components</b></span></div>
@@ -156,7 +156,7 @@
 <div class="foot" style="display:grid;grid-template-columns:repeat(2,1fr);gap:48px 24px">
 <div class="pt"><b>One node, parts left out</b><span>A head, rows of ports, progress. Item, compact, node, slot and note use as much as they need.</span></div>
 <div class="pt"><b>Three looks</b><span>Recessed brings values in, flat works on them, raised acts or shows.</span></div>
-<div class="pt"><b>A port's type is a shape and a word</b><span>Square, split square, bar, two bars, diamond, triangle, circle. Never a colour. Filled with a wire, open without; an open input may hold a field.</span></div>
+<div class="pt"><b>A port's type is a shape and a word</b><span>Square, split square, bar, two bars, diamond, triangle, circle. Never a colour. Filled with a wire, open without; an open input may hold a field, which commits on Enter or on leaving and shows an error as a danger line.</span></div>
 <div class="pt"><b>One thin wire</b><span>Curved, still, one width. Upstream of the selection it is dark. A list is a double line, a tree dashed, a reference dotted. Orthogonal is the option.</span></div>
 <div class="pt"><b>Crossings hop; relays lead</b><span>The later wire lifts in a small arc; wires that share a port never do. A double press on a wire sets a relay.</span></div>
 <div class="pt"><b>Far away, a name; always, a list</b><span>Below 55 %, or set back, a node is its name and its ports. The same graph is a list. A container shows a second edge, not a folder.</span></div>

@@ -11,6 +11,7 @@ export type UploadFile = { id: string; name: string; detail?: string };
  * button, so that Tab, Enter and Space reach the dialog; dragging over it gives it the selected surface. `files` are the chosen ones,
  * under it as rows with a cross each; what is checked (type, size) and what happens next (the upload, shown in a `JobQueue`) is the
  * product's. `label` says what to do ("Drop files here or choose"); `accept` are the mime types or extensions that are allowed.
+ * There is no disabled state (LUN-13.13): where files cannot be taken, the product does not show the surface.
  * @alpha
  */
 export function FileUpload({
@@ -21,7 +22,6 @@ export function FileUpload({
   removeLabel,
   accept,
   multiple = false,
-  isDisabled = false,
 }: {
   label: string;
   files: readonly UploadFile[];
@@ -31,13 +31,11 @@ export function FileUpload({
   removeLabel: (name: string) => string;
   accept?: readonly string[];
   multiple?: boolean;
-  isDisabled?: boolean;
 }) {
   // The surface takes files that are dragged onto it; React Aria's DropZone is not used, because it adds a stop of Tab of its own.
   const zone = useRef<HTMLDivElement>(null);
   const { dropProps, isDropTarget } = useDrop({
     ref: zone,
-    isDisabled,
     onDrop: async (event) => {
       const dropped = await Promise.all(
         event.items.filter(isFileDropItem).map((item) => item.getFile()),
@@ -52,14 +50,13 @@ export function FileUpload({
         {...dropProps}
         className="ui-upload-zone"
         data-drop-target={isDropTarget || undefined}
-        data-disabled={isDisabled || undefined}
       >
         <FileTrigger
           acceptedFileTypes={accept}
           allowsMultiple={multiple}
           onSelect={(list) => list && list.length > 0 && onAdd(Array.from(list))}
         >
-          <AriaButton className="ui-upload-press" isDisabled={isDisabled}>
+          <AriaButton className="ui-upload-press">
             <Icon name="upload" />
             <span>{label}</span>
           </AriaButton>
