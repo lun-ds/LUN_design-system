@@ -1,6 +1,6 @@
 {
   "name": "@lun-ds/web",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "LUN for websites, alpha: CSS and a markup contract for header, footer, project card, breadcrumb, pagination and button, with a React binding.",
   "license": "Apache-2.0",
   "type": "module",
@@ -37,7 +37,7 @@
     "react-dom": "^19.3.1"
   },
   "dependencies": {
-    "@lun-ds/tokens": "0.11.0"
+    "@lun-ds/tokens": "0.12.0"
   },
   "scripts": {
     "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc --emitDeclarationOnly && vite build",
