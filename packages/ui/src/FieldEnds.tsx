@@ -8,6 +8,7 @@ import {
   Tooltip,
   TooltipTrigger,
 } from 'react-aria-components';
+import { tooltipDelay } from './duration';
 import { Icon, type IconName } from './Icon';
 import { Head, Options, placeOf, type Place } from './Select';
 import type { CSSProperties, ReactNode } from 'react';
@@ -20,7 +21,7 @@ import type { CSSProperties, ReactNode } from 'react';
 /** An icon alone is named by a tooltip (chapter 11, Tooltip): the product says the word. */
 function Named({ name, children }: { name: string; children: ReactNode }) {
   return (
-    <TooltipTrigger>
+    <TooltipTrigger delay={tooltipDelay()}>
       {children}
       <Tooltip className="ui-tooltip">{name}</Tooltip>
     </TooltipTrigger>

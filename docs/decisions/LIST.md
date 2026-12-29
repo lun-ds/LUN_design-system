@@ -418,6 +418,7 @@ Seen in the Lab's bench under the components of that day, brief 58; "umsetzen, c
 | OV6 | Menu         | A list like an open choice: surface under the pointer, black what is chosen, rows a control high. LUN-11.95, LUN-17.4. **2026-12-05**                           |
 | OV7 | Dialog       | Padding and block distance are `--gap-group`. LUN-11.96. **2026-12-05**                                                                                         |
 | OV8 | Tooltip      | One label line, 24 high at every size. LUN-11.97. **2026-12-05**                                                                                                |
+| OV9 | Tooltip wait | The tooltip of an icon button shows after the dwell of the shell (300 ms), as a Rail item's name does. LUN-11.97, LUN-12.26. **2026-12-29** |
 
 ## 30. Steps, path and empty state
 

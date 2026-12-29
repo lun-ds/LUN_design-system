@@ -11,6 +11,7 @@ What is known to be unfinished or unchecked. A point leaves this list when the g
 
 ## Components
 
+- **Tooltips outside a button (2026-12-29):** the cross of a tab and an icon segment of a `SegmentedControl` still wait 1500 ms before their tooltip; an icon button waits the dwell since OV9.
 - **Timeline and Player:** hiding and muting a track; the open language in the accent colour; zoom buttons and a timecode with frames in the transport; a cue list beside the Player.
 - **DataTable:** placeholders as chips in a cell; row images and notes; paging; the place of a batch action in the Peek.
 - **GraphCanvas:** the wheel over a node's own body should scroll that body; number fields inside a node are under 24 px (WCAG 2.5.8; MD22 did not change their height); an error on a node that is not chosen shows the line only (MD22).

@@ -6,6 +6,7 @@ import {
   TooltipTrigger,
   type ButtonProps as AriaButtonProps,
 } from 'react-aria-components';
+import { tooltipDelay } from './duration';
 import { Icon, type IconName } from './Icon';
 import { Keys } from './Keys';
 
@@ -114,7 +115,7 @@ export function IconButton({
   icon: IconName;
 }) {
   return (
-    <TooltipTrigger>
+    <TooltipTrigger delay={tooltipDelay()}>
       <Button {...props} aria-label={label} className={`ui-icon-button ${props.className ?? ''}`}>
         <Icon name={icon} />
       </Button>

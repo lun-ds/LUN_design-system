@@ -2,6 +2,10 @@
 
 Every package of LUN (`@lun-ds/*`) has one version. A 0.x version may break on a minor step and keeps no aliases for old names (brief 07). The archives and their SHA-256 are added to a version when it is released.
 
+## Unreleased
+
+- **An icon button says its name after the dwell (OV9, owner 2026-12-29):** the tooltip of `IconButton`, and of the clear and reveal buttons in a field, waits `--dur-dwell` (300 ms), as a Rail item's name does. It waited 1500 ms, React Aria's own time, and a product could not set it.
+
 ## 0.12.0 (2026-12-15)
 
 - **Fix: the dwell holds with the built stylesheet (found 2026-12-15):** `@lun-ds/ui/styles.css` gives a time token in seconds (`.3s`), and the Peek, the Rail and the Inspector read it as milliseconds. In 0.10.0 and 0.11.0 a product that takes that stylesheet had no dwell (LUN-12.24): a section, a Branch and a Rail item's name showed at once, the line of LUN-9.8 was not seen, and the Inspector and the Branch closed at once when the pointer left. A time is read in either unit now. The gallery's tests take the source stylesheet, which says `300ms`, so none of them saw it; the Lab takes the built one and has a test for it now.

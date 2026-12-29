@@ -1097,3 +1097,18 @@ test('a segment holds its hidden radio, so that focusing one never moves what li
   expect(held.length).toBeGreaterThan(0);
   expect(held).not.toContain(false);
 });
+
+test('an icon button says its name after the dwell of the shell, and not under a pointer that only passes (OV9)', async ({
+  page,
+}) => {
+  await page.goto('/?page=button&size=m&view=all');
+  const button = page.locator('.ui-icon-button').first();
+  const tooltip = page.locator('.ui-tooltip');
+  const box = (await button.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 3 });
+  await page.waitForTimeout(100);
+  await expect(tooltip).toHaveCount(0);
+  // React Aria's own wait is 1500 ms, which this would not meet.
+  await expect(tooltip).toHaveCount(1, { timeout: 1000 });
+  await expect(tooltip).toHaveText((await button.getAttribute('aria-label'))!);
+});
